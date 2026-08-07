@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SPI Calibrator — KBL TYSON</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@600;700;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0416;
+  --bg-2: #120826;
+  --surface: rgba(255,255,255,0.05);
+  --surface-2: rgba(255,255,255,0.08);
+  --glass: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+  --border: rgba(255,255,255,0.09);
+  --border-strong: rgba(255,255,255,0.18);
+  --accent: #ff6b35;
+  --accent-2: #ffd23f;
+  --gold: #f5c451;
+  --text: #f6f2ff;
+  --muted: #9a95b5;
+  --muted-2: #6d6885;
+  --good: #3ddc84;
+  --warn: #ffb347;
+  --bad: #ff4f4f;
+  --elite: #c084fc;
+  --competitive: #60a5fa;
+  --balanced: #34d399;
+  --entry: #fbbf24;
+  --lowend: #f87171;
+}
+
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+
+body {
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(255,107,53,0.14), transparent 60%),
+    radial-gradient(900px 600px at 110% 20%, rgba(192,132,252,0.12), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(96,165,250,0.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+  letter-spacing: -0.01em;
+}
+
+/* Ambient noise */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events:none; opacity:.35; z-index:0;
+}
+
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== HEADER ===== */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0 22px;
+}
+.brand {
+  display:flex; align-items:center; gap:10px;
+}
+.brand-dot {
+  width:34px; height:34px; border-radius:10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display:grid; place-items:center; font-weight:800; color:#160800;
+  font-family:'Unbounded', sans-serif; font-size:16px;
+  box-shadow: 0 6px 24px rgba(255,107,53,0.35);
+}
+.brand-name {
+  font-family: 'Unbounded', sans-serif;
+  font-weight:700; font-size:14px; letter-spacing:.06em;
+}
+.brand-name span { color: var(--accent-2); }
+.top-badge {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color:var(--muted);
+  border:1px solid var(--border); padding:5px 9px; border-radius:999px;
+  background: rgba(255,255,255,0.03);
+}
+
+/* ===== PROGRESS BAR (steps) ===== */
+.progress-wrap {
+  display:none;
+  align-items:center; gap:8px;
+  margin-bottom: 22px;
+}
+.progress-wrap.show { display:flex; }
+.progress-track {
+  flex:1; height:4px; background:rgba(255,255,255,0.06);
+  border-radius:999px; overflow:hidden;
+}
+.progress-fill {
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius:999px;
+  box-shadow: 0 0 12px rgba(255,107,53,0.5);
+  transition: width .5s cubic-bezier(.2,.9,.2,1);
+}
+.progress-label {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  min-width: 46px; text-align:right;
+}
+
+/* ===== SCREEN CONTAINER + TRANSITIONS ===== */
+.screen {
+  display:none;
+  animation: fadeUp .45s cubic-bezier(.2,.9,.2,1) both;
+}
+.screen.active { display:block; }
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(14px); }
+  to { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes pop {
+  0%   { transform: scale(.85); opacity:0; }
+  70%  { transform: scale(1.04); opacity:1; }
+  100% { transform: scale(1); }
+}
+
+/* ===== CARD ===== */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px 22px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+.card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+}
+
+/* ===== WELCOME ===== */
+.welcome {
+  text-align:center;
+  padding: 40px 24px 44px;
+}
+.welcome-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  border: 1px solid rgba(255,210,63,0.35);
+  background: rgba(255,210,63,0.06);
+  padding: 6px 12px; border-radius: 999px;
+  margin-bottom: 22px;
+}
+.welcome-badge .pulse {
+  width:6px; height:6px; border-radius:50%;
+  background: var(--accent-2);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); box-shadow: 0 0 0 0 rgba(255,210,63,0.5);}
+  50% { opacity:.7; transform:scale(1.2); box-shadow: 0 0 0 8px rgba(255,210,63,0); }
+}
+.welcome h1 {
+  font-family:'Unbounded', sans-serif;
+  font-size: clamp(30px, 8vw, 42px);
+  font-weight:800; line-height:1.02;
+  margin-bottom: 14px;
+  letter-spacing: -0.03em;
+}
+.welcome h1 .grad {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 70%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.welcome p {
+  color: var(--muted);
+  font-size: 15px; line-height:1.6;
+  max-width: 380px; margin: 0 auto 30px;
+}
+.hero-stats {
+  display:grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+  margin-bottom: 30px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius: 14px; padding: 14px 8px;
+}
+.hero-stat .n {
+  font-family:'Unbounded', sans-serif;
+  font-size: 22px; font-weight:800;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-stat .l {
+  font-family:'JetBrains Mono', monospace;
+  font-size: 9.5px; color: var(--muted);
+  margin-top:4px; letter-spacing:.05em;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  width:100%;
+  display: inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family:'Inter', sans-serif;
+  font-weight: 700; font-size:15px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .25s ease;
+  -webkit-user-select:none; user-select:none;
+  letter-spacing: -0.005em;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #ff8f5a);
+  color: #12060a;
+  box-shadow: 0 10px 30px -8px rgba(255,107,53,0.55), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -8px rgba(255,107,53,0.7), inset 0 1px 0 rgba(255,255,255,0.3); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.09); }
+
+.btn-row { display:flex; gap:10px; margin-top: 14px; }
+.btn-row .btn { flex:1; }
+.btn-back {
+  width:auto; padding: 14px 18px; flex: 0 0 auto;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn-back:hover { color: var(--text); border-color: var(--border-strong);}
+
+/* ===== STEP ===== */
+.step-head {
+  margin-bottom: 22px;
+}
+.step-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  margin-bottom: 12px; letter-spacing: .06em;
+}
+.step-tag .n {
+  background: rgba(255,210,63,0.12);
+  color: var(--accent-2);
+  padding: 3px 8px; border-radius:6px;
+  border: 1px solid rgba(255,210,63,0.3);
+  font-weight:700;
+}
+.step-title {
+  font-family:'Unbounded', sans-serif;
+  font-size: 24px; font-weight:700;
+  line-height:1.15; letter-spacing:-0.02em;
+  margin-bottom: 6px;
+}
+.step-sub {
+  color: var(--muted); font-size:14px; line-height:1.55;
+}
+
+/* ===== OPTION LIST (app style) ===== */
+.option-list { display:flex; flex-direction:column; gap:10px; margin-top: 8px; }
+.option {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  cursor: pointer;
+  transition: all .18s ease;
+  text-align:left;
+  width:100%;
+  color: var(--text);
+  font-family:'Inter', sans-serif;
+}
+.option:hover { background: rgba(255,255,255,0.07); border-color: var(--border-strong); }
+.option.active {
+  background: linear-gradient(135deg, rgba(255,107,53,0.18), rgba(255,210,63,0.08));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255,107,53,0.14), 0 10px 25px -14px rgba(255,107,53,0.6);
+}
+.option .lbl {
+  font-weight:600; font-size:15px; letter-spacing:-.005em;
+}
+.option .sub {
+  font-size:12px; color: var(--muted);
+  margin-top:2px; font-weight:400;
+}
+.option .pts {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  background: rgba(255,255,255,0.05);
+  padding: 4px 8px; border-radius:6px;
+  border: 1px solid var(--border);
+  white-space:nowrap;
+}
+.option.active .pts {
+  background: var(--accent); color:#160800;
+  border-color: var(--accent);
+}
+.option .check {
+  width:22px; height:22px; border-radius:50%;
+  border:1.5px solid var(--border-strong);
+  display:grid; place-items:center;
+  transition: all .2s ease; flex-shrink:0;
+}
+.option.active .check {
+  background: var(--accent); border-color: var(--accent);
+  color:#160800;
+}
+.option .check svg { width:12px; height:12px; opacity:0; transition: opacity .2s ease; }
+.option.active .check svg { opacity:1; }
+
+/* Grid options for compact choices */
+.option-grid {
+  display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:8px;
+}
+.option-grid .option { flex-direction:column; align-items:flex-start; padding: 14px; }
+.option-grid .option .top-row { display:flex; justify-content:space-between; align-items:center; width:100%; }
+.option-grid .option .lbl { font-size:14px; }
+
+/* ===== SMART SCAN ===== */
+.scan-card { text-align:center; padding: 30px 24px; }
+.radar {
+  width: 140px; height: 140px; margin: 0 auto 22px;
+  position:relative;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center, rgba(255,107,53,0.15), transparent 60%),
+    conic-gradient(from 0deg, transparent 0deg, rgba(255,107,53,0.5) 60deg, transparent 120deg);
+  border: 1px solid var(--border-strong);
+  display:grid; place-items:center;
+}
+.radar::before, .radar::after {
+  content:""; position:absolute; inset: 20px;
+  border-radius:50%; border:1px solid rgba(255,255,255,0.06);
+}
+.radar::after { inset: 40px; border-color: rgba(255,255,255,0.1); }
+.radar .core {
+  width: 40px; height:40px; border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  z-index:2;
+  box-shadow: 0 0 30px rgba(255,107,53,0.6);
+  display:grid; place-items:center;
+  color:#160800; font-weight:800; font-size:18px;
+}
+.radar.scanning {
+  animation: rotate 2.5s linear infinite;
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.scan-steps {
+  display: grid; gap: 10px; margin: 22px 0;
+  text-align:left;
+}
+.scan-line {
+  display:flex; align-items:center; gap:12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  transition: all .3s ease;
+  opacity:.5;
+}
+.scan-line .ico {
+  width: 22px; height:22px; border-radius:50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-strong);
+  display:grid; place-items:center;
+  flex-shrink:0; font-size:11px; color:var(--muted);
+}
+.scan-line .val {
+  margin-left:auto;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+}
+.scan-line.active { opacity:1; border-color: var(--accent); background: rgba(255,107,53,0.06);}
+.scan-line.active .ico { background: var(--accent); color:#160800; border-color: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+.scan-line.done { opacity:1; }
+.scan-line.done .ico { background: var(--good); color:#000; border-color: var(--good); }
+.scan-line.done .val { color: var(--good); }
+
+/* ===== ANALYZING SCREEN ===== */
+.analyzing {
+  text-align:center; padding: 60px 24px;
+}
+.analyzing h2 {
+  font-family:'Unbounded', sans-serif;
+  font-weight:700; font-size: 26px;
+  margin-bottom: 8px;
+}
+.analyzing p {
+  color: var(--muted); font-size:14px; margin-bottom: 30px;
+}
+.spinner {
+  width: 80px; height:80px; margin: 0 auto 30px;
+  border-radius:50%;
+  border: 3px solid rgba(255,255,255,0.08);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent-2);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.analyzing-log {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  min-height: 20px;
+}
+
+/* ===== RESULT / HERO ===== */
+.result-hero {
+  text-align:center;
+  padding: 40px 24px 30px;
+  position:relative;
+  overflow:hidden;
+}
+.result-hero::before {
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,107,53,0.25), transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(192,132,252,0.15), transparent 60%);
+  z-index:-1;
+  animation: heroPulse 6s ease-in-out infinite;
+}
+@keyframes heroPulse {
+  0%,100% { opacity:.7; }
+  50% { opacity:1; }
+}
+.spi-label {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  letter-spacing:.15em;
+  margin-bottom: 8px;
+}
+.spi-display {
+  font-family:'Unbounded', sans-serif;
+  font-size: clamp(96px, 26vw, 128px);
+  font-weight:800; line-height:1;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, #fff 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.05em;
+  animation: pop .7s cubic-bezier(.2,1.5,.4,1) both;
+}
+.spi-max {
+  font-family:'JetBrains Mono', monospace;
+  color: var(--muted); font-size:14px;
+  margin-top: -6px;
+}
+.class-badge-hero {
+  display:inline-block;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; font-weight:700;
+  padding: 6px 12px; border-radius:999px;
+  margin-top: 14px; letter-spacing:.1em;
+}
+.class-name-hero {
+  font-family:'Unbounded', sans-serif;
+  font-size: 20px; font-weight:700;
+  margin-top: 10px;
+}
+
+/* Gauge */
+.gauge {
+  margin: 22px 0 6px;
+  position:relative;
+  height: 8px; border-radius:999px;
+  background: rgba(255,255,255,0.06);
+  overflow:hidden;
+}
+.gauge-fill { position:absolute; left:0; top:0; height:100%; width:0; border-radius:999px; transition: width 1s cubic-bezier(.2,.9,.2,1);}
+.gauge-ticks {
+  display:grid; grid-template-columns: repeat(5,1fr);
+  font-family:'JetBrains Mono', monospace;
+  font-size:9.5px; color:var(--muted-2);
+  margin-top: 8px; text-align:center;
+}
+
+/* Sensitivity block */
+.sens-hero {
+  margin-top: 24px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(192,132,252,0.06));
+  border:1px solid rgba(255,107,53,0.3);
+  border-radius: 18px;
+  padding: 22px 20px;
+  text-align:center;
+}
+.sens-hero .lbl { font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--accent-2); letter-spacing:.12em; }
+.sens-hero .val {
+  font-family:'Unbounded', sans-serif;
+  font-size: 64px; font-weight:800;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height:1.1; margin: 4px 0;
+}
+.sens-hero .note { color: var(--muted); font-size:12px; }
+
+.sens-grid {
+  margin-top: 18px;
+  display:grid; grid-template-columns: repeat(2,1fr); gap:8px;
+}
+.sens-cell {
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.sens-cell .k { font-size:12px; color:var(--muted); font-family:'JetBrains Mono', monospace; }
+.sens-cell .v {
+  font-family:'Unbounded', sans-serif; font-weight:700;
+  font-size:18px; color:var(--text);
+}
+
+/* Section (secondary) */
+.section {
+  margin-top: 20px;
+}
+.section-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 10px; padding: 0 4px;
+}
+.section-title {
+  font-family:'Unbounded', sans-serif;
+  font-size:13px; font-weight:700;
+  letter-spacing:.05em; text-transform:uppercase;
+  color: var(--text);
+}
+.section-tag {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color: var(--muted);
+}
+
+/* Breakdown */
+.breakdown-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+  font-size:13px;
+}
+.breakdown-row:last-child { border-bottom: none; }
+.breakdown-row .name { color: var(--text); }
+.breakdown-row .val { font-family:'JetBrains Mono', monospace; font-weight:600; color: var(--muted); }
+.breakdown-row.total {
+  padding-top: 14px; margin-top: 6px;
+  border-top: 1px solid var(--border-strong); border-bottom: none;
+  font-weight:700;
+}
+.breakdown-row.total .val { color: var(--accent-2); font-size:14px; }
+
+/* Tags */
+.tag-row { display:flex; flex-wrap:wrap; gap:6px; }
+.tag {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  padding: 5px 10px; border-radius: 999px;
+}
+.tag.good { color: var(--good); border-color: rgba(61,220,132,0.3); background: rgba(61,220,132,0.06); }
+.tag.warn { color: var(--warn); border-color: rgba(255,179,71,0.3); background: rgba(255,179,71,0.06); }
+
+/* Strengths/Weakness list */
+.sw-list { display:flex; flex-direction:column; gap:8px; }
+.sw-item { display:flex; gap:10px; font-size:13px; align-items:flex-start; }
+.sw-item .ico { flex-shrink:0; margin-top:1px; }
+
+/* Calibration */
+.calib { display:flex; align-items:center; justify-content:center; gap:14px; margin-top: 14px; }
+.calib button {
+  width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--border-strong);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  font-size:18px; font-weight:700; cursor:pointer;
+  transition: all .2s ease;
+}
+.calib button:hover { background: var(--accent); color:#160800; border-color:var(--accent); }
+.calib-val {
+  font-family:'Unbounded', sans-serif;
+  font-size: 32px; font-weight:700;
+  min-width: 80px; text-align:center;
+  color: var(--accent-2);
+}
+
+/* Pro tip */
+.tip {
+  margin-top: 20px;
+  background: linear-gradient(135deg, rgba(255,210,63,0.08), rgba(255,107,53,0.04));
+  border:1px solid rgba(255,210,63,0.25);
+  border-radius: 14px; padding: 14px 16px;
+}
+.tip-head {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  letter-spacing:.08em; margin-bottom:6px;
+}
+.tip-text { font-size:13px; line-height:1.55; color: var(--text);}
+
+/* Footer */
+.footer {
+  margin-top: 30px; text-align:center;
+  color: var(--muted-2); font-size:11px;
+  padding: 20px 10px;
+  font-family:'JetBrains Mono', monospace;
+}
+.footer a { color: var(--accent-2); text-decoration:none; }
+
+/* Swipe zone */
+.swipe-zone {
+  display:none;
+  height:120px;
+  border: 2px dashed rgba(255,210,63,0.4);
+  border-radius: 14px;
+  align-items:center; justify-content:center;
+  color: var(--muted); font-size:13px;
+  margin: 12px 0;
+  background: rgba(255,210,63,0.03);
+  touch-action:none; user-select:none;
+  position:relative; overflow:hidden;
+}
+.swipe-zone.show { display:flex; }
+.swipe-zone .sw-progress {
+  position:absolute; bottom:0; left:0; height:3px; width:0%;
+  background: var(--accent-2);
+  transition: width .05s linear;
+}
+
+/* Auto-fill note */
+.auto-note {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10.5px; color: var(--accent-2);
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: rgba(255,210,63,0.06);
+  border: 1px solid rgba(255,210,63,0.2);
+  border-radius: 8px;
+  display:none;
+}
+.auto-note.show { display:block; }
+
+/* Confetti */
+.confetti {
+  position:fixed; pointer-events:none; inset:0; overflow:hidden; z-index:100;
+}
+.confetti span {
+  position:absolute; width:8px; height:14px; opacity:0;
+  animation: fall 2.2s ease-out forwards;
+}
+@keyframes fall {
+  0% { transform: translateY(-30px) rotate(0deg); opacity:1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+/* Motion reduce */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="bench-canvas" width="200" height="80" style="display:none"></canvas>
+<div class="confetti" id="confetti"></div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="top">
+    <div class="brand">
+      <div class="brand-dot">K</div>
+      <div>
+        <div class="brand-name">KBL <span>TYSON</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:2px;">SPI CALIBRATOR v2.6</div>
+      </div>
+    </div>
+    <div class="top-badge" id="step-indicator">START</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progress">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0/7</div>
+  </div>
+
+  <!-- ============ SCREEN: WELCOME ============ -->
+  <section class="screen active" id="scr-welcome">
+    <div class="card welcome">
+      <div class="welcome-badge"><span class="pulse"></span>EVIDENCE-BASED SENSITIVITY</div>
+      <h1>Find your <span class="grad">perfect sens</span> in 60 seconds.</h1>
+      <p>A guided, one-question-at-a-time device analysis. No forms. No math. Just answer, and get a starting point calibrated to your exact hardware.</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n">6</div><div class="l">SIGNALS</div></div>
+        <div class="hero-stat"><div class="n">100</div><div class="l">SPI SCORE</div></div>
+        <div class="hero-stat"><div class="n">7</div><div class="l">STEPS</div></div>
+      </div>
+
+      <button class="btn btn-primary" onclick="goTo('detect')">
+        Start Assessment
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn btn-ghost" style="margin-top:10px" onclick="goTo('q-soc')">Skip to Manual Input</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: SMART DETECT ============ -->
+  <section class="screen" id="scr-detect">
+    <div class="card scan-card">
+      <div class="radar" id="radar"><div class="core">◉</div></div>
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px;">Detect your device</h2>
+      <p style="color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:6px;">We'll read GPU, refresh rate, sustained FPS &amp; touch sampling from your browser — then pre-fill the next steps.</p>
+
+      <div class="scan-steps">
+        <div class="scan-line" data-step="hw"><div class="ico">1</div><div>Hardware fingerprint</div><div class="val" id="dc-device">—</div></div>
+        <div class="scan-line" data-step="disp"><div class="ico">2</div><div>Display refresh</div><div class="val" id="dc-refresh">—</div></div>
+        <div class="scan-line" data-step="bench"><div class="ico">3</div><div>Sustained FPS</div><div class="val" id="dc-bench">—</div></div>
+        <div class="scan-line" data-step="touch"><div class="ico">4</div><div>Touch sampling</div><div class="val" id="dc-touch">—</div></div>
+      </div>
+
+      <div class="swipe-zone" id="swipe-zone">
+        <div>Swipe here fast, back &amp; forth<div class="sw-progress" id="sw-progress"></div></div>
+      </div>
+
+      <button class="btn btn-primary" id="scan-btn" onclick="runSmartScan()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+        Run Smart Scan
+      </button>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('welcome')">← Back</button>
+        <button class="btn btn-ghost" onclick="goTo('q-soc')">Skip &amp; Enter Manually →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q1 SoC ============ -->
+  <section class="screen" id="scr-q-soc">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 1 / 7</span> Processor</div>
+        <div class="step-title">What's your chipset?</div>
+        <div class="step-sub">Pick the closest match. Your GPU tier drives ~25% of the SPI score.</div>
+        <div class="auto-note" id="soc-auto-note"></div>
+      </div>
+      <div class="option-list" id="opt-soc">
+        <button class="option" data-field="soc" data-value="25"><div><div class="lbl">Snapdragon 8 Elite / A18 Pro</div><div class="sub">Flagship 2025 / iPhone Pro</div></div><div class="pts">25 pts</div></button>
+        <button class="option" data-field="soc" data-value="22"><div><div class="lbl">SD 8 Gen 3 / Dimensity 9400</div><div class="sub">2024 flagship tier</div></div><div class="pts">22 pts</div></button>
+        <button class="option" data-field="soc" data-value="18"><div><div class="lbl">SD 7+ Gen 3 / Dimensity 8300</div><div class="sub">Upper mid-range</div></div><div class="pts">18 pts</div></button>
+        <button class="option" data-field="soc" data-value="13"><div><div class="lbl">SD 6 Gen 1 / Dimensity 7050</div><div class="sub">Mid-range</div></div><div class="pts">13 pts</div></button>
+        <button class="option" data-field="soc" data-value="7"><div><div class="lbl">SD 4 Gen 2 / Helio G99</div><div class="sub">Budget gaming</div></div><div class="pts">7 pts</div></button>
+        <button class="option" data-field="soc" data-value="3"><div><div class="lbl">Helio G88 / Entry SoC</div><div class="sub">Entry-level</div></div><div class="pts">3 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('detect')">← Back</button>
+        <button class="btn btn-primary" onclick="next('soc','q-latency')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q2 Touch Latency ============ -->
+  <section class="screen" id="scr-q-latency">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 2 / 7</span> Touch Latency</div>
+        <div class="step-title">How fast does touch register?</div>
+        <div class="step-sub">Milliseconds from finger-down to on-screen response. Lower = sharper drag.</div>
+        <div class="auto-note" id="latency-auto-note"></div>
+      </div>
+      <div class="option-list" id="opt-latency">
+        <button class="option" data-field="latency" data-value="20"><div><div class="lbl">Below 20 ms</div><div class="sub">Flagship — instant feel</div></div><div class="pts">20 pts</div></button>
+        <button class="option" data-field="latency" data-value="15"><div><div class="lbl">20 – 30 ms</div><div class="sub">Great — barely noticeable</div></div><div class="pts">15 pts</div></button>
+        <button class="option" data-field="latency" data-value="9"><div><div class="lbl">30 – 40 ms</div><div class="sub">Acceptable</div></div><div class="pts">9 pts</div></button>
+        <button class="option" data-field="latency" data-value="4"><div><div class="lbl">Above 40 ms</div><div class="sub">Noticeable drag lag</div></div><div class="pts">4 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-soc')">← Back</button>
+        <button class="btn btn-primary" onclick="next('latency','q-tsr')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q3 TSR ============ -->
+  <section class="screen" id="scr-q-tsr">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 3 / 7</span> Touch Sampling Rate</div>
+        <div class="step-title">Screen touch polling rate</div>
+        <div class="step-sub">How often the screen reads your finger. Higher = smoother swipes.</div>
+        <div class="auto-note" id="tsr-auto-note"></div>
+      </div>
+      <div class="option-list" id="opt-tsr">
+        <button class="option" data-field="tsr" data-value="5"><div><div class="lbl">120 Hz</div><div class="sub">Basic</div></div><div class="pts">5 pts</div></button>
+        <button class="option" data-field="tsr" data-value="10"><div><div class="lbl">180 Hz</div><div class="sub">Common mid-range</div></div><div class="pts">10 pts</div></button>
+        <button class="option" data-field="tsr" data-value="14"><div><div class="lbl">240 Hz</div><div class="sub">Good gaming</div></div><div class="pts">14 pts</div></button>
+        <button class="option" data-field="tsr" data-value="17"><div><div class="lbl">360 Hz</div><div class="sub">Great</div></div><div class="pts">17 pts</div></button>
+        <button class="option" data-field="tsr" data-value="19"><div><div class="lbl">480 Hz</div><div class="sub">Flagship gaming</div></div><div class="pts">19 pts</div></button>
+        <button class="option" data-field="tsr" data-value="20"><div><div class="lbl">720 Hz+</div><div class="sub">Elite gaming phones</div></div><div class="pts">20 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-latency')">← Back</button>
+        <button class="btn btn-primary" onclick="next('tsr','q-rr')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q4 Refresh ============ -->
+  <section class="screen" id="scr-q-rr">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 4 / 7</span> Refresh Rate</div>
+        <div class="step-title">Display refresh rate</div>
+        <div class="step-sub">Screen refresh in Hz. Higher = more fluid aim tracking.</div>
+        <div class="auto-note" id="rr-auto-note"></div>
+      </div>
+      <div class="option-grid" id="opt-rr">
+        <button class="option" data-field="rr" data-value="6"><div class="top-row"><div class="lbl">60 Hz</div><div class="pts">6</div></div><div class="sub">Standard</div></button>
+        <button class="option" data-field="rr" data-value="10"><div class="top-row"><div class="lbl">90 Hz</div><div class="pts">10</div></div><div class="sub">Smooth</div></button>
+        <button class="option" data-field="rr" data-value="15"><div class="top-row"><div class="lbl">120 Hz+</div><div class="pts">15</div></div><div class="sub">Gaming</div></button>
+        <button class="option" data-field="rr" data-value="15"><div class="top-row"><div class="lbl">144 Hz+</div><div class="pts">15</div></div><div class="sub">Ultra smooth</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-tsr')">← Back</button>
+        <button class="btn btn-primary" onclick="next('rr','q-fps')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q5 FPS ============ -->
+  <section class="screen" id="scr-q-fps">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 5 / 7</span> FPS Stability</div>
+        <div class="step-title">In-game FPS stability</div>
+        <div class="step-sub">How stable your FPS holds during real matches (not menu).</div>
+        <div class="auto-note" id="fps-auto-note"></div>
+      </div>
+      <div class="option-list" id="opt-fps">
+        <button class="option" data-field="fps" data-value="15"><div><div class="lbl">95 – 100%</div><div class="sub">Rock solid, no drops</div></div><div class="pts">15 pts</div></button>
+        <button class="option" data-field="fps" data-value="13"><div><div class="lbl">~90%</div><div class="sub">Occasional dips</div></div><div class="pts">13 pts</div></button>
+        <button class="option" data-field="fps" data-value="10"><div><div class="lbl">~80%</div><div class="sub">Noticeable drops in fights</div></div><div class="pts">10 pts</div></button>
+        <button class="option" data-field="fps" data-value="6"><div><div class="lbl">~70% or below</div><div class="sub">Frequent stutters</div></div><div class="pts">6 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-rr')">← Back</button>
+        <button class="btn btn-primary" onclick="next('fps','q-ss')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q6 Screen size ============ -->
+  <section class="screen" id="scr-q-ss">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 6 / 7</span> Screen Size</div>
+        <div class="step-title">Display size</div>
+        <div class="step-sub">Bigger screens need higher sens — thumb travel is longer.</div>
+        <div class="auto-note" id="ss-auto-note"></div>
+      </div>
+      <div class="option-grid" id="opt-ss">
+        <button class="option" data-field="ss" data-value="5"><div class="top-row"><div class="lbl">6.0 – 6.2"</div><div class="pts">5</div></div><div class="sub">Compact</div></button>
+        <button class="option" data-field="ss" data-value="4"><div class="top-row"><div class="lbl">6.3 – 6.5"</div><div class="pts">4</div></div><div class="sub">Standard</div></button>
+        <button class="option" data-field="ss" data-value="3"><div class="top-row"><div class="lbl">6.6 – 6.8"</div><div class="pts">3</div></div><div class="sub">Large</div></button>
+        <button class="option" data-field="ss" data-value="2"><div class="top-row"><div class="lbl">6.9"+</div><div class="pts">2</div></div><div class="sub">Extra large</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-fps')">← Back</button>
+        <button class="btn btn-primary" onclick="next('ss','q-style')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Q7 Style (finger + graphics combined) ============ -->
+  <section class="screen" id="scr-q-style">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 7 / 7</span> Play Style</div>
+        <div class="step-title">How do you play?</div>
+        <div class="step-sub">These fine-tune your recommended sensitivity.</div>
+      </div>
+
+      <div class="section-title" style="margin: 10px 0 8px; font-size:12px; color:var(--muted);">Finger claw</div>
+      <div class="option-grid" id="opt-finger">
+        <button class="option" data-field="finger" data-value="2"><div class="top-row"><div class="lbl">2 Finger</div></div><div class="sub">Thumb only</div></button>
+        <button class="option" data-field="finger" data-value="3"><div class="top-row"><div class="lbl">3 Finger</div></div><div class="sub">Claw</div></button>
+        <button class="option active" data-field="finger" data-value="4"><div class="top-row"><div class="lbl">4 Finger</div></div><div class="sub">Recommended</div></button>
+        <button class="option" data-field="finger" data-value="5"><div class="top-row"><div class="lbl">5 Finger</div></div><div class="sub">Pro claw</div></button>
+      </div>
+
+      <div class="section-title" style="margin: 18px 0 8px; font-size:12px; color:var(--muted);">Graphics preset</div>
+      <div class="option-grid" id="opt-graphics">
+        <button class="option" data-field="graphics" data-value="smooth"><div class="top-row"><div class="lbl">Smooth</div></div><div class="sub">Max FPS</div></button>
+        <button class="option active" data-field="graphics" data-value="standard"><div class="top-row"><div class="lbl">Standard</div></div><div class="sub">Balanced</div></button>
+        <button class="option" data-field="graphics" data-value="ultra"><div class="top-row"><div class="lbl">Ultra</div></div><div class="sub">Best visuals</div></button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-ss')">← Back</button>
+        <button class="btn btn-primary" onclick="doCalculate()">
+          Analyze My Device
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANALYZING ============ -->
+  <section class="screen" id="scr-analyzing">
+    <div class="card analyzing">
+      <div class="spinner"></div>
+      <h2>Analyzing your device…</h2>
+      <p>Cross-referencing hardware signals</p>
+      <div class="analyzing-log" id="analyzing-log">Loading…</div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="scr-result">
+    <div class="card result-hero">
+      <div class="spi-label">YOUR SPI SCORE</div>
+      <div class="spi-display" id="spi-num">0</div>
+      <div class="spi-max">/ 100</div>
+      <div>
+        <div class="class-badge-hero" id="class-badge">—</div>
+        <div class="class-name-hero" id="class-name">—</div>
+      </div>
+      <div class="gauge"><div class="gauge-fill" id="gauge-fill"></div></div>
+      <div class="gauge-ticks">
+        <div>LOW-END</div><div>ENTRY</div><div>BALANCED</div><div>COMPETE</div><div>ELITE</div>
+      </div>
+
+      <div class="sens-hero">
+        <div class="lbl">RECOMMENDED GENERAL SENSITIVITY</div>
+        <div class="val" id="calibrated-val">0</div>
+        <div class="note">Starting point — validate in Training Mode</div>
+        <div class="calib">
+          <button onclick="nudgeCalibration(-2)" title="Overshoots — lower">−</button>
+          <button onclick="resetCalibration()" title="Reset" style="width:auto;padding:0 14px;font-size:11px;font-family:'JetBrains Mono',monospace;">RESET</button>
+          <button onclick="nudgeCalibration(2)" title="Undershoots — raise">+</button>
+        </div>
+      </div>
+
+      <div class="sens-grid">
+        <div class="sens-cell"><span class="k">Red Dot</span><span class="v" id="ai-reddot">—</span></div>
+        <div class="sens-cell"><span class="k">2× Scope</span><span class="v" id="ai-2x">—</span></div>
+        <div class="sens-cell"><span class="k">4× Scope</span><span class="v" id="ai-4x">—</span></div>
+        <div class="sens-cell"><span class="k">AWM / 8×</span><span class="v" id="ai-awm">—</span></div>
+        <div class="sens-cell" style="grid-column: span 2;"><span class="k">Free Look</span><span class="v" id="ai-freelook">—</span></div>
+      </div>
+    </div>
+
+    <!-- Classification -->
+    <div class="card section">
+      <div class="section-head">
+        <div class="section-title">Classification</div>
+        <div class="section-tag" id="tier-tag">—</div>
+      </div>
+      <div id="recommendation" style="font-size:13px;line-height:1.6;color:var(--muted);"></div>
+    </div>
+
+    <!-- Strengths / Weaknesses -->
+    <div class="card section">
+      <div class="section-head">
+        <div class="section-title">Your Device Profile</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:14px;">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--good);margin-bottom:8px;letter-spacing:.1em;">STRENGTHS</div>
+          <div class="sw-list" id="strengths-list"></div>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--warn);margin-bottom:8px;letter-spacing:.1em;">WEAKNESSES</div>
+          <div class="sw-list" id="weaknesses-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Play traits -->
+    <div class="card section">
+      <div class="section-head"><div class="section-title">Gameplay Traits</div></div>
+      <div class="breakdown-row"><span class="name">One-Tap Difficulty</span><span class="val" id="onetap">—</span></div>
+      <div class="breakdown-row"><span class="name">Headshot Consistency</span><span class="val" id="hs-diff">—</span></div>
+      <div class="breakdown-row"><span class="name">Recommended Finger Pressure</span><span class="val" id="finger-press">—</span></div>
+      <div class="section-head" style="margin-top:14px;"><div class="section-title" style="font-size:11px;">Drag Styles That Fit You</div></div>
+      <div class="tag-row" id="drag-tags"></div>
+    </div>
+
+    <!-- Breakdown -->
+    <div class="card section">
+      <div class="section-head"><div class="section-title">Score Breakdown</div></div>
+      <div class="breakdown-row"><span class="name">Processor (SoC)</span><span class="val" id="b-soc">— / 25</span></div>
+      <div class="breakdown-row"><span class="name">Touch Latency</span><span class="val" id="b-latency">— / 20</span></div>
+      <div class="breakdown-row"><span class="name">Touch Sampling Rate</span><span class="val" id="b-tsr">— / 20</span></div>
+      <div class="breakdown-row"><span class="name">Refresh Rate</span><span class="val" id="b-rr">— / 15</span></div>
+      <div class="breakdown-row"><span class="name">FPS Stability</span><span class="val" id="b-fps">— / 15</span></div>
+      <div class="breakdown-row"><span class="name">Screen Size</span><span class="val" id="b-ss">— / 5</span></div>
+      <div class="breakdown-row total"><span class="name">TOTAL SPI</span><span class="val" id="b-total">— / 100</span></div>
+    </div>
+
+    <!-- Pro tip -->
+    <div class="tip">
+      <div class="tip-head" id="pro-tip-num">PRO TIP</div>
+      <div class="tip-text" id="pro-tip-text">—</div>
+    </div>
+
+    <!-- Actions -->
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn btn-ghost" onclick="restart()">↻ Restart</button>
+      <button class="btn btn-primary" onclick="copyResult()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy &amp; Share
+      </button>
+    </div>
+
+    <div class="footer">
+      Built by <a href="https://youtube.com/@kbltyson27" target="_blank">KBL TYSON</a> · SPI is a heuristic — validate live<br>
+      <span style="opacity:.6">Not an official BGMI/PUBG formula</span>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   STATE + FLOW
+   ========================================================= */
+const state = { soc:0, latency:0, tsr:0, rr:0, fps:0, ss:0, finger:4, graphics:'standard' };
+const maxes = { soc:25, latency:20, tsr:20, rr:15, fps:15, ss:5 };
+let baseRecommendation = null;
+let calibratedValue = null;
+let calibrationLogged = false;
+
+const flow = ['welcome','detect','q-soc','q-latency','q-tsr','q-rr','q-fps','q-ss','q-style','analyzing','result'];
+const stepMap = { 'q-soc':1,'q-latency':2,'q-tsr':3,'q-rr':4,'q-fps':5,'q-ss':6,'q-style':7 };
+
+function goTo(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('scr-'+name);
+  if (!el) return;
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateProgress(name);
+}
+function updateProgress(name){
+  const prog = document.getElementById('progress');
+  const step = stepMap[name];
+  const badge = document.getElementById('step-indicator');
+  if (step){
+    prog.classList.add('show');
+    const pct = (step / 7) * 100;
+    document.getElementById('progress-fill').style.width = pct+'%';
+    document.getElementById('progress-label').textContent = step+'/7';
+    badge.textContent = 'STEP '+step;
+  } else {
+    prog.classList.remove('show');
+    if (name==='welcome') badge.textContent='START';
+    else if (name==='detect') badge.textContent='SCAN';
+    else if (name==='analyzing') badge.textContent='ANALYZE';
+    else if (name==='result') badge.textContent='RESULT';
+  }
+}
+
+/* ---------- Option clicks (delegated) ---------- */
+document.addEventListener('click', function(e){
+  const opt = e.target.closest('.option');
+  if (!opt) return;
+  const field = opt.dataset.field;
+  let val = opt.dataset.value;
+  const num = Number(val);
+  if (!isNaN(num) && field !== 'graphics') val = num;
+  state[field] = val;
+  // clear siblings
+  document.querySelectorAll('.option[data-field="'+field+'"]').forEach(o => o.classList.remove('active'));
+  opt.classList.add('active');
+});
+
+/* ---------- Next helper (requires selection) ---------- */
+function next(field, target){
+  if (!state[field]) {
+    // gentle nudge
+    const container = document.getElementById('opt-'+field);
+    if (container){
+      container.style.animation = 'shake .35s';
+      setTimeout(()=> container.style.animation = '', 400);
+    }
+    alert('Please pick an option first (or run Smart Scan).');
+    return;
+  }
+  goTo(target);
+}
+
+function selectOption(field, value){
+  state[field] = value;
+  document.querySelectorAll('.option[data-field="'+field+'"]').forEach(o=>{
+    o.classList.toggle('active', String(o.dataset.value) === String(value));
+  });
+}
+function setAutoNote(field, text){
+  const el = document.getElementById(field+'-auto-note');
+  if (!el) return;
+  el.textContent = '⚡ Auto-filled — ' + text;
+  el.classList.add('show');
+}
+
+/* =========================================================
+   SMART SCAN
+   ========================================================= */
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function setStep(name, status){
+  const el = document.querySelector('.scan-line[data-step="'+name+'"]');
+  if (!el) return;
+  el.classList.remove('active','done');
+  if (status) el.classList.add(status);
+}
+function showChip(id, val){
+  const el = document.getElementById('dc-'+id);
+  if (el) el.textContent = val;
+}
+
+function getGPUInfo(){
+  try{
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    if (!gl) return null;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    return dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  }catch(e){ return null; }
+}
+function shortGPU(str){
+  let m = str.match(/Adreno(?:\s*\(TM\))?\s*(\d+)/i);
+  if (m) return 'Adreno '+m[1];
+  m = str.match(/Mali-G(\d+)/i);
+  if (m) return 'Mali-G'+m[1];
+  if (/apple/i.test(str)) return 'Apple GPU';
+  return str.length > 22 ? str.slice(0,22)+'…' : str;
+}
+function scoreSoCFromGPU(str){
+  const s = str.toLowerCase();
+  if (s.includes('apple')) return { score:22, label:'Apple GPU (iOS)' };
+  let m = s.match(/adreno(?:\s*\(tm\))?\s*(\d+)/);
+  if (m){
+    const n = parseInt(m[1],10);
+    if (n>=800) return { score:25, label:'Adreno '+n };
+    if (n>=730) return { score:22, label:'Adreno '+n };
+    if (n>=700) return { score:18, label:'Adreno '+n };
+    if (n>=640) return { score:13, label:'Adreno '+n };
+    if (n>=600) return { score:7, label:'Adreno '+n };
+    return { score:3, label:'Adreno '+n };
+  }
+  m = s.match(/mali-g(\d+)/);
+  if (m){
+    const n = parseInt(m[1],10);
+    if (n>=900) return { score:25, label:'Mali-G'+n };
+    if (n>=700) return { score:22, label:'Mali-G'+n };
+    if (n>=600) return { score:18, label:'Mali-G'+n };
+    if (n>=70)  return { score:13, label:'Mali-G'+n };
+    if (n>=55)  return { score:7,  label:'Mali-G'+n };
+    return { score:3, label:'Mali-G'+n };
+  }
+  if (s.includes('powervr')) return { score:13, label:'PowerVR (est.)' };
+  return null;
+}
+function estimateSoC(gpuStr, cores, ram){
+  if (gpuStr){
+    const r = scoreSoCFromGPU(gpuStr);
+    if (r) return { score:r.score, source:'GPU signature — '+r.label };
+  }
+  let score = 13;
+  if (cores>=8 && ram>=8) score=22;
+  else if (cores>=8 && ram>=6) score=18;
+  else if (cores>=6) score=13;
+  else if (cores>=4) score=7;
+  else score=3;
+  return { score:score, source:'estimated from CPU cores / RAM' };
+}
+function getDeviceModel(){
+  const ua = navigator.userAgent;
+  if (/iPhone/i.test(ua)) return 'iPhone';
+  if (/iPad/i.test(ua)) return 'iPad';
+  const m = ua.match(/;\s*([A-Za-z0-9\-_ ]+?)\s*Build\//);
+  if (m) return m[1].trim();
+  if (/Android/i.test(ua)) return 'Android';
+  return 'Unknown';
+}
+function estimateScreenSize(h,w){
+  const H = Math.max(h,w);
+  if (H<=780) return 5;
+  if (H<=840) return 4;
+  if (H<=910) return 3;
+  return 2;
+}
+function measureRefreshRate(){
+  return new Promise(function(resolve){
+    let frames=0, start=null;
+    function loop(ts){
+      if (start===null) start=ts;
+      frames++;
+      if (ts-start<1000) requestAnimationFrame(loop);
+      else{
+        const fps = Math.round(frames*1000/(ts-start));
+        const common = [60,90,120,144,165,240];
+        let closest=common[0], best=Math.abs(common[0]-fps);
+        for (let i=1;i<common.length;i++){
+          const d = Math.abs(common[i]-fps);
+          if (d<best){ best=d; closest=common[i]; }
+        }
+        resolve(closest);
+      }
+    }
+    requestAnimationFrame(loop);
+  });
+}
+function runBenchmark(targetRefresh, duration){
+  return new Promise(function(resolve){
+    const canvas = document.getElementById('bench-canvas');
+    const ctx = canvas.getContext('2d');
+    let frames=0, start=null;
+    const N=160, parts=[];
+    for (let i=0;i<N;i++) parts.push({x:Math.random()*200,y:Math.random()*80,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5});
+    function tick(ts){
+      if (start===null) start=ts;
+      frames++;
+      ctx.clearRect(0,0,200,80);
+      ctx.fillStyle='#ff6b35';
+      for (let i=0;i<parts.length;i++){
+        const p=parts[i]; p.x+=p.vx; p.y+=p.vy;
+        if (p.x<0||p.x>200) p.vx*=-1;
+        if (p.y<0||p.y>80) p.vy*=-1;
+        ctx.fillRect(p.x,p.y,2,2);
+      }
+      if (ts-start<duration) requestAnimationFrame(tick);
+      else{
+        const achieved = frames*1000/(ts-start);
+        const pct = Math.min(100, Math.round(achieved/targetRefresh*100));
+        resolve(pct);
+      }
+    }
+    requestAnimationFrame(tick);
+  });
+}
+function runTouchTest(duration){
+  return new Promise(function(resolve){
+    const zone = document.getElementById('swipe-zone');
+    const bar = document.getElementById('sw-progress');
+    bar.style.width='0%';
+    let timestamps=[], start=null, finished=false;
+    function handleMove(e){
+      const now = performance.now();
+      if (e.getCoalescedEvents){
+        const c = e.getCoalescedEvents();
+        if (c && c.length) for (let i=0;i<c.length;i++) timestamps.push(c[i].timeStamp);
+        else timestamps.push(now);
+      } else timestamps.push(now);
+    }
+    function onStart(){ if (start===null) start=performance.now(); }
+    zone.addEventListener('pointerdown', onStart);
+    zone.addEventListener('pointermove', handleMove);
+    zone.addEventListener('touchmove', handleMove, {passive:true});
+    const interval = setInterval(function(){
+      if (start!==null){
+        const el = performance.now() - start;
+        bar.style.width = Math.min(100, el/duration*100)+'%';
+        if (el>=duration && !finished) finish();
+      }
+    },50);
+    const timeout = setTimeout(function(){ if (!finished) finish(true); }, duration+3500);
+    function finish(skipped){
+      finished=true;
+      clearInterval(interval); clearTimeout(timeout);
+      zone.removeEventListener('pointerdown', onStart);
+      zone.removeEventListener('pointermove', handleMove);
+      zone.removeEventListener('touchmove', handleMove);
+      if (skipped || timestamps.length<3){ resolve(null); return; }
+      timestamps.sort((a,b)=>a-b);
+      const diffs=[];
+      for (let i=1;i<timestamps.length;i++){
+        const d = timestamps[i]-timestamps[i-1];
+        if (d>0.1 && d<40) diffs.push(d);
+      }
+      if (!diffs.length){ resolve(null); return; }
+      let sum=0; for (let i=0;i<diffs.length;i++) sum+=diffs[i];
+      resolve(1000/(sum/diffs.length));
+    }
+  });
+}
+
+function applyDetectedValues(data){
+  selectOption('soc', data.socResult.score);
+  setAutoNote('soc', data.socResult.source);
+
+  const socScore = data.socResult.score;
+  const latVal = socScore>=22?20 : socScore>=18?15 : socScore>=10?9 : 4;
+  selectOption('latency', latVal);
+  setAutoNote('latency','estimated from chipset tier');
+
+  if (data.tsrHz){
+    const h = data.tsrHz;
+    const tsrVal = h>=650?20 : h>=440?19 : h>=330?17 : h>=200?14 : h>=150?10 : 5;
+    selectOption('tsr', tsrVal);
+    setAutoNote('tsr','measured via swipe test (~'+Math.round(h)+' Hz)');
+  }
+
+  const rrVal = data.refreshRate>=120?15 : data.refreshRate>=90?10 : 6;
+  selectOption('rr', rrVal);
+  setAutoNote('rr','measured live ('+data.refreshRate+' Hz)');
+
+  const fpsVal = data.benchPct>=93?15 : data.benchPct>=83?13 : data.benchPct>=73?10 : 6;
+  selectOption('fps', fpsVal);
+  setAutoNote('fps','benchmarked '+data.benchPct+'% sustained');
+
+  selectOption('ss', data.screenSizeEst);
+  setAutoNote('ss','estimated from screen resolution');
+}
+
+async function runSmartScan(){
+  const btn = document.getElementById('scan-btn');
+  const radar = document.getElementById('radar');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.innerHTML = 'Scanning…';
+  radar.classList.add('scanning');
+
+  document.querySelectorAll('.scan-line').forEach(el => el.classList.remove('active','done'));
+
+  // HW
+  setStep('hw','active'); await sleep(400);
+  const gpu = getGPUInfo();
+  const cores = navigator.hardwareConcurrency || 4;
+  const ram = navigator.deviceMemory || 4;
+  const device = getDeviceModel();
+  const socResult = estimateSoC(gpu, cores, ram);
+  showChip('device', device + ' · ' + (gpu ? shortGPU(gpu) : 'GPU N/A'));
+  setStep('hw','done');
+
+  // Display
+  setStep('disp','active');
+  const refreshRate = await measureRefreshRate();
+  const screenSizeEst = estimateScreenSize(screen.height, screen.width);
+  showChip('refresh', refreshRate+' Hz');
+  setStep('disp','done');
+
+  // Bench
+  setStep('bench','active');
+  const benchPct = await runBenchmark(refreshRate, 2000);
+  showChip('bench', benchPct+'% sustained');
+  setStep('bench','done');
+
+  // Touch
+  setStep('touch','active');
+  const hasTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  let tsrHz = null;
+  if (hasTouch){
+    document.getElementById('swipe-zone').classList.add('show');
+    tsrHz = await runTouchTest(2200);
+    document.getElementById('swipe-zone').classList.remove('show');
+  }
+  if (tsrHz) showChip('touch', Math.round(tsrHz)+' Hz');
+  else showChip('touch', hasTouch ? 'Skipped' : 'No touchscreen');
+  setStep('touch','done');
+
+  applyDetectedValues({ socResult, refreshRate, benchPct, tsrHz, screenSizeEst });
+
+  radar.classList.remove('scanning');
+  btn.disabled = false;
+  btn.innerHTML = '✓ Scan Complete — Continue';
+  btn.onclick = () => goTo('q-soc');
+}
+
+/* =========================================================
+   SCORING & RESULT
+   ========================================================= */
+const proTips = [
+  { num:'#01', text:'Increase General by +2 if you keep stopping below the head during drag.' },
+  { num:'#02', text:'Lower General by 3 points if your crosshair overshoots after lifting your finger.' },
+  { num:'#03', text:'Always test sensitivity in Training Mode on a stationary dummy first.' },
+  { num:'#04', text:'High TSR devices respond faster — you can afford slightly lower sensitivity.' },
+  { num:'#05', text:'On 60 Hz screens, slightly higher sensitivity compensates for lower refresh.' },
+  { num:'#06', text:'Drag speed should stay consistent — practice the same motion every time.' },
+  { num:'#07', text:'Large screens need slightly higher sensitivity to cover thumb travel.' },
+  { num:'#08', text:'Stable FPS means your drag timing is predictable — lock your settings.' },
+  { num:'#09', text:'Cold phone = better FPS. Game in short sessions if your device heats up.' },
+  { num:'#10', text:'Turn off background apps before ranked matches to maximize FPS stability.' },
+  { num:'#11', text:'The goal of sensitivity is consistency, not speed. Slow &amp; accurate beats fast &amp; messy.' },
+  { num:'#12', text:'One-tap headshots require higher sensitivity than drag shots. Train both separately.' },
+  { num:'#13', text:'Use 2 fingers for movement and 2 for aim — 4-finger HUD is the most stable.' },
+  { num:'#14', text:'Recalculate SPI every time you change your phone case — grip angle matters.' },
+  { num:'#15', text:'Sens that feels "too slow" in lobby will feel perfect under ranked pressure.' },
+  { num:'#16', text:"Don't copy pro sens. Their hardware differs from yours." },
+  { num:'#17', text:'Test headshots by aiming neck-up — if you stop at forehead, sens is perfect.' },
+  { num:'#18', text:'High touch latency? Slow your drag speed — fast flicks overshoot on laggy panels.' },
+  { num:'#19', text:'On Ultra graphics, FPS dips in fights — drop to Standard if kills feel inconsistent.' },
+  { num:'#20', text:'5-finger claw needs slightly lower General sens — thumbs travel less.' },
+  { num:'#21', text:'A weaker SoC benefits from higher sens — less precision, more raw coverage.' }
+];
+function getRandomTip(){ return proTips[Math.floor(Math.random()*proTips.length)]; }
+
+function getDeviceClass(spi){
+  if (spi>=90) return { name:'Elite Gaming', color:'#c084fc', badge:'ELITE', bg:'rgba(192,132,252,0.15)' };
+  if (spi>=75) return { name:'Competitive', color:'#60a5fa', badge:'COMPETITIVE', bg:'rgba(96,165,250,0.15)' };
+  if (spi>=55) return { name:'Balanced', color:'#34d399', badge:'BALANCED', bg:'rgba(52,211,153,0.15)' };
+  if (spi>=35) return { name:'Entry Gaming', color:'#fbbf24', badge:'ENTRY', bg:'rgba(251,191,36,0.15)' };
+  return { name:'Low-End Device', color:'#f87171', badge:'LOW-END', bg:'rgba(248,113,113,0.15)' };
+}
+function getBaseSens(spi){ return 172 - (spi/100)*68; }
+function getFingerAdj(v){ return {2:1.00,3:0.97,4:0.94,5:0.90}[v] || 1.00; }
+function getGraphicsAdj(v){ return {smooth:1.03,standard:1.00,ultra:0.95}[v] || 1.00; }
+function getAISensitivity(spi,fv,gv){
+  const base = getBaseSens(spi)*getFingerAdj(fv)*getGraphicsAdj(gv);
+  const g = Math.round(base);
+  return { general:g, reddot:Math.round(g*0.70), x2:Math.round(g*0.61), x4:Math.round(g*0.52), awm:Math.round(g*0.13), freelook:Math.round(g*0.47) };
+}
+function getStrengthsWeaknesses(soc,lat,tsr,rr,fps,ss){
+  const S=[], W=[];
+  if (soc>=18) S.push('Powerful chipset — handles high-refresh gameplay');
+  else if (soc>=10) S.push('Capable mid-range chipset');
+  else W.push('Weaker chipset — may struggle in fights');
+  if (lat>=15) S.push('Very low touch latency — sharp drag response');
+  else if (lat>=9) S.push('Acceptable touch latency');
+  else W.push('Higher touch latency — drag feel is delayed');
+  if (tsr>=17) S.push('Excellent touch sampling');
+  else if (tsr>=10) S.push('Good touch response');
+  else W.push('Lower touch response — need faster drags');
+  if (rr>=15) S.push('Smooth 120 Hz+ display');
+  else if (rr>=10) S.push('Decent 90 Hz display');
+  else W.push('Low refresh rate — aim feels less fluid');
+  if (fps>=13) S.push('Stable in-game FPS');
+  else W.push('FPS drops likely during squad fights');
+  if (ss>=4) S.push('Comfortable screen size');
+  else W.push('Large screen — thumb travel is higher');
+  if (!S.length) S.push('—'); if (!W.length) W.push('—');
+  return { strengths:S, weaknesses:W };
+}
+function getDragStyles(spi){
+  const all = ['Slow Drag','Medium Drag','Fast Drag','Very Fast Drag'];
+  let active;
+  if (spi>=80) active=['Slow Drag','Medium Drag'];
+  else if (spi>=60) active=['Medium Drag','Fast Drag'];
+  else if (spi>=40) active=['Fast Drag','Very Fast Drag'];
+  else active=['Very Fast Drag'];
+  return all.map(s=>({label:s, active:active.includes(s)}));
+}
+function getHSDiff(spi){
+  if (spi>=85) return { label:'⭐⭐⭐⭐⭐ Easy', color:'var(--good)' };
+  if (spi>=70) return { label:'⭐⭐⭐⭐ Medium', color:'var(--accent-2)' };
+  if (spi>=55) return { label:'⭐⭐⭐ Average', color:'var(--warn)' };
+  if (spi>=35) return { label:'⭐⭐ Difficult', color:'var(--accent)' };
+  return { label:'⭐ Very Difficult', color:'var(--bad)' };
+}
+function getFingerPressure(spi){
+  if (spi>=75) return { label:'Light', color:'var(--good)' };
+  if (spi>=50) return { label:'Medium', color:'var(--accent-2)' };
+  return { label:'Firm', color:'var(--accent)' };
+}
+function getOneTap(spi){
+  if (spi>=75) return { label:'Easy', color:'var(--good)' };
+  if (spi>=50) return { label:'Medium', color:'var(--accent-2)' };
+  return { label:'Hard', color:'var(--bad)' };
+}
+function getClassification(spi){
+  if (spi>=90) return { name:'Apex Device', badge:'S-TIER', color:'#c084fc',
+    rec:'<b style="color:var(--text)">Run it slightly lower.</b><br>Elite hardware + this TSR precision overshoots at stock sensitivity. Lock your sens and don\'t touch it mid-season.' };
+  if (spi>=75) return { name:'Competitive Ready', badge:'A-TIER', color:'#60a5fa',
+    rec:'<b style="color:var(--text)">Standard sensitivity range works.</b><br>Strong hardware. Minor per-map tuning, especially in large squad fights.' };
+  if (spi>=60) return { name:'Solid Mid-Range', badge:'B-TIER', color:'#34d399',
+    rec:'<b style="color:var(--text)">Moderate sensitivity recommended.</b><br>Good device with minor lag possible. Compensate with slightly faster drags.' };
+  if (spi>=45) return { name:'Entry Competitive', badge:'C-TIER', color:'#fbbf24',
+    rec:'<b style="color:var(--text)">Go higher sensitivity.</b><br>Playable but limited touch response. Prioritize consistency over speed.' };
+  return { name:'Low-End Hardware', badge:'D-TIER', color:'#f87171',
+    rec:'<b style="color:var(--text)">Use high sensitivity.</b><br>Hardware struggles. Drop graphics preset before tuning sens further.' };
+}
+
+function doCalculate(){
+  const { soc,latency,tsr,rr,fps,ss } = state;
+  if (!soc||!latency||!tsr||!rr||!fps||!ss){
+    alert('Please complete all steps first, or run the Smart Scan.');
+    return;
+  }
+  goTo('analyzing');
+  const log = document.getElementById('analyzing-log');
+  const lines = [
+    'Cross-referencing SoC signature…',
+    'Weighing touch stack…',
+    'Modeling drag consistency…',
+    'Computing SPI…',
+    'Building recommendation…'
+  ];
+  let i=0;
+  log.textContent = lines[0];
+  const iv = setInterval(()=>{
+    i++;
+    if (i<lines.length) log.textContent = lines[i];
+    else clearInterval(iv);
+  }, 500);
+  setTimeout(()=>{ clearInterval(iv); showResult(); }, 2600);
+}
+
+function showResult(){
+  const { soc,latency,tsr,rr,fps,ss,finger,graphics } = state;
+  const spi = soc+latency+tsr+rr+fps+ss;
+
+  goTo('result');
+
+  // Number reveal
+  const el = document.getElementById('spi-num');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) el.textContent = spi;
+  else {
+    const t0 = performance.now(), dur = 900;
+    (function up(n){
+      const t = Math.min(1, (n-t0)/dur);
+      const e = 1 - Math.pow(1-t, 3);
+      el.textContent = Math.round(spi*e);
+      if (t<1) requestAnimationFrame(up); else el.textContent = spi;
+    })(performance.now());
+  }
+
+  const dc = getDeviceClass(spi);
+  const gauge = document.getElementById('gauge-fill');
+  gauge.style.width = spi + '%';
+  gauge.style.background = 'linear-gradient(90deg, '+dc.color+', var(--accent-2))';
+  gauge.style.boxShadow = '0 0 18px ' + dc.color;
+
+  const badge = document.getElementById('class-badge');
+  badge.textContent = dc.badge;
+  badge.style.background = dc.bg;
+  badge.style.color = dc.color;
+  badge.style.border = '1px solid '+dc.color;
+  document.getElementById('class-name').textContent = dc.name;
+  document.getElementById('class-name').style.color = dc.color;
+
+  // Sensitivity
+  const ai = getAISensitivity(spi, Number(finger)||4, graphics);
+  baseRecommendation = ai.general;
+  calibratedValue = ai.general;
+  calibrationLogged = false;
+  document.getElementById('calibrated-val').textContent = ai.general;
+  document.getElementById('ai-reddot').textContent = ai.reddot;
+  document.getElementById('ai-2x').textContent = ai.x2;
+  document.getElementById('ai-4x').textContent = ai.x4;
+  document.getElementById('ai-awm').textContent = ai.awm;
+  document.getElementById('ai-freelook').textContent = ai.freelook;
+
+  // Classification block
+  const cls = getClassification(spi);
+  document.getElementById('recommendation').innerHTML = cls.rec;
+  document.getElementById('tier-tag').textContent = cls.badge;
+  document.getElementById('tier-tag').style.color = cls.color;
+
+  // Strengths / weaknesses
+  const sw = getStrengthsWeaknesses(soc,latency,tsr,rr,fps,ss);
+  document.getElementById('strengths-list').innerHTML = sw.strengths.map(s => '<div class="sw-item"><span class="ico" style="color:var(--good)">✓</span><span>'+s+'</span></div>').join('');
+  document.getElementById('weaknesses-list').innerHTML = sw.weaknesses.map(w => '<div class="sw-item"><span class="ico" style="color:var(--warn)">⚠</span><span>'+w+'</span></div>').join('');
+
+  // Traits
+  const hs = getHSDiff(spi);
+  document.getElementById('hs-diff').innerHTML = '<span style="color:'+hs.color+'">'+hs.label+'</span>';
+  const fp = getFingerPressure(spi);
+  document.getElementById('finger-press').innerHTML = '<span style="color:'+fp.color+'">'+fp.label+'</span>';
+  const ot = getOneTap(spi);
+  document.getElementById('onetap').innerHTML = '<span style="color:'+ot.color+'">'+ot.label+'</span>';
+
+  // Drag styles
+  const drags = getDragStyles(spi);
+  document.getElementById('drag-tags').innerHTML = drags.map(d => '<span class="tag '+(d.active?'good':'')+'">'+(d.active?'✓ ':'')+d.label+'</span>').join('');
+
+  // Breakdown
+  document.getElementById('b-soc').textContent = soc+' / 25';
+  document.getElementById('b-latency').textContent = latency+' / 20';
+  document.getElementById('b-tsr').textContent = tsr+' / 20';
+  document.getElementById('b-rr').textContent = rr+' / 15';
+  document.getElementById('b-fps').textContent = fps+' / 15';
+  document.getElementById('b-ss').textContent = ss+' / 5';
+  document.getElementById('b-total').textContent = spi+' / 100';
+
+  // Tip
+  const tip = getRandomTip();
+  document.getElementById('pro-tip-num').textContent = 'PRO TIP ' + tip.num;
+  document.getElementById('pro-tip-text').innerHTML = tip.text;
+
+  // Confetti for elite tier
+  if (spi>=75) fireConfetti(dc.color);
+}
+
+function nudgeCalibration(d){
+  if (baseRecommendation===null) return;
+  if (calibratedValue===null) calibratedValue = baseRecommendation;
+  calibratedValue += d;
+  calibrationLogged = true;
+  document.getElementById('calibrated-val').textContent = calibratedValue;
+}
+function resetCalibration(){
+  if (baseRecommendation===null) return;
+  calibratedValue = baseRecommendation;
+  calibrationLogged = false;
+  document.getElementById('calibrated-val').textContent = calibratedValue;
+}
+
+function restart(){
+  Object.keys(state).forEach(k=>{
+    if (k==='finger') state[k]=4;
+    else if (k==='graphics') state[k]='standard';
+    else state[k]=0;
+  });
+  document.querySelectorAll('.option').forEach(o=>{
+    if ((o.dataset.field==='finger' && o.dataset.value==='4') ||
+        (o.dataset.field==='graphics' && o.dataset.value==='standard'))
+      o.classList.add('active');
+    else o.classList.remove('active');
+  });
+  document.querySelectorAll('.auto-note').forEach(n => n.classList.remove('show'));
+  goTo('welcome');
+}
+
+function copyResult(){
+  const spi = document.getElementById('spi-num').textContent;
+  const dc = document.getElementById('class-name').textContent;
+  const g = document.getElementById('calibrated-val').textContent;
+  const rd = document.getElementById('ai-reddot').textContent;
+  const x2 = document.getElementById('ai-2x').textContent;
+  const x4 = document.getElementById('ai-4x').textContent;
+  const aw = document.getElementById('ai-awm').textContent;
+  const fl = document.getElementById('ai-freelook').textContent;
+  const cal = calibrationLogged ? ('Calibrated: '+calibratedValue+'\n') : '';
+  const text =
+'━━━━━━━━━━━━━━━━━━\n'+
+'🔥 KBL TYSON SPI ASSESSMENT\n'+
+'━━━━━━━━━━━━━━━━━━\n'+
+'SPI Score  : '+spi+' / 100\n'+
+'Class      : '+dc+'\n\n'+
+'🎯 SENSITIVITY (starting point)\n'+
+'General    : '+g+'\n'+
+'Red Dot    : '+rd+'\n'+
+'2× Scope   : '+x2+'\n'+
+'4× Scope   : '+x4+'\n'+
+'AWM / 8×   : '+aw+'\n'+
+'Free Look  : '+fl+'\n'+
+cal+
+'━━━━━━━━━━━━━━━━━━\n'+
+'📲 https://youtube.com/@kbltyson27';
+
+  const doneUI = ()=> {
+    const btn = event ? event.currentTarget : null;
+    if (!btn) return;
+    const original = btn.innerHTML;
+    btn.innerHTML = '✓ Copied!';
+    btn.style.background = 'linear-gradient(135deg, var(--good), #7be0a7)';
+    setTimeout(()=>{ btn.innerHTML = original; btn.style.background=''; }, 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(doneUI).catch(()=>{
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); doneUI(); } catch(e){ alert('Copy failed'); }
+      document.body.removeChild(ta);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); doneUI(); } catch(e){ alert('Copy failed'); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* Confetti */
+function fireConfetti(color){
+  const c = document.getElementById('confetti');
+  const colors = [color, '#ff6b35', '#ffd23f', '#c084fc', '#60a5fa'];
+  for (let i=0;i<60;i++){
+    const p = document.createElement('span');
+    p.style.left = Math.random()*100+'vw';
+    p.style.top = (-30 - Math.random()*40)+'px';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDelay = (Math.random()*0.6)+'s';
+    p.style.transform = 'rotate('+(Math.random()*360)+'deg)';
+    c.appendChild(p);
+    setTimeout(()=>p.remove(), 3200);
+  }
+}
+
+updateProgress('welcome');
+</script>
+</body>
+</html>
