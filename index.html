@@ -2,25 +2,27 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPI Assessment — Evidence-Based Sensitivity Calibration by KBL TYSON</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SPI Calibrator — KBL TYSON</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Unbounded:wght@500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@600;700;800&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
   --bg: #0a0416;
-  --surface: rgba(255,255,255,0.07);
-  --surface-solid: rgba(255,255,255,0.05);
-  --glass-grad: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02));
-  --border: rgba(255,255,255,0.10);
-  --border-strong: rgba(255,255,255,0.22);
+  --bg-2: #120826;
+  --surface: rgba(255,255,255,0.05);
+  --surface-2: rgba(255,255,255,0.08);
+  --glass: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+  --border: rgba(255,255,255,0.09);
+  --border-strong: rgba(255,255,255,0.18);
   --accent: #ff6b35;
-  --accent2: #ffd23f;
+  --accent-2: #ffd23f;
   --gold: #f5c451;
-  --text: #f2eefc;
+  --text: #f6f2ff;
   --muted: #9a95b5;
+  --muted-2: #6d6885;
   --good: #3ddc84;
   --warn: #ffb347;
   --bad: #ff4f4f;
@@ -31,1093 +33,1205 @@
   --lowend: #f87171;
 }
 
+html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+
 body {
-  background: linear-gradient(160deg, #0d0620 0%, #1a0b3d 22%, #2b0f4e 42%, #0f2a4a 62%, #1a0b3d 82%, #0a0416 100%);
-  background-size: 340% 340%;
-  animation: gradientShift 22s ease infinite;
-  color: var(--text);
-  font-family: 'Space Grotesk', sans-serif;
-  min-height: 100vh;
-  padding: 0 0 60px;
-  position: relative;
-  overflow-x: hidden;
-}
-@keyframes gradientShift {
-  0% { background-position: 0% 30%; }
-  50% { background-position: 100% 70%; }
-  100% { background-position: 0% 30%; }
-}
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
   background:
-    radial-gradient(680px 520px at 8% -6%, rgba(255,107,53,0.30), transparent 62%),
-    radial-gradient(560px 480px at 108% 14%, rgba(255,210,63,0.20), transparent 60%),
-    radial-gradient(620px 560px at 90% 70%, rgba(168,85,247,0.26), transparent 60%),
-    radial-gradient(520px 480px at -6% 60%, rgba(56,189,248,0.20), transparent 60%),
-    radial-gradient(560px 500px at 46% 112%, rgba(236,72,153,0.16), transparent 60%);
-  pointer-events: none;
-  z-index: 0;
-}
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: rgba(6,3,14,0.28);
-  backdrop-filter: blur(60px);
-  -webkit-backdrop-filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
+    radial-gradient(1200px 700px at 15% -10%, rgba(255,107,53,0.14), transparent 60%),
+    radial-gradient(900px 600px at 110% 20%, rgba(192,132,252,0.12), transparent 60%),
+    radial-gradient(800px 600px at 50% 110%, rgba(96,165,250,0.10), transparent 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom);
+  letter-spacing: -0.01em;
 }
 
-/* ===== GLASSMORPHISM CARD SYSTEM (frosted, translucent, premium) ===== */
-.section, .spi-display, .device-class-banner, .sens-box, .ai-sens-box,
-.confidence-box, .sw-box, .stat-card, .classification, .breakdown,
-.tips, .bottom-cta, .detect-chip {
-  background: var(--glass-grad), rgba(255,255,255,0.045) !important;
-  border: 1px solid var(--border-strong) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 0 0 1px rgba(255,255,255,0.02) !important;
-  backdrop-filter: blur(26px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
-  position: relative;
-  overflow: hidden;
-}
-.section::before, .spi-display::before, .device-class-banner::before, .sens-box::before,
-.ai-sens-box::before, .confidence-box::before, .sw-box::before, .classification::before,
-.breakdown::before, .tips::before, .bottom-cta::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
-  pointer-events: none;
-}
-.chip, .calc-btn, .scan-btn, .copy-btn, .social-btn, .header-badge,
-.class-badge, .drag-tag, .why-tag, .rec-tag {
-  border-radius: 14px !important;
-}
-.chip {
-  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)) !important;
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border-color: var(--border-strong) !important;
-}
-.chip.active {
-  background: linear-gradient(135deg, rgba(255,107,53,0.35), rgba(255,210,63,0.14)) !important;
-  box-shadow: 0 0 0 1px var(--accent) inset, 0 6px 18px rgba(255,107,53,0.25) !important;
+/* Ambient noise */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events:none; opacity:.35; z-index:0;
 }
 
-.container { max-width: 560px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
-
-/* TOP BANNER */
-.top-banner {
-  background: linear-gradient(135deg, rgba(255,107,53,0.14), rgba(168,85,247,0.10) 60%, rgba(255,255,255,0.04));
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-bottom: 1px solid var(--border-strong);
-  box-shadow: 0 1px 0 rgba(255,107,53,0.35), 0 12px 40px rgba(0,0,0,0.35);
-  padding: 18px 20px 14px;
-  text-align: center;
-  margin-bottom: 28px;
+.app {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
   position: relative;
   z-index: 1;
 }
-.creator-tag { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; margin-bottom:6px; }
-.creator-name { font-family:'Unbounded',sans-serif; font-size:24px; font-weight:700; letter-spacing:0; color:#fff; }
-.creator-name span { color:var(--accent); }
 
-.socials { display:flex; justify-content:center; gap:10px; margin-top:14px; flex-wrap:wrap; }
-.social-btn { display:inline-flex; align-items:center; gap:7px; padding:8px 16px; border:1px solid; border-radius:14px; font-family:'Space Grotesk',sans-serif; font-size:12px; font-weight:600; text-decoration:none; transition:opacity 0.15s, transform 0.15s; letter-spacing:0.3px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 4px 14px rgba(0,0,0,0.25); }
-.social-btn:hover { opacity:0.88; transform:translateY(-2px); }
-.social-btn svg { width:15px; height:15px; flex-shrink:0; }
-.btn-wa  { background:rgba(0,168,84,0.75); border-color:rgba(0,168,84,0.9); color:#fff; }
-.btn-ig  { background:linear-gradient(135deg,rgba(245,133,41,0.85),rgba(221,42,123,0.85),rgba(129,52,175,0.85)); border-color:rgba(221,42,123,0.9); color:#fff; }
-.btn-yt  { background:rgba(255,0,0,0.75); border-color:rgba(255,0,0,0.9); color:#fff; }
-
-/* ===== FOOTER — social spotlight cards ===== */
-.footer-cta-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--accent2); margin-bottom:16px; text-align:center; }
-.social-card-list { display:flex; flex-direction:column; gap:12px; margin-bottom:22px; }
-.social-card {
-  display:flex; align-items:center; gap:14px;
-  padding:16px 18px; border-radius:20px;
-  text-decoration:none;
-  background: var(--glass-grad), rgba(255,255,255,0.045);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 8px 28px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.14);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+/* ===== HEADER ===== */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0 22px;
 }
-.social-card:active { transform: scale(0.98); }
-.social-card:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.18); }
-.social-card-icon {
-  width:46px; height:46px; border-radius:14px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+.brand {
+  display:flex; align-items:center; gap:10px;
 }
-.social-card-icon svg { width:22px; height:22px; }
-.social-card-icon.yt { background:linear-gradient(135deg,#ff4d4d,#b30000); color:#fff; }
-.social-card-icon.ig { background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af); color:#fff; }
-.social-card-icon.wa { background:linear-gradient(135deg,#25e07f,#00874f); color:#fff; }
-.social-card-body { flex:1; min-width:0; }
-.social-card-title { font-family:'Unbounded',sans-serif; font-size:13.5px; font-weight:700; color:#fff; margin-bottom:3px; }
-.social-card-desc { font-size:11.5px; color:var(--muted); line-height:1.4; }
-.social-card-arrow { color:var(--muted); font-size:16px; flex-shrink:0; }
-
-.footer-ready-block {
-  display:flex; flex-direction:column; align-items:center; gap:10px;
-  padding-top:6px;
+.brand-dot {
+  width:34px; height:34px; border-radius:10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display:grid; place-items:center; font-weight:800; color:#160800;
+  font-family:'Unbounded', sans-serif; font-size:16px;
+  box-shadow: 0 6px 24px rgba(255,107,53,0.35);
 }
-.ready-badge {
-  font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:4px;
-  color: #0a0b0f;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  padding:7px 20px; border-radius:999px;
-  box-shadow: 0 8px 22px rgba(255,107,53,0.35);
+.brand-name {
+  font-family: 'Unbounded', sans-serif;
+  font-weight:700; font-size:14px; letter-spacing:.06em;
 }
-.footer-plus {
-  font-family:'Unbounded',sans-serif; font-size:20px; color:var(--muted); line-height:1;
-}
-.footer-brand-large {
-  font-family:'Unbounded',sans-serif; font-size:28px; font-weight:800; letter-spacing:0.5px;
-  background: linear-gradient(135deg,#fff, var(--accent2) 60%, var(--accent));
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent;
+.brand-name span { color: var(--accent-2); }
+.top-badge {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color:var(--muted);
+  border:1px solid var(--border); padding:5px 9px; border-radius:999px;
+  background: rgba(255,255,255,0.03);
 }
 
-/* Header */
-.header { text-align:center; margin-bottom:22px; }
-.header-badge { display:inline-block; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); border:1px solid var(--accent); padding:4px 12px; margin-bottom:14px; border-radius:3px; }
-.header h1 { font-family:'Unbounded',sans-serif; font-size:clamp(22px,7vw,32px); font-weight:700; line-height:1.25; letter-spacing:-0.5px; }
-.header h1 span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
-.header p { margin-top:12px; color:var(--muted); font-size:13px; line-height:1.6; }
+/* ===== PROGRESS BAR (steps) ===== */
+.progress-wrap {
+  display:none;
+  align-items:center; gap:8px;
+  margin-bottom: 22px;
+}
+.progress-wrap.show { display:flex; }
+.progress-track {
+  flex:1; height:4px; background:rgba(255,255,255,0.06);
+  border-radius:999px; overflow:hidden;
+}
+.progress-fill {
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius:999px;
+  box-shadow: 0 0 12px rgba(255,107,53,0.5);
+  transition: width .5s cubic-bezier(.2,.9,.2,1);
+}
+.progress-label {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  min-width: 46px; text-align:right;
+}
 
-/* Sections */
-.section { background:var(--surface); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:20px; margin-bottom:12px; }
-.section-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
-.section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+/* ===== SCREEN CONTAINER + TRANSITIONS ===== */
+.screen {
+  display:none;
+  animation: fadeUp .45s cubic-bezier(.2,.9,.2,1) both;
+}
+.screen.active { display:block; }
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(14px); }
+  to { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; } to { opacity:1; }
+}
+@keyframes pop {
+  0%   { transform: scale(.85); opacity:0; }
+  70%  { transform: scale(1.04); opacity:1; }
+  100% { transform: scale(1); }
+}
 
-.field { margin-bottom:4px; }
-.field:last-child { margin-bottom:0; }
-.field label { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:500; color:var(--text); margin-bottom:10px; }
-.field label .pts { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); }
-
-.score-preview { display:flex; align-items:center; gap:8px; margin-top:12px; }
-.score-bar-wrap { flex:1; height:3px; background:var(--border); overflow:hidden; border-radius:2px; }
-.score-bar { height:100%; background:var(--accent); width:0%; transition:width 0.3s ease; }
-.score-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent); min-width:40px; text-align:right; }
-
-/* Touch-friendly chip buttons */
-.chip-grid { display:grid; gap:8px; }
-.chip-grid.cols-1 { grid-template-columns:1fr; }
-.chip-grid.cols-2 { grid-template-columns:1fr 1fr; }
-.chip-grid.cols-3 { grid-template-columns:repeat(3,1fr); }
-.chip {
-  background: var(--surface-solid);
+/* ===== CARD ===== */
+.card {
+  background: var(--glass);
   border: 1px solid var(--border);
-  color: var(--text);
-  padding: 13px 12px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.35;
-  text-align: left;
+  border-radius: 22px;
+  padding: 26px 22px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+}
+.card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+}
+
+/* ===== WELCOME ===== */
+.welcome {
+  text-align:center;
+  padding: 40px 24px 44px;
+}
+.welcome-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  border: 1px solid rgba(255,210,63,0.35);
+  background: rgba(255,210,63,0.06);
+  padding: 6px 12px; border-radius: 999px;
+  margin-bottom: 22px;
+}
+.welcome-badge .pulse {
+  width:6px; height:6px; border-radius:50%;
+  background: var(--accent-2);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); box-shadow: 0 0 0 0 rgba(255,210,63,0.5);}
+  50% { opacity:.7; transform:scale(1.2); box-shadow: 0 0 0 8px rgba(255,210,63,0); }
+}
+.welcome h1 {
+  font-family:'Unbounded', sans-serif;
+  font-size: clamp(30px, 8vw, 42px);
+  font-weight:800; line-height:1.02;
+  margin-bottom: 14px;
+  letter-spacing: -0.03em;
+}
+.welcome h1 .grad {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 70%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.welcome p {
+  color: var(--muted);
+  font-size: 15px; line-height:1.6;
+  max-width: 380px; margin: 0 auto 30px;
+}
+.hero-stats {
+  display:grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+  margin-bottom: 30px;
+}
+.hero-stat {
+  background: rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius: 14px; padding: 14px 8px;
+}
+.hero-stat .n {
+  font-family:'Unbounded', sans-serif;
+  font-size: 22px; font-weight:800;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-stat .l {
+  font-family:'JetBrains Mono', monospace;
+  font-size: 9.5px; color: var(--muted);
+  margin-top:4px; letter-spacing:.05em;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  width:100%;
+  display: inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-family:'Inter', sans-serif;
+  font-weight: 700; font-size:15px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
   cursor: pointer;
-  border-radius: 3px;
-  transition: border-color 0.15s, background 0.15s, transform 0.1s;
-  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease, box-shadow .2s ease, background .25s ease;
+  -webkit-user-select:none; user-select:none;
+  letter-spacing: -0.005em;
 }
-.chip:active { transform: scale(0.97); }
-.chip.active {
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #ff8f5a);
+  color: #12060a;
+  box-shadow: 0 10px 30px -8px rgba(255,107,53,0.55), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -8px rgba(255,107,53,0.7), inset 0 1px 0 rgba(255,255,255,0.3); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.09); }
+
+.btn-row { display:flex; gap:10px; margin-top: 14px; }
+.btn-row .btn { flex:1; }
+.btn-back {
+  width:auto; padding: 14px 18px; flex: 0 0 auto;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn-back:hover { color: var(--text); border-color: var(--border-strong);}
+
+/* ===== STEP ===== */
+.step-head {
+  margin-bottom: 22px;
+}
+.step-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  margin-bottom: 12px; letter-spacing: .06em;
+}
+.step-tag .n {
+  background: rgba(255,210,63,0.12);
+  color: var(--accent-2);
+  padding: 3px 8px; border-radius:6px;
+  border: 1px solid rgba(255,210,63,0.3);
+  font-weight:700;
+}
+.step-title {
+  font-family:'Unbounded', sans-serif;
+  font-size: 24px; font-weight:700;
+  line-height:1.15; letter-spacing:-0.02em;
+  margin-bottom: 6px;
+}
+.step-sub {
+  color: var(--muted); font-size:14px; line-height:1.55;
+}
+
+/* ===== OPTION LIST (app style) ===== */
+.option-list { display:flex; flex-direction:column; gap:10px; margin-top: 8px; }
+.option {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 16px;
+  cursor: pointer;
+  transition: all .18s ease;
+  text-align:left;
+  width:100%;
+  color: var(--text);
+  font-family:'Inter', sans-serif;
+}
+.option:hover { background: rgba(255,255,255,0.07); border-color: var(--border-strong); }
+.option.active {
+  background: linear-gradient(135deg, rgba(255,107,53,0.18), rgba(255,210,63,0.08));
   border-color: var(--accent);
-  background: linear-gradient(135deg, rgba(255,107,53,0.18), rgba(255,210,63,0.05));
-  color: #fff;
-  box-shadow: 0 0 0 1px var(--accent) inset;
+  box-shadow: 0 0 0 3px rgba(255,107,53,0.14), 0 10px 25px -14px rgba(255,107,53,0.6);
 }
-.chip .chip-pts { display:block; font-family:'Space Mono',monospace; font-size:10px; color:var(--muted); margin-top:4px; }
-.chip.active .chip-pts { color:var(--accent2); }
+.option .lbl {
+  font-weight:600; font-size:15px; letter-spacing:-.005em;
+}
+.option .sub {
+  font-size:12px; color: var(--muted);
+  margin-top:2px; font-weight:400;
+}
+.option .pts {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  background: rgba(255,255,255,0.05);
+  padding: 4px 8px; border-radius:6px;
+  border: 1px solid var(--border);
+  white-space:nowrap;
+}
+.option.active .pts {
+  background: var(--accent); color:#160800;
+  border-color: var(--accent);
+}
+.option .check {
+  width:22px; height:22px; border-radius:50%;
+  border:1.5px solid var(--border-strong);
+  display:grid; place-items:center;
+  transition: all .2s ease; flex-shrink:0;
+}
+.option.active .check {
+  background: var(--accent); border-color: var(--accent);
+  color:#160800;
+}
+.option .check svg { width:12px; height:12px; opacity:0; transition: opacity .2s ease; }
+.option.active .check svg { opacity:1; }
 
-.auto-note { font-family:'Space Mono',monospace; font-size:10.5px; color:var(--gold); margin-top:10px; display:none; letter-spacing:0.2px; }
-.auto-note.show { display:block; }
+/* Grid options for compact choices */
+.option-grid {
+  display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:8px;
+}
+.option-grid .option { flex-direction:column; align-items:flex-start; padding: 14px; }
+.option-grid .option .top-row { display:flex; justify-content:space-between; align-items:center; width:100%; }
+.option-grid .option .lbl { font-size:14px; }
 
-.calc-btn { width:100%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#0a0b0f; border:none; border-radius:3px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; letter-spacing:1px; text-transform:uppercase; padding:16px; cursor:pointer; margin-top:20px; box-shadow:0 8px 22px rgba(255,107,53,0.22); transition:opacity 0.15s, transform 0.1s; }
-.calc-btn:hover { opacity:0.9; }
-.calc-btn:active { transform:scale(0.99); }
+/* ===== SMART SCAN ===== */
+.scan-card { text-align:center; padding: 30px 24px; }
+.radar {
+  width: 140px; height: 140px; margin: 0 auto 22px;
+  position:relative;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at center, rgba(255,107,53,0.15), transparent 60%),
+    conic-gradient(from 0deg, transparent 0deg, rgba(255,107,53,0.5) 60deg, transparent 120deg);
+  border: 1px solid var(--border-strong);
+  display:grid; place-items:center;
+}
+.radar::before, .radar::after {
+  content:""; position:absolute; inset: 20px;
+  border-radius:50%; border:1px solid rgba(255,255,255,0.06);
+}
+.radar::after { inset: 40px; border-color: rgba(255,255,255,0.1); }
+.radar .core {
+  width: 40px; height:40px; border-radius:50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  z-index:2;
+  box-shadow: 0 0 30px rgba(255,107,53,0.6);
+  display:grid; place-items:center;
+  color:#160800; font-weight:800; font-size:18px;
+}
+.radar.scanning {
+  animation: rotate 2.5s linear infinite;
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.scan-steps {
+  display: grid; gap: 10px; margin: 22px 0;
+  text-align:left;
+}
+.scan-line {
+  display:flex; align-items:center; gap:12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  transition: all .3s ease;
+  opacity:.5;
+}
+.scan-line .ico {
+  width: 22px; height:22px; border-radius:50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-strong);
+  display:grid; place-items:center;
+  flex-shrink:0; font-size:11px; color:var(--muted);
+}
+.scan-line .val {
+  margin-left:auto;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+}
+.scan-line.active { opacity:1; border-color: var(--accent); background: rgba(255,107,53,0.06);}
+.scan-line.active .ico { background: var(--accent); color:#160800; border-color: var(--accent); animation: pulse 1.2s ease-in-out infinite; }
+.scan-line.done { opacity:1; }
+.scan-line.done .ico { background: var(--good); color:#000; border-color: var(--good); }
+.scan-line.done .val { color: var(--good); }
 
-/* Result */
-.result { display:none; margin-top:12px; }
-.result.visible { display:block; }
+/* ===== ANALYZING SCREEN ===== */
+.analyzing {
+  text-align:center; padding: 60px 24px;
+}
+.analyzing h2 {
+  font-family:'Unbounded', sans-serif;
+  font-weight:700; font-size: 26px;
+  margin-bottom: 8px;
+}
+.analyzing p {
+  color: var(--muted); font-size:14px; margin-bottom: 30px;
+}
+.spinner {
+  width: 80px; height:80px; margin: 0 auto 30px;
+  border-radius:50%;
+  border: 3px solid rgba(255,255,255,0.08);
+  border-top-color: var(--accent);
+  border-right-color: var(--accent-2);
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.analyzing-log {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  min-height: 20px;
+}
 
-.spi-display { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:28px 20px; text-align:center; margin-bottom:12px; position:relative; overflow:hidden; }
-.spi-display::before { content:'SPI'; position:absolute; top:-20px; right:-10px; font-family:'Unbounded',sans-serif; font-size:90px; font-weight:800; color:rgba(255,255,255,0.03); line-height:1; pointer-events:none; }
-.spi-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
-.spi-score { font-size:72px; font-weight:700; line-height:1; font-family:'Space Mono',monospace; }
-.spi-max { font-family:'Space Mono',monospace; font-size:13px; color:var(--muted); margin-top:4px; }
+/* ===== RESULT / HERO ===== */
+.result-hero {
+  text-align:center;
+  padding: 40px 24px 30px;
+  position:relative;
+  overflow:hidden;
+}
+.result-hero::before {
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,107,53,0.25), transparent 60%),
+    radial-gradient(circle at 50% 100%, rgba(192,132,252,0.15), transparent 60%);
+  z-index:-1;
+  animation: heroPulse 6s ease-in-out infinite;
+}
+@keyframes heroPulse {
+  0%,100% { opacity:.7; }
+  50% { opacity:1; }
+}
+.spi-label {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  letter-spacing:.15em;
+  margin-bottom: 8px;
+}
+.spi-display {
+  font-family:'Unbounded', sans-serif;
+  font-size: clamp(96px, 26vw, 128px);
+  font-weight:800; line-height:1;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 60%, #fff 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.05em;
+  animation: pop .7s cubic-bezier(.2,1.5,.4,1) both;
+}
+.spi-max {
+  font-family:'JetBrains Mono', monospace;
+  color: var(--muted); font-size:14px;
+  margin-top: -6px;
+}
+.class-badge-hero {
+  display:inline-block;
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; font-weight:700;
+  padding: 6px 12px; border-radius:999px;
+  margin-top: 14px; letter-spacing:.1em;
+}
+.class-name-hero {
+  font-family:'Unbounded', sans-serif;
+  font-size: 20px; font-weight:700;
+  margin-top: 10px;
+}
 
-.gauge { height:8px; background:var(--border); margin:20px 0 10px; position:relative; border-radius:4px; overflow:visible; }
-.gauge-fill { height:100%; transition:width 0.6s cubic-bezier(.4,0,.2,1); border-radius:4px; }
-.gauge-marker { position:absolute; top:-4px; width:2px; height:16px; background:#fff; transform:translateX(-50%); transition:left 0.6s cubic-bezier(.4,0,.2,1); }
+/* Gauge */
+.gauge {
+  margin: 22px 0 6px;
+  position:relative;
+  height: 8px; border-radius:999px;
+  background: rgba(255,255,255,0.06);
+  overflow:hidden;
+}
+.gauge-fill { position:absolute; left:0; top:0; height:100%; width:0; border-radius:999px; transition: width 1s cubic-bezier(.2,.9,.2,1);}
+.gauge-ticks {
+  display:grid; grid-template-columns: repeat(5,1fr);
+  font-family:'JetBrains Mono', monospace;
+  font-size:9.5px; color:var(--muted-2);
+  margin-top: 8px; text-align:center;
+}
 
-/* Device Class Badge */
-.device-class-banner { background:var(--surface); backdrop-filter:blur(14px); border-radius:4px; padding: 16px 20px; margin-bottom: 12px; display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); }
-.device-class-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-.device-class-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
-.device-class-name { font-family:'Unbounded',sans-serif; font-size:16px; font-weight:700; }
+/* Sensitivity block */
+.sens-hero {
+  margin-top: 24px;
+  background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(192,132,252,0.06));
+  border:1px solid rgba(255,107,53,0.3);
+  border-radius: 18px;
+  padding: 22px 20px;
+  text-align:center;
+}
+.sens-hero .lbl { font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--accent-2); letter-spacing:.12em; }
+.sens-hero .val {
+  font-family:'Unbounded', sans-serif;
+  font-size: 64px; font-weight:800;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height:1.1; margin: 4px 0;
+}
+.sens-hero .note { color: var(--muted); font-size:12px; }
 
-/* Sensitivity Range */
-.sens-box { background: var(--surface); backdrop-filter:blur(14px); border: 1px solid var(--border); border-radius:4px; padding: 20px; margin-bottom: 12px; text-align: center; }
-.sens-box-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; }
-.sens-range { font-size:42px; font-weight:700; font-family:'Space Mono',monospace; color:var(--accent2); letter-spacing:-1px; }
-.sens-note { font-size:12px; color:var(--muted); margin-top:6px; }
+.sens-grid {
+  margin-top: 18px;
+  display:grid; grid-template-columns: repeat(2,1fr); gap:8px;
+}
+.sens-cell {
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.sens-cell .k { font-size:12px; color:var(--muted); font-family:'JetBrains Mono', monospace; }
+.sens-cell .v {
+  font-family:'Unbounded', sans-serif; font-weight:700;
+  font-size:18px; color:var(--text);
+}
 
-/* AI Sensitivity Breakdown */
-.ai-sens-box { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:18px 20px; margin-bottom:12px; }
-.ai-sens-title { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--accent2); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
-.ai-sens-title::after { content:''; flex:1; height:1px; background:var(--border); }
-.ai-sens-row { display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:13px; }
-.ai-sens-row:last-child { border-bottom:none; }
-.ai-sens-row .name { color:var(--muted); }
-.ai-sens-row .val { font-family:'Space Mono',monospace; font-weight:700; font-size:16px; color:var(--accent2); }
-.ai-sens-row.main .val { color:var(--accent); font-size:22px; }
-.ai-sens-row.main .name { color:var(--text); font-weight:600; }
-
-/* Confidence Meter */
-.confidence-box { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:18px 20px; margin-bottom:12px; }
-.conf-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-.conf-title { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
-.conf-stars { font-size:16px; letter-spacing:2px; }
-.conf-level { font-family:'Space Mono',monospace; font-size:11px; font-weight:700; padding:3px 8px; }
-.conf-checks { display:flex; flex-direction:column; gap:6px; }
-.conf-check { display:flex; align-items:center; gap:8px; font-size:13px; }
-.conf-check-icon { font-family:'Space Mono',monospace; font-size:11px; width:16px; }
-
-/* Strengths / Weaknesses */
-.sw-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
-.sw-box { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:16px; }
-.sw-title { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
-.sw-title.good { color:var(--good); }
-.sw-title.bad { color:var(--bad); }
-.sw-item { display:flex; align-items:flex-start; gap:7px; font-size:12px; color:var(--text); line-height:1.45; margin-bottom:7px; }
-.sw-item:last-child { margin-bottom:0; }
-.sw-icon { font-size:11px; flex-shrink:0; margin-top:1px; }
-
-/* Extra Stats Row */
-.stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:12px; }
-.stat-card { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:14px 12px; text-align:center; }
-.stat-card-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
-.stat-card-val { font-size:14px; font-weight:700; }
-
-/* Drag style tags */
-.drag-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
-.drag-tag { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:1px; padding:4px 10px; border:1px solid; border-radius:3px; }
-.drag-tag.active { border-color:var(--accent); color:var(--accent); background:rgba(255,107,53,0.08); }
-.drag-tag.inactive { border-color:var(--border); color:var(--muted); }
-
-/* Classification */
-.classification { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:18px 20px; margin-bottom:12px; }
-.class-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
-.class-title { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:5px; }
-.class-name { font-family:'Unbounded',sans-serif; font-size:17px; font-weight:700; }
-.class-badge { font-family:'Space Mono',monospace; font-size:10px; padding:4px 10px; font-weight:700; letter-spacing:1px; border-radius:3px; }
-.recommendation { font-size:13px; color:var(--text); line-height:1.6; padding-top:12px; border-top:1px solid var(--border); }
-.recommendation strong { color:var(--accent); }
+/* Section (secondary) */
+.section {
+  margin-top: 20px;
+}
+.section-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 10px; padding: 0 4px;
+}
+.section-title {
+  font-family:'Unbounded', sans-serif;
+  font-size:13px; font-weight:700;
+  letter-spacing:.05em; text-transform:uppercase;
+  color: var(--text);
+}
+.section-tag {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color: var(--muted);
+}
 
 /* Breakdown */
-.breakdown { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:18px 20px; margin-bottom:12px; }
-.breakdown-title { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:14px; }
-.breakdown-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--border); font-size:13px; }
-.breakdown-row:last-child { border-bottom:none; }
-.breakdown-row .name { color:var(--muted); }
-.breakdown-row .val { font-family:'Space Mono',monospace; font-weight:700; font-size:13px; }
-
-/* Pro Tip */
-.pro-tip-box { background:rgba(255,210,63,0.06); border:1px solid rgba(255,210,63,0.25); border-radius:4px; padding:16px 18px; margin-bottom:12px; }
-.pro-tip-header { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--accent2); margin-bottom:8px; }
-.pro-tip-text { font-size:13px; color:var(--text); line-height:1.6; }
-.pro-tip-num { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent2); margin-bottom:4px; }
-
-/* Thermal Warning */
-.thermal-warn { background:rgba(255,79,79,0.06); border:1px solid rgba(255,79,79,0.25); border-radius:4px; padding:14px 16px; font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:12px; display:flex; gap:10px; align-items:flex-start; }
-.thermal-icon { color:var(--bad); font-size:16px; flex-shrink:0; margin-top:1px; }
-
-/* Tips */
-.tips { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:18px 20px; margin-bottom:12px; }
-.tips-title { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--good); text-transform:uppercase; margin-bottom:12px; }
-.tip { display:flex; gap:10px; font-size:13px; color:var(--text); line-height:1.55; margin-bottom:10px; }
-.tip:last-child { margin-bottom:0; }
-.tip-icon { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent2); min-width:20px; padding-top:1px; }
-
-.caveat { background:rgba(255,107,53,0.05); border:1px solid rgba(255,107,53,0.2); border-radius:4px; padding:14px 16px; font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:12px; }
-.caveat strong { color:var(--accent); }
-
-/* Copy Button */
-.copy-btn { width:100%; background:var(--surface-solid); border:1px solid var(--accent); border-radius:3px; color:var(--accent); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; letter-spacing:1px; text-transform:uppercase; padding:14px; cursor:pointer; margin-bottom:12px; transition:background 0.15s, color 0.15s; display:flex; align-items:center; justify-content:center; gap:8px; }
-.copy-btn:hover { background:var(--accent); color:#000; }
-.copy-btn svg { width:15px; height:15px; }
-
-/* Bottom CTA */
-.bottom-cta { background:var(--surface); backdrop-filter:blur(14px); border:1px solid var(--border); border-radius:4px; padding:20px; text-align:center; }
-.bottom-cta p { font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.5; }
-.bottom-cta p strong { color:var(--text); }
-.bottom-cta .socials { margin-top:0; }
-
-/* ===== SMART DETECT ===== */
-.detect-card { position:relative; overflow:hidden; border-color:var(--border-strong); background:linear-gradient(160deg, rgba(255,107,53,0.10), rgba(17,19,24,0.72) 55%); }
-.detect-card .section-label { color:var(--gold); }
-
-.radar { width:104px; height:104px; border-radius:50%; margin:4px auto 18px; position:relative; border:1px solid var(--border-strong); background:radial-gradient(circle at center, rgba(255,107,53,0.06), transparent 70%); }
-.radar::before {
-  content:''; position:absolute; inset:0; border-radius:50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(255,107,53,0.55) 25deg, transparent 55deg);
-  opacity:0.35;
+.breakdown-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.06);
+  font-size:13px;
 }
-.radar.scanning::before { animation: spin 1.8s linear infinite; opacity:1; }
-.radar::after { content:''; position:absolute; inset:18px; border-radius:50%; border:1px dashed var(--border); }
-.radar-dot { position:absolute; top:50%; left:50%; width:10px; height:10px; margin:-5px; border-radius:50%; background:var(--accent2); box-shadow:0 0 12px 3px rgba(255,210,63,0.5); }
-.radar.scanning .radar-dot { animation: pulse 1s ease-in-out infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulse { 0%,100% { transform: scale(1); opacity:1; } 50% { transform: scale(1.4); opacity:0.6; } }
-
-.scan-intro { text-align:center; font-size:12.5px; color:var(--muted); line-height:1.65; margin-bottom:16px; }
-
-.scan-steps { display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
-.scan-step { display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); padding:9px 11px; border:1px solid var(--border); background:rgba(255,255,255,0.02); border-radius:3px; transition:border-color 0.2s, color 0.2s; }
-.scan-step .dot { width:7px; height:7px; border-radius:50%; background:var(--border-strong); flex-shrink:0; }
-.scan-step.active { color:var(--text); border-color:var(--accent2); }
-.scan-step.active .dot { background:var(--accent2); animation:pulse 0.9s ease-in-out infinite; }
-.scan-step.done { color:var(--good); border-color:rgba(61,220,132,0.3); }
-.scan-step.done .dot { background:var(--good); animation:none; }
-
-.swipe-zone { display:none; height:150px; border:2px dashed var(--accent2); border-radius:4px; align-items:center; justify-content:center; text-align:center; font-size:13px; color:var(--muted); margin-bottom:16px; touch-action:none; user-select:none; position:relative; overflow:hidden; background:rgba(255,210,63,0.03); }
-.swipe-zone .sw-progress { position:absolute; bottom:0; left:0; height:3px; background:var(--accent2); width:0%; transition:width 0.1s linear; }
-
-.scan-btn { width:100%; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#0a0b0f; border:none; border-radius:3px; font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:14px; letter-spacing:0.6px; text-transform:uppercase; padding:16px; cursor:pointer; box-shadow:0 8px 22px rgba(255,107,53,0.22); transition:opacity 0.15s, transform 0.1s; }
-.scan-btn:disabled { opacity:0.5; cursor:not-allowed; }
-.scan-btn:active:not(:disabled) { transform:scale(0.99); }
-.scan-btn.secondary { background:transparent; border:1px solid var(--border-strong); color:var(--text); box-shadow:none; font-weight:600; }
-
-.detect-chips { display:none; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; }
-.detect-chips.visible { display:grid; }
-.detect-chip { background:var(--surface-solid); border:1px solid var(--border); border-radius:3px; padding:10px; text-align:center; }
-.dc-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
-.dc-val { font-size:12.5px; font-weight:700; margin-top:5px; word-break:break-word; }
-
-.scan-footnote { font-size:11px; color:var(--muted); line-height:1.6; margin-top:14px; display:none; }
-.scan-footnote.visible { display:block; }
-
-/* ===== STEP INDICATOR (mini-game "run" progress) ===== */
-.run-step { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
-.run-step b { color:var(--accent2); font-weight:700; }
-.run-step::after { content:''; flex:1; height:1px; background:var(--border); }
-
-/* ===== HIGHLIGHT-FIRST COPY (headline + short takeaway, no paragraphs) ===== */
-.blurb { font-size:12px; color:var(--muted); line-height:1.55; margin-bottom:12px; }
-.blurb strong { color:var(--text); font-weight:600; }
-.why-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
-.why-tag { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.3px; padding:5px 9px; border-radius:3px; border:1px solid var(--border); color:var(--muted); background:rgba(255,255,255,0.02); }
-
-/* ===== RECOMMENDATION: headline + tags instead of a stitched sentence ===== */
-.rec-headline { font-family:'Unbounded',sans-serif; font-size:15px; font-weight:700; color:#fff; line-height:1.35; margin-bottom:10px; }
-.rec-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
-.rec-tag { font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:0.3px; padding:5px 10px; border-radius:3px; border:1px solid var(--accent); color:var(--accent2); background:rgba(255,107,53,0.08); }
-.rec-note { font-size:12px; color:var(--muted); line-height:1.5; }
-
-/* ===== SCORE REVEAL — reward-moment polish ===== */
-.spi-display.revealing .spi-score { animation: score-pulse-in 0.7s cubic-bezier(.2,.8,.2,1); }
-@keyframes score-pulse-in { 0% { opacity:0; transform:scale(0.85); text-shadow:0 0 0 rgba(255,107,53,0); } 55% { text-shadow:0 0 28px rgba(255,107,53,0.55); } 100% { opacity:1; transform:scale(1); text-shadow:0 0 0 rgba(255,107,53,0); } }
-
-/* Consistent tap feedback on every interactive control */
-.scan-btn:active:not(:disabled), .copy-btn:active, .social-btn:active { transform:scale(0.97); }
-.copy-btn { transition:background 0.15s, color 0.15s, transform 0.1s; }
-.social-btn { transition:opacity 0.15s, transform 0.15s; }
-
-/* ===== FOOTER ===== */
-.site-footer { max-width:560px; margin:28px auto 0; padding:22px 16px 0; text-align:center; position:relative; z-index:1; }
-.footer-wordmark { font-family:'Unbounded',sans-serif; font-size:14px; font-weight:700; color:var(--muted); letter-spacing:0.5px; margin-bottom:10px; }
-.footer-wordmark span { color:var(--accent); }
-.footer-sig { font-family:'Space Mono',monospace; font-size:10.5px; color:var(--muted); opacity:0.7; margin-top:12px; letter-spacing:0.2px; }
-
-@media(max-width:400px){
-  .sw-grid { grid-template-columns:1fr; }
-  .stats-row { grid-template-columns:1fr 1fr; }
-  .detect-chips { grid-template-columns:1fr 1fr; }
+.breakdown-row:last-child { border-bottom: none; }
+.breakdown-row .name { color: var(--text); }
+.breakdown-row .val { font-family:'JetBrains Mono', monospace; font-weight:600; color: var(--muted); }
+.breakdown-row.total {
+  padding-top: 14px; margin-top: 6px;
+  border-top: 1px solid var(--border-strong); border-bottom: none;
+  font-weight:700;
 }
+.breakdown-row.total .val { color: var(--accent-2); font-size:14px; }
+
+/* Tags */
+.tag-row { display:flex; flex-wrap:wrap; gap:6px; }
+.tag {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--muted);
+  background: rgba(255,255,255,0.04);
+  border:1px solid var(--border);
+  padding: 5px 10px; border-radius: 999px;
+}
+.tag.good { color: var(--good); border-color: rgba(61,220,132,0.3); background: rgba(61,220,132,0.06); }
+.tag.warn { color: var(--warn); border-color: rgba(255,179,71,0.3); background: rgba(255,179,71,0.06); }
+
+/* Strengths/Weakness list */
+.sw-list { display:flex; flex-direction:column; gap:8px; }
+.sw-item { display:flex; gap:10px; font-size:13px; align-items:flex-start; }
+.sw-item .ico { flex-shrink:0; margin-top:1px; }
+
+/* Calibration */
+.calib { display:flex; align-items:center; justify-content:center; gap:14px; margin-top: 14px; }
+.calib button {
+  width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--border-strong);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  font-size:18px; font-weight:700; cursor:pointer;
+  transition: all .2s ease;
+}
+.calib button:hover { background: var(--accent); color:#160800; border-color:var(--accent); }
+.calib-val {
+  font-family:'Unbounded', sans-serif;
+  font-size: 32px; font-weight:700;
+  min-width: 80px; text-align:center;
+  color: var(--accent-2);
+}
+
+/* Pro tip */
+.tip {
+  margin-top: 20px;
+  background: linear-gradient(135deg, rgba(255,210,63,0.08), rgba(255,107,53,0.04));
+  border:1px solid rgba(255,210,63,0.25);
+  border-radius: 14px; padding: 14px 16px;
+}
+.tip-head {
+  font-family:'JetBrains Mono', monospace;
+  font-size:11px; color: var(--accent-2);
+  letter-spacing:.08em; margin-bottom:6px;
+}
+.tip-text { font-size:13px; line-height:1.55; color: var(--text);}
+
+/* Footer */
+.footer {
+  margin-top: 30px; text-align:center;
+  color: var(--muted-2); font-size:11px;
+  padding: 20px 10px;
+  font-family:'JetBrains Mono', monospace;
+}
+.footer a { color: var(--accent-2); text-decoration:none; }
+
+/* Swipe zone */
+.swipe-zone {
+  display:none;
+  height:120px;
+  border: 2px dashed rgba(255,210,63,0.4);
+  border-radius: 14px;
+  align-items:center; justify-content:center;
+  color: var(--muted); font-size:13px;
+  margin: 12px 0;
+  background: rgba(255,210,63,0.03);
+  touch-action:none; user-select:none;
+  position:relative; overflow:hidden;
+}
+.swipe-zone.show { display:flex; }
+.swipe-zone .sw-progress {
+  position:absolute; bottom:0; left:0; height:3px; width:0%;
+  background: var(--accent-2);
+  transition: width .05s linear;
+}
+
+/* Auto-fill note */
+.auto-note {
+  font-family:'JetBrains Mono', monospace;
+  font-size:10.5px; color: var(--accent-2);
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: rgba(255,210,63,0.06);
+  border: 1px solid rgba(255,210,63,0.2);
+  border-radius: 8px;
+  display:none;
+}
+.auto-note.show { display:block; }
+
+/* Confetti */
+.confetti {
+  position:fixed; pointer-events:none; inset:0; overflow:hidden; z-index:100;
+}
+.confetti span {
+  position:absolute; width:8px; height:14px; opacity:0;
+  animation: fall 2.2s ease-out forwards;
+}
+@keyframes fall {
+  0% { transform: translateY(-30px) rotate(0deg); opacity:1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+/* Motion reduce */
 @media (prefers-reduced-motion: reduce) {
-  .radar.scanning::before, .radar.scanning .radar-dot, .scan-step.active .dot { animation:none; }
-  .spi-display.revealing .spi-score { animation:none; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 <body>
+<canvas id="bench-canvas" width="200" height="80" style="display:none"></canvas>
+<div class="confetti" id="confetti"></div>
 
-<!-- TOP BANNER -->
-<div class="top-banner">
-  <div class="creator-tag">Created by</div>
-  <div class="creator-name"><span>KBL</span> TYSON</div>
-  <div class="socials">
-    <a class="social-btn btn-wa" href="https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R" target="_blank">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      WhatsApp
-    </a>
-    <a class="social-btn btn-ig" href="https://www.instagram.com/kbl_tyson?igsh=MWJ6NGxxOG84c3l6MQ==" target="_blank">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-      Instagram
-    </a>
-    <a class="social-btn btn-yt" href="https://youtube.com/@kbltyson27?si=xQh38bu5IH2r2IAc" target="_blank">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-      YouTube
-    </a>
-  </div>
-</div>
+<div class="app">
 
-<div class="container">
-
-  <div class="header">
-    <div class="header-badge">Free Fire · Decision Support Tool</div>
-    <h1>Sensitivity<br><span>Performance</span> Index</h1>
-    <p>An evidence-based calibration assistant by KBL TYSON.<br>It recommends a starting point — your in-game training always has the final word.</p>
-  </div>
-
-  <!-- INPUT AUTO-FILL ASSISTANT -->
-  <div class="section detect-card">
-    <div class="section-label">⚡ Input Auto-Fill Assistant <span style="color:var(--muted);font-size:9px">optional — fills the fields below</span></div>
-    <div class="radar" id="radar"><div class="radar-dot"></div></div>
-    <p class="scan-intro">Measuring how hard you actually mash that fire button — kidding, this one's about your drag. We read resolution, refresh rate, and swipe timing directly.</p>
-    <div class="why-tags" style="justify-content:center;">
-      <span class="why-tag">✓ Measured: display, refresh, touch</span>
-      <span class="why-tag">○ Estimated: chipset, thermals</span>
-    </div>
-
-    <div class="scan-steps" id="scan-steps">
-      <div class="scan-step" data-step="hw"><span class="dot"></span><span>Hardware signals (CPU / GPU string)</span></div>
-      <div class="scan-step" data-step="disp"><span class="dot"></span><span>Display &amp; refresh rate (measured)</span></div>
-      <div class="scan-step" data-step="bench"><span class="dot"></span><span>Browser render benchmark (proxy signal)</span></div>
-      <div class="scan-step" data-step="touch"><span class="dot"></span><span>Touch event timing (measured)</span></div>
-    </div>
-
-    <div class="swipe-zone" id="swipe-zone">
+  <!-- HEADER -->
+  <div class="top">
+    <div class="brand">
+      <div class="brand-dot">K</div>
       <div>
-        <div style="font-size:22px;margin-bottom:6px;">👆</div>
-        <div>Swipe around inside this box<br>with your finger for a couple seconds</div>
-        <button class="scan-btn secondary" style="margin-top:12px;padding:9px 14px;font-size:11px;" onclick="skipTouchTest()" type="button">Skip — no touchscreen</button>
+        <div class="brand-name">KBL <span>TYSON</span></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:2px;">SPI CALIBRATOR v2.6</div>
       </div>
-      <div class="sw-progress" id="sw-progress"></div>
     </div>
-    <canvas id="bench-canvas" width="200" height="80" style="display:none;"></canvas>
-
-    <button class="scan-btn" id="scan-btn" onclick="runSmartScan()" type="button">🔍 Run Auto-Fill Estimate</button>
-
-    <div class="detect-chips" id="scan-summary">
-      <div class="detect-chip"><div class="dc-label">Device (UA string)</div><div class="dc-val" id="dc-device">—</div></div>
-      <div class="detect-chip"><div class="dc-label">GPU Renderer</div><div class="dc-val" id="dc-gpu">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Resolution (measured)</div><div class="dc-val" id="dc-resolution">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Refresh Rate (measured)</div><div class="dc-val" id="dc-refresh">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Render Benchmark</div><div class="dc-val" id="dc-bench">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Touch Timing</div><div class="dc-val" id="dc-touch">—</div></div>
-    </div>
-    <p class="scan-footnote" id="scan-footnote">⚡ Fields marked "Auto-filled" below came from these signals. Processor score, screen size and touch latency are <strong>estimates inferred</strong> from what the browser exposes (GPU name, core count, resolution) — not a real spec-sheet lookup. Tap any chip below at any time to correct it manually; manual input always overrides the estimate.</p>
+    <div class="top-badge" id="step-indicator">START</div>
   </div>
 
-  <!-- HOW THIS WORKS -->
-  <div class="section" id="how-it-works">
-    <div class="section-label">📖 How SPI Is Calculated</div>
-    <div class="blurb"><strong>Six weighted inputs, capped at 100 pts.</strong> KBL TYSON's own heuristic — not an official formula, and open to question.</div>
-    <div class="breakdown" style="margin-bottom:0;">
-      <div class="breakdown-row"><span class="name">Processor (SoC) — biggest single factor</span><span class="val">25 pts</span></div>
-      <div class="breakdown-row"><span class="name">Touch Latency — how fast a touch registers</span><span class="val">20 pts</span></div>
-      <div class="breakdown-row"><span class="name">Touch Sampling Rate — update frequency of touch input</span><span class="val">20 pts</span></div>
-      <div class="breakdown-row"><span class="name">Display Refresh Rate — visual smoothness</span><span class="val">15 pts</span></div>
-      <div class="breakdown-row"><span class="name">FPS Stability — consistency, not peak FPS</span><span class="val">15 pts</span></div>
-      <div class="breakdown-row"><span class="name">Screen Size — thumb travel distance</span><span class="val">5 pts</span></div>
-    </div>
-    <div class="why-tags" style="margin-top:12px;">
-      <span class="why-tag">Weak chip = frame drops mid-fight</span>
-      <span class="why-tag">Steady 60fps beats spiky 90fps</span>
-    </div>
+  <!-- PROGRESS -->
+  <div class="progress-wrap" id="progress">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">0/7</div>
   </div>
 
-  <!-- SoC Score -->
-  <div class="section">
-    <div class="run-step"><b>01</b> / 06</div>
-    <div class="section-label">Processor (SoC) <span style="color:var(--muted);font-size:9px">25 pts max</span></div>
-    <div class="blurb"><strong>Biggest factor in your score.</strong> A stronger chip holds frame rate steady under fire.</div>
-    <div class="why-tags"><span class="why-tag">Drives frame stability</span><span class="why-tag">Largest single weight</span></div>
-    <div class="field">
-      <label>Select your chipset <span class="pts" id="soc-pts">— / 25</span></label>
-      <div class="chip-grid cols-1">
-        <button class="chip" data-field="soc" data-value="25" onclick="selectChip('soc',25)" type="button">Snapdragon 8 Elite / A18 Pro<span class="chip-pts">25 pts</span></button>
-        <button class="chip" data-field="soc" data-value="22" onclick="selectChip('soc',22)" type="button">Snapdragon 8 Gen 3 / Dimensity 9400<span class="chip-pts">22 pts</span></button>
-        <button class="chip" data-field="soc" data-value="18" onclick="selectChip('soc',18)" type="button">Snapdragon 7+ Gen 3 / Dimensity 8300<span class="chip-pts">18 pts</span></button>
-        <button class="chip" data-field="soc" data-value="13" onclick="selectChip('soc',13)" type="button">Snapdragon 6 Gen 1 / Dimensity 7050<span class="chip-pts">13 pts</span></button>
-        <button class="chip" data-field="soc" data-value="7" onclick="selectChip('soc',7)" type="button">Snapdragon 4 Gen 2 / Helio G99<span class="chip-pts">7 pts</span></button>
-        <button class="chip" data-field="soc" data-value="3" onclick="selectChip('soc',3)" type="button">Helio G88 / Entry-level SoC<span class="chip-pts">3 pts</span></button>
+  <!-- ============ SCREEN: WELCOME ============ -->
+  <section class="screen active" id="scr-welcome">
+    <div class="card welcome">
+      <div class="welcome-badge"><span class="pulse"></span>EVIDENCE-BASED SENSITIVITY</div>
+      <h1>Find your <span class="grad">perfect sens</span> in 60 seconds.</h1>
+      <p>A guided, one-question-at-a-time device analysis. No forms. No math. Just answer, and get a starting point calibrated to your exact hardware.</p>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n">6</div><div class="l">SIGNALS</div></div>
+        <div class="hero-stat"><div class="n">100</div><div class="l">SPI SCORE</div></div>
+        <div class="hero-stat"><div class="n">7</div><div class="l">STEPS</div></div>
       </div>
-      <div class="auto-note" id="soc-auto-note"></div>
-      <div class="score-preview">
-        <div class="score-bar-wrap"><div class="score-bar" id="soc-bar"></div></div>
-        <div class="score-num" id="soc-val">0</div>
+
+      <button class="btn btn-primary" onclick="goTo('detect')">
+        Start Assessment
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn btn-ghost" style="margin-top:10px" onclick="goTo('q-soc')">Skip to Manual Input</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN: SMART DETECT ============ -->
+  <section class="screen" id="scr-detect">
+    <div class="card scan-card">
+      <div class="radar" id="radar"><div class="core">◉</div></div>
+      <h2 style="font-family:'Unbounded',sans-serif;font-size:22px;font-weight:700;margin-bottom:6px;">Detect your device</h2>
+      <p style="color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:6px;">We'll read GPU, refresh rate, sustained FPS &amp; touch sampling from your browser — then pre-fill the next steps.</p>
+
+      <div class="scan-steps">
+        <div class="scan-line" data-step="hw"><div class="ico">1</div><div>Hardware fingerprint</div><div class="val" id="dc-device">—</div></div>
+        <div class="scan-line" data-step="disp"><div class="ico">2</div><div>Display refresh</div><div class="val" id="dc-refresh">—</div></div>
+        <div class="scan-line" data-step="bench"><div class="ico">3</div><div>Sustained FPS</div><div class="val" id="dc-bench">—</div></div>
+        <div class="scan-line" data-step="touch"><div class="ico">4</div><div>Touch sampling</div><div class="val" id="dc-touch">—</div></div>
+      </div>
+
+      <div class="swipe-zone" id="swipe-zone">
+        <div>Swipe here fast, back &amp; forth<div class="sw-progress" id="sw-progress"></div></div>
+      </div>
+
+      <button class="btn btn-primary" id="scan-btn" onclick="runSmartScan()">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+        Run Smart Scan
+      </button>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('welcome')">← Back</button>
+        <button class="btn btn-ghost" onclick="goTo('q-soc')">Skip &amp; Enter Manually →</button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Touch Latency -->
-  <div class="section">
-    <div class="run-step"><b>02</b> / 06</div>
-    <div class="section-label">Touch Latency <span style="color:var(--muted);font-size:9px">20 pts max</span></div>
-    <div class="blurb"><strong>Delay from touch to registration.</strong> Lower latency, sharper drag response.</div>
-    <div class="why-tags"><span class="why-tag">Glass → game delay</span><span class="why-tag">Affects aim sharpness</span></div>
-    <div class="field">
-      <label>Select your touch response delay <span class="pts" id="latency-pts">— / 20</span></label>
-      <div class="chip-grid cols-1">
-        <button class="chip" data-field="latency" data-value="20" onclick="selectChip('latency',20)" type="button">Below 20 ms<span class="chip-pts">20 pts</span></button>
-        <button class="chip" data-field="latency" data-value="15" onclick="selectChip('latency',15)" type="button">20 – 30 ms<span class="chip-pts">15 pts</span></button>
-        <button class="chip" data-field="latency" data-value="9" onclick="selectChip('latency',9)" type="button">30 – 40 ms<span class="chip-pts">9 pts</span></button>
-        <button class="chip" data-field="latency" data-value="4" onclick="selectChip('latency',4)" type="button">Above 40 ms<span class="chip-pts">4 pts</span></button>
+  <!-- ============ Q1 SoC ============ -->
+  <section class="screen" id="scr-q-soc">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 1 / 7</span> Processor</div>
+        <div class="step-title">What's your chipset?</div>
+        <div class="step-sub">Pick the closest match. Your GPU tier drives ~25% of the SPI score.</div>
+        <div class="auto-note" id="soc-auto-note"></div>
       </div>
-      <div class="auto-note" id="latency-auto-note"></div>
-      <div class="score-preview">
-        <div class="score-bar-wrap"><div class="score-bar" id="latency-bar"></div></div>
-        <div class="score-num" id="latency-val">0</div>
+      <div class="option-list" id="opt-soc">
+        <button class="option" data-field="soc" data-value="25"><div><div class="lbl">Snapdragon 8 Elite / A18 Pro</div><div class="sub">Flagship 2025 / iPhone Pro</div></div><div class="pts">25 pts</div></button>
+        <button class="option" data-field="soc" data-value="22"><div><div class="lbl">SD 8 Gen 3 / Dimensity 9400</div><div class="sub">2024 flagship tier</div></div><div class="pts">22 pts</div></button>
+        <button class="option" data-field="soc" data-value="18"><div><div class="lbl">SD 7+ Gen 3 / Dimensity 8300</div><div class="sub">Upper mid-range</div></div><div class="pts">18 pts</div></button>
+        <button class="option" data-field="soc" data-value="13"><div><div class="lbl">SD 6 Gen 1 / Dimensity 7050</div><div class="sub">Mid-range</div></div><div class="pts">13 pts</div></button>
+        <button class="option" data-field="soc" data-value="7"><div><div class="lbl">SD 4 Gen 2 / Helio G99</div><div class="sub">Budget gaming</div></div><div class="pts">7 pts</div></button>
+        <button class="option" data-field="soc" data-value="3"><div><div class="lbl">Helio G88 / Entry SoC</div><div class="sub">Entry-level</div></div><div class="pts">3 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('detect')">← Back</button>
+        <button class="btn btn-primary" onclick="next('soc','q-latency')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- TSR -->
-  <div class="section">
-    <div class="run-step"><b>03</b> / 06</div>
-    <div class="section-label">Touch Sampling Rate <span style="color:var(--muted);font-size:9px">20 pts max</span></div>
-    <div class="blurb"><strong>How often the screen reads your finger.</strong> Higher rate, smoother flicks.</div>
-    <div class="why-tags"><span class="why-tag">More updates per drag</span><span class="why-tag">Cuts jumpy tracking</span></div>
-    <div class="field">
-      <label>Select your phone's TSR <span class="pts" id="tsr-pts">— / 20</span></label>
-      <div class="chip-grid cols-2">
-        <button class="chip" data-field="tsr" data-value="5" onclick="selectChip('tsr',5)" type="button">120 Hz<span class="chip-pts">5 pts</span></button>
-        <button class="chip" data-field="tsr" data-value="10" onclick="selectChip('tsr',10)" type="button">180 Hz<span class="chip-pts">10 pts</span></button>
-        <button class="chip" data-field="tsr" data-value="14" onclick="selectChip('tsr',14)" type="button">240 Hz<span class="chip-pts">14 pts</span></button>
-        <button class="chip" data-field="tsr" data-value="17" onclick="selectChip('tsr',17)" type="button">360 Hz<span class="chip-pts">17 pts</span></button>
-        <button class="chip" data-field="tsr" data-value="19" onclick="selectChip('tsr',19)" type="button">480 Hz<span class="chip-pts">19 pts</span></button>
-        <button class="chip" data-field="tsr" data-value="20" onclick="selectChip('tsr',20)" type="button">720 Hz+<span class="chip-pts">20 pts</span></button>
+  <!-- ============ Q2 Touch Latency ============ -->
+  <section class="screen" id="scr-q-latency">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 2 / 7</span> Touch Latency</div>
+        <div class="step-title">How fast does touch register?</div>
+        <div class="step-sub">Milliseconds from finger-down to on-screen response. Lower = sharper drag.</div>
+        <div class="auto-note" id="latency-auto-note"></div>
       </div>
-      <div class="auto-note" id="tsr-auto-note"></div>
-      <div class="score-preview">
-        <div class="score-bar-wrap"><div class="score-bar" id="tsr-bar"></div></div>
-        <div class="score-num" id="tsr-val">0</div>
+      <div class="option-list" id="opt-latency">
+        <button class="option" data-field="latency" data-value="20"><div><div class="lbl">Below 20 ms</div><div class="sub">Flagship — instant feel</div></div><div class="pts">20 pts</div></button>
+        <button class="option" data-field="latency" data-value="15"><div><div class="lbl">20 – 30 ms</div><div class="sub">Great — barely noticeable</div></div><div class="pts">15 pts</div></button>
+        <button class="option" data-field="latency" data-value="9"><div><div class="lbl">30 – 40 ms</div><div class="sub">Acceptable</div></div><div class="pts">9 pts</div></button>
+        <button class="option" data-field="latency" data-value="4"><div><div class="lbl">Above 40 ms</div><div class="sub">Noticeable drag lag</div></div><div class="pts">4 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-soc')">← Back</button>
+        <button class="btn btn-primary" onclick="next('latency','q-tsr')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Refresh Rate -->
-  <div class="section">
-    <div class="run-step"><b>04</b> / 06</div>
-    <div class="section-label">Display Refresh Rate <span style="color:var(--muted);font-size:9px">15 pts max</span></div>
-    <div class="blurb"><strong>More frames on screen.</strong> Less motion blur, easier target tracking.</div>
-    <div class="why-tags"><span class="why-tag">Visual smoothness</span><span class="why-tag">Track targets faster</span></div>
-    <div class="field">
-      <label>Select your display refresh rate <span class="pts" id="rr-pts">— / 15</span></label>
-      <div class="chip-grid cols-3">
-        <button class="chip" data-field="rr" data-value="6" onclick="selectChip('rr',6)" type="button">60 Hz<span class="chip-pts">6 pts</span></button>
-        <button class="chip" data-field="rr" data-value="10" onclick="selectChip('rr',10)" type="button">90 Hz<span class="chip-pts">10 pts</span></button>
-        <button class="chip" data-field="rr" data-value="15" onclick="selectChip('rr',15)" type="button">120 Hz<span class="chip-pts">15 pts</span></button>
+  <!-- ============ Q3 TSR ============ -->
+  <section class="screen" id="scr-q-tsr">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 3 / 7</span> Touch Sampling Rate</div>
+        <div class="step-title">Screen touch polling rate</div>
+        <div class="step-sub">How often the screen reads your finger. Higher = smoother swipes.</div>
+        <div class="auto-note" id="tsr-auto-note"></div>
       </div>
-      <div class="auto-note" id="rr-auto-note"></div>
-      <div class="score-preview">
-        <div class="score-bar-wrap"><div class="score-bar" id="rr-bar"></div></div>
-        <div class="score-num" id="rr-val">0</div>
+      <div class="option-list" id="opt-tsr">
+        <button class="option" data-field="tsr" data-value="5"><div><div class="lbl">120 Hz</div><div class="sub">Basic</div></div><div class="pts">5 pts</div></button>
+        <button class="option" data-field="tsr" data-value="10"><div><div class="lbl">180 Hz</div><div class="sub">Common mid-range</div></div><div class="pts">10 pts</div></button>
+        <button class="option" data-field="tsr" data-value="14"><div><div class="lbl">240 Hz</div><div class="sub">Good gaming</div></div><div class="pts">14 pts</div></button>
+        <button class="option" data-field="tsr" data-value="17"><div><div class="lbl">360 Hz</div><div class="sub">Great</div></div><div class="pts">17 pts</div></button>
+        <button class="option" data-field="tsr" data-value="19"><div><div class="lbl">480 Hz</div><div class="sub">Flagship gaming</div></div><div class="pts">19 pts</div></button>
+        <button class="option" data-field="tsr" data-value="20"><div><div class="lbl">720 Hz+</div><div class="sub">Elite gaming phones</div></div><div class="pts">20 pts</div></button>
       </div>
-    </div>
-  </div>
-
-  <!-- FPS Stability -->
-  <div class="section">
-    <div class="run-step"><b>05</b> / 06</div>
-    <div class="section-label">FPS Stability in Free Fire <span style="color:var(--muted);font-size:9px">15 pts max</span></div>
-    <div class="blurb"><strong>Consistency beats peak FPS.</strong> Fluctuating frames make drags land differently.</div>
-    <div class="why-tags"><span class="why-tag">Check in-match, not max</span><span class="why-tag">Use FF's own counter</span></div>
-    <div class="field">
-      <label>Select your FPS stability <span class="pts" id="fps-pts">— / 15</span></label>
-      <div class="chip-grid cols-2">
-        <button class="chip" data-field="fps" data-value="6" onclick="selectChip('fps',6)" type="button">~70%<span class="chip-pts">6 pts</span></button>
-        <button class="chip" data-field="fps" data-value="10" onclick="selectChip('fps',10)" type="button">~80%<span class="chip-pts">10 pts</span></button>
-        <button class="chip" data-field="fps" data-value="13" onclick="selectChip('fps',13)" type="button">~90%<span class="chip-pts">13 pts</span></button>
-        <button class="chip" data-field="fps" data-value="15" onclick="selectChip('fps',15)" type="button">95–100%<span class="chip-pts">15 pts</span></button>
-      </div>
-      <div class="auto-note" id="fps-auto-note"></div>
-      <div class="score-preview">
-        <div class="score-bar-wrap"><div class="score-bar" id="fps-bar"></div></div>
-        <div class="score-num" id="fps-val">0</div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-latency')">← Back</button>
+        <button class="btn btn-primary" onclick="next('tsr','q-rr')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Screen Size -->
-  <div class="section">
-    <div class="run-step"><b>06</b> / 06</div>
-    <div class="section-label">Screen Size <span style="color:var(--muted);font-size:9px">5 pts (thumb travel adjust)</span></div>
-    <div class="blurb"><strong>Bigger screen, farther thumb travel.</strong> A small nudge, not a hardware factor.</div>
-    <div class="why-tags"><span class="why-tag">Physical reach adjust</span></div>
-    <div class="field">
-      <label>Select your screen size <span class="pts" id="ss-pts">— / 5</span></label>
-      <div class="chip-grid cols-2">
-        <button class="chip" data-field="ss" data-value="5" onclick="selectChip('ss',5)" type="button">6.0 – 6.2"<span class="chip-pts">5 pts</span></button>
-        <button class="chip" data-field="ss" data-value="4" onclick="selectChip('ss',4)" type="button">6.3 – 6.5"<span class="chip-pts">4 pts</span></button>
-        <button class="chip" data-field="ss" data-value="3" onclick="selectChip('ss',3)" type="button">6.6 – 6.8"<span class="chip-pts">3 pts</span></button>
-        <button class="chip" data-field="ss" data-value="2" onclick="selectChip('ss',2)" type="button">6.9"+<span class="chip-pts">2 pts</span></button>
+  <!-- ============ Q4 Refresh ============ -->
+  <section class="screen" id="scr-q-rr">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 4 / 7</span> Refresh Rate</div>
+        <div class="step-title">Display refresh rate</div>
+        <div class="step-sub">Screen refresh in Hz. Higher = more fluid aim tracking.</div>
+        <div class="auto-note" id="rr-auto-note"></div>
       </div>
-      <div class="auto-note" id="ss-auto-note"></div>
-      <div class="score-preview">
-        <div class="score-bar-wrap"><div class="score-bar" id="ss-bar"></div></div>
-        <div class="score-num" id="ss-val">0</div>
+      <div class="option-grid" id="opt-rr">
+        <button class="option" data-field="rr" data-value="6"><div class="top-row"><div class="lbl">60 Hz</div><div class="pts">6</div></div><div class="sub">Standard</div></button>
+        <button class="option" data-field="rr" data-value="10"><div class="top-row"><div class="lbl">90 Hz</div><div class="pts">10</div></div><div class="sub">Smooth</div></button>
+        <button class="option" data-field="rr" data-value="15"><div class="top-row"><div class="lbl">120 Hz+</div><div class="pts">15</div></div><div class="sub">Gaming</div></button>
+        <button class="option" data-field="rr" data-value="15"><div class="top-row"><div class="lbl">144 Hz+</div><div class="pts">15</div></div><div class="sub">Ultra smooth</div></button>
       </div>
-    </div>
-  </div>
-
-  <!-- Finger Count -->
-  <div class="section">
-    <div class="section-label">Finger Count <span style="color:var(--muted);font-size:9px">sensitivity modifier</span></div>
-    <div class="blurb"><strong>More claws, less thumb travel.</strong> Nudges general sensitivity down slightly.</div>
-    <div class="field">
-      <label>How many fingers do you play with?</label>
-      <div class="chip-grid cols-2">
-        <button class="chip active" data-field="finger" data-value="2" onclick="selectChip('finger',2)" type="button">2 Finger Claw</button>
-        <button class="chip" data-field="finger" data-value="3" onclick="selectChip('finger',3)" type="button">3 Finger Claw</button>
-        <button class="chip" data-field="finger" data-value="4" onclick="selectChip('finger',4)" type="button">4 Finger Claw</button>
-        <button class="chip" data-field="finger" data-value="5" onclick="selectChip('finger',5)" type="button">5 Finger Claw</button>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-tsr')">← Back</button>
+        <button class="btn btn-primary" onclick="next('rr','q-fps')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- Graphics Setting -->
-  <div class="section">
-    <div class="section-label">Graphics Setting <span style="color:var(--muted);font-size:9px">sensitivity modifier</span></div>
-    <div class="blurb"><strong>Higher settings can cost frames.</strong> A small trade-off, nudged into your result.</div>
-    <div class="field">
-      <label>What graphics quality do you play on?</label>
-      <div class="chip-grid cols-3">
-        <button class="chip" data-field="graphics" data-value="smooth" onclick="selectChip('graphics','smooth')" type="button">Smooth</button>
-        <button class="chip active" data-field="graphics" data-value="standard" onclick="selectChip('graphics','standard')" type="button">Standard</button>
-        <button class="chip" data-field="graphics" data-value="ultra" onclick="selectChip('graphics','ultra')" type="button">Ultra</button>
+  <!-- ============ Q5 FPS ============ -->
+  <section class="screen" id="scr-q-fps">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 5 / 7</span> FPS Stability</div>
+        <div class="step-title">In-game FPS stability</div>
+        <div class="step-sub">How stable your FPS holds during real matches (not menu).</div>
+        <div class="auto-note" id="fps-auto-note"></div>
+      </div>
+      <div class="option-list" id="opt-fps">
+        <button class="option" data-field="fps" data-value="15"><div><div class="lbl">95 – 100%</div><div class="sub">Rock solid, no drops</div></div><div class="pts">15 pts</div></button>
+        <button class="option" data-field="fps" data-value="13"><div><div class="lbl">~90%</div><div class="sub">Occasional dips</div></div><div class="pts">13 pts</div></button>
+        <button class="option" data-field="fps" data-value="10"><div><div class="lbl">~80%</div><div class="sub">Noticeable drops in fights</div></div><div class="pts">10 pts</div></button>
+        <button class="option" data-field="fps" data-value="6"><div><div class="lbl">~70% or below</div><div class="sub">Frequent stutters</div></div><div class="pts">6 pts</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-rr')">← Back</button>
+        <button class="btn btn-primary" onclick="next('fps','q-ss')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-  </div>
+  </section>
 
-  <button class="calc-btn" onclick="calculate()" type="button">Calculate My SPI →</button>
-
-  <!-- RESULT -->
-  <div class="result" id="result">
-
-    <!-- SPI Score -->
-    <div class="spi-display">
-      <div class="spi-label">Your Score</div>
-      <div class="spi-score" id="spi-num">—</div>
-      <div class="spi-max">out of 100</div>
-      <div class="gauge">
-        <div class="gauge-fill" id="gauge-fill"></div>
-        <div class="gauge-marker" id="gauge-marker"></div>
+  <!-- ============ Q6 Screen size ============ -->
+  <section class="screen" id="scr-q-ss">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 6 / 7</span> Screen Size</div>
+        <div class="step-title">Display size</div>
+        <div class="step-sub">Bigger screens need higher sens — thumb travel is longer.</div>
+        <div class="auto-note" id="ss-auto-note"></div>
+      </div>
+      <div class="option-grid" id="opt-ss">
+        <button class="option" data-field="ss" data-value="5"><div class="top-row"><div class="lbl">6.0 – 6.2"</div><div class="pts">5</div></div><div class="sub">Compact</div></button>
+        <button class="option" data-field="ss" data-value="4"><div class="top-row"><div class="lbl">6.3 – 6.5"</div><div class="pts">4</div></div><div class="sub">Standard</div></button>
+        <button class="option" data-field="ss" data-value="3"><div class="top-row"><div class="lbl">6.6 – 6.8"</div><div class="pts">3</div></div><div class="sub">Large</div></button>
+        <button class="option" data-field="ss" data-value="2"><div class="top-row"><div class="lbl">6.9"+</div><div class="pts">2</div></div><div class="sub">Extra large</div></button>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-fps')">← Back</button>
+        <button class="btn btn-primary" onclick="next('ss','q-style')">Next <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg></button>
       </div>
     </div>
+  </section>
 
-    <!-- Device Class -->
-    <div class="device-class-banner" id="device-class-banner">
-      <div class="device-class-dot" id="device-class-dot"></div>
+  <!-- ============ Q7 Style (finger + graphics combined) ============ -->
+  <section class="screen" id="scr-q-style">
+    <div class="card">
+      <div class="step-head">
+        <div class="step-tag"><span class="n">STEP 7 / 7</span> Play Style</div>
+        <div class="step-title">How do you play?</div>
+        <div class="step-sub">These fine-tune your recommended sensitivity.</div>
+      </div>
+
+      <div class="section-title" style="margin: 10px 0 8px; font-size:12px; color:var(--muted);">Finger claw</div>
+      <div class="option-grid" id="opt-finger">
+        <button class="option" data-field="finger" data-value="2"><div class="top-row"><div class="lbl">2 Finger</div></div><div class="sub">Thumb only</div></button>
+        <button class="option" data-field="finger" data-value="3"><div class="top-row"><div class="lbl">3 Finger</div></div><div class="sub">Claw</div></button>
+        <button class="option active" data-field="finger" data-value="4"><div class="top-row"><div class="lbl">4 Finger</div></div><div class="sub">Recommended</div></button>
+        <button class="option" data-field="finger" data-value="5"><div class="top-row"><div class="lbl">5 Finger</div></div><div class="sub">Pro claw</div></button>
+      </div>
+
+      <div class="section-title" style="margin: 18px 0 8px; font-size:12px; color:var(--muted);">Graphics preset</div>
+      <div class="option-grid" id="opt-graphics">
+        <button class="option" data-field="graphics" data-value="smooth"><div class="top-row"><div class="lbl">Smooth</div></div><div class="sub">Max FPS</div></button>
+        <button class="option active" data-field="graphics" data-value="standard"><div class="top-row"><div class="lbl">Standard</div></div><div class="sub">Balanced</div></button>
+        <button class="option" data-field="graphics" data-value="ultra"><div class="top-row"><div class="lbl">Ultra</div></div><div class="sub">Best visuals</div></button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-back" onclick="goTo('q-ss')">← Back</button>
+        <button class="btn btn-primary" onclick="doCalculate()">
+          Analyze My Device
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ANALYZING ============ -->
+  <section class="screen" id="scr-analyzing">
+    <div class="card analyzing">
+      <div class="spinner"></div>
+      <h2>Analyzing your device…</h2>
+      <p>Cross-referencing hardware signals</p>
+      <div class="analyzing-log" id="analyzing-log">Loading…</div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="scr-result">
+    <div class="card result-hero">
+      <div class="spi-label">YOUR SPI SCORE</div>
+      <div class="spi-display" id="spi-num">0</div>
+      <div class="spi-max">/ 100</div>
       <div>
-        <div class="device-class-label">Device Class</div>
-        <div class="device-class-name" id="device-class-name">—</div>
+        <div class="class-badge-hero" id="class-badge">—</div>
+        <div class="class-name-hero" id="class-name">—</div>
       </div>
-    </div>
+      <div class="gauge"><div class="gauge-fill" id="gauge-fill"></div></div>
+      <div class="gauge-ticks">
+        <div>LOW-END</div><div>ENTRY</div><div>BALANCED</div><div>COMPETE</div><div>ELITE</div>
+      </div>
 
-    <!-- General Sensitivity Headline -->
-    <div class="sens-box">
-      <div class="sens-box-label">Recommended Starting Sensitivity</div>
-      <div class="sens-range" id="sens-range">—</div>
-      <div class="sens-note">A starting point based on your inputs — should be validated during gameplay</div>
-    </div>
+      <div class="sens-hero">
+        <div class="lbl">RECOMMENDED GENERAL SENSITIVITY</div>
+        <div class="val" id="calibrated-val">0</div>
+        <div class="note">Starting point — validate in Training Mode</div>
+        <div class="calib">
+          <button onclick="nudgeCalibration(-2)" title="Overshoots — lower">−</button>
+          <button onclick="resetCalibration()" title="Reset" style="width:auto;padding:0 14px;font-size:11px;font-family:'JetBrains Mono',monospace;">RESET</button>
+          <button onclick="nudgeCalibration(2)" title="Undershoots — raise">+</button>
+        </div>
+      </div>
 
-    <!-- Sensitivity Recommendation Breakdown -->
-    <div class="ai-sens-box">
-      <div class="ai-sens-title">🎯 Sensitivity Recommendation</div>
-      <div class="ai-sens-row main"><span class="name">General</span><span class="val" id="ai-general">—</span></div>
-      <div class="ai-sens-row"><span class="name">Red Dot</span><span class="val" id="ai-reddot">—</span></div>
-      <div class="ai-sens-row"><span class="name">2x Scope</span><span class="val" id="ai-2x">—</span></div>
-      <div class="ai-sens-row"><span class="name">4x Scope</span><span class="val" id="ai-4x">—</span></div>
-      <div class="ai-sens-row"><span class="name">AWM (Sniper)</span><span class="val" id="ai-awm">—</span></div>
-      <div class="ai-sens-row"><span class="name">Free Look</span><span class="val" id="ai-freelook">—</span></div>
-    </div>
-
-    <!-- Confidence Meter -->
-    <div class="confidence-box">
-      <div class="conf-header">
-        <div class="conf-title">Confidence</div>
-        <div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;" id="conf-pct">—</div>
+      <div class="sens-grid">
+        <div class="sens-cell"><span class="k">Red Dot</span><span class="v" id="ai-reddot">—</span></div>
+        <div class="sens-cell"><span class="k">2× Scope</span><span class="v" id="ai-2x">—</span></div>
+        <div class="sens-cell"><span class="k">4× Scope</span><span class="v" id="ai-4x">—</span></div>
+        <div class="sens-cell"><span class="k">AWM / 8×</span><span class="v" id="ai-awm">—</span></div>
+        <div class="sens-cell" style="grid-column: span 2;"><span class="k">Free Look</span><span class="v" id="ai-freelook">—</span></div>
       </div>
-      <div id="conf-level-badge" style="margin-bottom:12px;"></div>
-      <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px;">Confidence reflects how many inputs were provided and whether they came from measurement, estimate, or calibration — never a random number.</p>
-      <div class="conf-checks" id="conf-checks"></div>
-    </div>
-
-    <!-- Strengths & Weaknesses -->
-    <div class="sw-grid">
-      <div class="sw-box">
-        <div class="sw-title good">✓ Strengths</div>
-        <div id="strengths-list"></div>
-      </div>
-      <div class="sw-box">
-        <div class="sw-title bad">⚠ Weaknesses</div>
-        <div id="weaknesses-list"></div>
-      </div>
-    </div>
-
-    <!-- Extra Stats Row: Headshot / Drag / Pressure -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-card-label">Headshot Diff.</div>
-        <div class="stat-card-val" id="hs-diff">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-label">Finger Press.</div>
-        <div class="stat-card-val" id="finger-press">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-card-label">One-Tap</div>
-        <div class="stat-card-val" id="onetap">—</div>
-      </div>
-    </div>
-
-    <!-- Drag Style -->
-    <div class="section" style="margin-bottom:12px;">
-      <div class="section-label">Drag Style Recommendation</div>
-      <div class="drag-tags" id="drag-tags"></div>
     </div>
 
     <!-- Classification -->
-    <div class="classification" id="class-box">
-      <div class="class-top">
+    <div class="card section">
+      <div class="section-head">
+        <div class="section-title">Classification</div>
+        <div class="section-tag" id="tier-tag">—</div>
+      </div>
+      <div id="recommendation" style="font-size:13px;line-height:1.6;color:var(--muted);"></div>
+    </div>
+
+    <!-- Strengths / Weaknesses -->
+    <div class="card section">
+      <div class="section-head">
+        <div class="section-title">Your Device Profile</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:14px;">
         <div>
-          <div class="class-title">Classification</div>
-          <div class="class-name" id="class-name">—</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--good);margin-bottom:8px;letter-spacing:.1em;">STRENGTHS</div>
+          <div class="sw-list" id="strengths-list"></div>
         </div>
-        <div class="class-badge" id="class-badge">—</div>
-      </div>
-      <div class="recommendation" id="recommendation"></div>
-    </div>
-
-    <!-- Score Breakdown -->
-    <div class="breakdown">
-      <div class="breakdown-title">Score Breakdown</div>
-      <div class="breakdown-row"><span class="name">Processor (SoC)</span><span class="val" id="b-soc">—</span></div>
-      <div class="breakdown-row"><span class="name">Touch Latency</span><span class="val" id="b-latency">—</span></div>
-      <div class="breakdown-row"><span class="name">Touch Sampling Rate</span><span class="val" id="b-tsr">—</span></div>
-      <div class="breakdown-row"><span class="name">Display Refresh Rate</span><span class="val" id="b-rr">—</span></div>
-      <div class="breakdown-row"><span class="name">FPS Stability</span><span class="val" id="b-fps">—</span></div>
-      <div class="breakdown-row"><span class="name">Screen Size Adjust</span><span class="val" id="b-ss">—</span></div>
-      <div class="breakdown-row" style="border-top:1px solid var(--accent);margin-top:4px;padding-top:8px">
-        <span style="font-weight:700">Total SPI</span>
-        <span class="val" id="b-total" style="color:var(--accent)">—</span>
-      </div>
-    </div>
-
-    <!-- Evidence Summary -->
-    <div class="breakdown">
-      <div class="breakdown-title">Evidence Summary — Why This Sensitivity</div>
-      <div class="blurb" style="margin-bottom:10px;">Each row shows pull vs. its own midpoint — what sped you up or slowed you down.</div>
-      <div id="evidence-list"></div>
-    </div>
-
-    <!-- Pro Tip -->
-    <div class="pro-tip-box">
-      <div class="pro-tip-header">⚡ Pro Tip</div>
-      <div class="pro-tip-num" id="pro-tip-num"></div>
-      <div class="pro-tip-text" id="pro-tip-text"></div>
-    </div>
-
-    <!-- Thermal Warning -->
-    <div class="thermal-warn">
-      <div class="thermal-icon">🌡</div>
-      <div><strong style="color:var(--bad)">Thermal Warning:</strong> Long sessions can drop FPS stability. Recalculate if your phone runs warm.</div>
-    </div>
-
-    <!-- Calibration Assistant -->
-    <div class="tips">
-      <div class="tips-title">▸ Calibration Assistant (the only real proof)</div>
-      <div class="blurb"><strong>A starting point, not a final answer.</strong> Prove it in Training Mode.</div>
-      <div class="tip"><span class="tip-icon">01</span><span>Enter Training Mode and shoot at <strong>20 stationary targets</strong> using your normal drag motion.</span></div>
-      <div class="tip"><span class="tip-icon">02</span><span>Watch the pattern: are you <strong>overshooting</strong> above the head, or <strong>undershooting</strong> below it, on most attempts?</span></div>
-      <div class="tip"><span class="tip-icon">03</span><span>Overshooting on 10+ of 20 → lower General by 2. Undershooting on 10+ of 20 → raise General by 2.</span></div>
-      <div class="tip"><span class="tip-icon">04</span><span>Repeat the 20-target test after each adjustment until your drag lands center-mass on 12+ of 20 attempts. That calibrated number is your real sensitivity.</span></div>
-      <div class="tip"><span class="tip-icon">⚠</span><span>FPS Stability changes by map and squad size. Recalculate if you swap phones or change game settings.</span></div>
-
-      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;">Log Your Calibration</div>
-        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px;">
-          <button class="scan-btn secondary" style="width:44px;padding:10px 0;" onclick="nudgeCalibration(-2)" type="button">−2</button>
-          <div style="text-align:center;min-width:90px;">
-            <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);">Calibrated</div>
-            <div style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--accent2);" id="calibrated-val">—</div>
-          </div>
-          <button class="scan-btn secondary" style="width:44px;padding:10px 0;" onclick="nudgeCalibration(2)" type="button">+2</button>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--warn);margin-bottom:8px;letter-spacing:.1em;">WEAKNESSES</div>
+          <div class="sw-list" id="weaknesses-list"></div>
         </div>
-        <div style="text-align:center;">
-          <button class="scan-btn secondary" style="padding:8px 14px;font-size:11px;width:auto;" onclick="resetCalibration()" type="button">Reset to recommendation</button>
-        </div>
-        <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px;">This log only lasts for this session — it isn't saved or uploaded anywhere. Write your final number down once you're done.</p>
       </div>
     </div>
 
-    <div class="caveat">
-      <strong>Note:</strong> A personal heuristic, not gospel. Your in-game calibration always beats this number. Auto-filled values are browser-inferred estimates, not spec-sheet lookups.
+    <!-- Play traits -->
+    <div class="card section">
+      <div class="section-head"><div class="section-title">Gameplay Traits</div></div>
+      <div class="breakdown-row"><span class="name">One-Tap Difficulty</span><span class="val" id="onetap">—</span></div>
+      <div class="breakdown-row"><span class="name">Headshot Consistency</span><span class="val" id="hs-diff">—</span></div>
+      <div class="breakdown-row"><span class="name">Recommended Finger Pressure</span><span class="val" id="finger-press">—</span></div>
+      <div class="section-head" style="margin-top:14px;"><div class="section-title" style="font-size:11px;">Drag Styles That Fit You</div></div>
+      <div class="tag-row" id="drag-tags"></div>
     </div>
 
-    <!-- Privacy -->
-    <div class="section" style="margin-bottom:12px;">
-      <div class="section-label">🔒 Privacy</div>
-      <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--text);">
-        <div>✓ Runs entirely in your browser</div>
-        <div>✓ No account required</div>
-        <div>✓ No advertisements</div>
-        <div>✓ No tracking</div>
-        <div>✓ No gameplay data collected</div>
-        <div>✓ No sensitivity data uploaded anywhere</div>
-      </div>
+    <!-- Breakdown -->
+    <div class="card section">
+      <div class="section-head"><div class="section-title">Score Breakdown</div></div>
+      <div class="breakdown-row"><span class="name">Processor (SoC)</span><span class="val" id="b-soc">— / 25</span></div>
+      <div class="breakdown-row"><span class="name">Touch Latency</span><span class="val" id="b-latency">— / 20</span></div>
+      <div class="breakdown-row"><span class="name">Touch Sampling Rate</span><span class="val" id="b-tsr">— / 20</span></div>
+      <div class="breakdown-row"><span class="name">Refresh Rate</span><span class="val" id="b-rr">— / 15</span></div>
+      <div class="breakdown-row"><span class="name">FPS Stability</span><span class="val" id="b-fps">— / 15</span></div>
+      <div class="breakdown-row"><span class="name">Screen Size</span><span class="val" id="b-ss">— / 5</span></div>
+      <div class="breakdown-row total"><span class="name">TOTAL SPI</span><span class="val" id="b-total">— / 100</span></div>
     </div>
 
-    <!-- Copy Result Button -->
-    <button class="copy-btn" onclick="copyResult()" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-      Copy My SPI Result
-    </button>
-
-    <!-- Retest — restart the run, not reset a form -->
-    <button class="scan-btn secondary" style="margin-bottom:12px;" onclick="document.querySelector('.header').scrollIntoView({behavior:'smooth'})" type="button">↻ Run It Again</button>
-
-    <!-- Bottom CTA -->
-    <div class="bottom-cta">
-      <p><strong>Enjoyed this tool?</strong><br>Follow KBL TYSON for more Free Fire tips, guides & content!</p>
-      <div class="socials">
-        <a class="social-btn btn-wa" href="https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          WhatsApp
-        </a>
-        <a class="social-btn btn-ig" href="https://www.instagram.com/kbl_tyson?igsh=MWJ6NGxxOG84c3l6MQ==" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          Instagram
-        </a>
-        <a class="social-btn btn-yt" href="https://youtube.com/@kbltyson27?si=xQh38bu5IH2r2IAc" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-          YouTube
-        </a>
-      </div>
+    <!-- Pro tip -->
+    <div class="tip">
+      <div class="tip-head" id="pro-tip-num">PRO TIP</div>
+      <div class="tip-text" id="pro-tip-text">—</div>
     </div>
 
-  </div><!-- end result -->
+    <!-- Actions -->
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn btn-ghost" onclick="restart()">↻ Restart</button>
+      <button class="btn btn-primary" onclick="copyResult()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Copy &amp; Share
+      </button>
+    </div>
 
-</div><!-- end container -->
+    <div class="footer">
+      Built by <a href="https://youtube.com/@kbltyson27" target="_blank">KBL TYSON</a> · SPI is a heuristic — validate live<br>
+      <span style="opacity:.6">Not an official BGMI/PUBG formula</span>
+    </div>
+  </section>
 
-<!-- FOOTER -->
-<footer class="site-footer">
-  <div class="footer-cta-label">Continue Improving</div>
-
-  <div class="social-card-list">
-    <a class="social-card" href="https://youtube.com/@kbltyson27?si=xQh38bu5IH2r2IAc" target="_blank">
-      <div class="social-card-icon yt">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-      </div>
-      <div class="social-card-body">
-        <div class="social-card-title">YouTube</div>
-        <div class="social-card-desc">Advanced aiming techniques and gameplay analysis.</div>
-      </div>
-      <div class="social-card-arrow">→</div>
-    </a>
-
-    <a class="social-card" href="https://www.instagram.com/kbl_tyson?igsh=MWJ6NGxxOG84c3l6MQ==" target="_blank">
-      <div class="social-card-icon ig">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-      </div>
-      <div class="social-card-body">
-        <div class="social-card-title">Instagram</div>
-        <div class="social-card-desc">Development updates and behind-the-scenes content.</div>
-      </div>
-      <div class="social-card-arrow">→</div>
-    </a>
-
-    <a class="social-card" href="https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R" target="_blank">
-      <div class="social-card-icon wa">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      </div>
-      <div class="social-card-body">
-        <div class="social-card-title">WhatsApp Community</div>
-        <div class="social-card-desc">KBL Titans Hub — updates and future assessments.</div>
-      </div>
-      <div class="social-card-arrow">→</div>
-    </a>
-  </div>
-
-  <div class="footer-ready-block">
-    <div class="ready-badge">READY</div>
-    <div class="footer-plus">+</div>
-    <div class="footer-brand-large">KBL TYSON</div>
-    <div class="footer-sig">Built by a guy who's tapped this screen way too many times.</div>
-  </div>
-</footer>
+</div>
 
 <script>
 /* =========================================================
-   STATE + MANUAL CHIP SELECTION
+   STATE + FLOW
    ========================================================= */
-const state = { soc:0, latency:0, tsr:0, rr:0, fps:0, ss:0, finger:2, graphics:'standard' };
+const state = { soc:0, latency:0, tsr:0, rr:0, fps:0, ss:0, finger:4, graphics:'standard' };
 const maxes = { soc:25, latency:20, tsr:20, rr:15, fps:15, ss:5 };
 let baseRecommendation = null;
 let calibratedValue = null;
 let calibrationLogged = false;
 
-function selectChip(field, value, isAuto) {
-  state[field] = value;
-  document.querySelectorAll('.chip[data-field="' + field + '"]').forEach(function (b) {
-    b.classList.toggle('active', b.dataset.value === String(value));
-  });
-  if (maxes[field] !== undefined) updatePreview(field);
-  if (isAuto) {
-    // note is set separately via setAutoNote
+const flow = ['welcome','detect','q-soc','q-latency','q-tsr','q-rr','q-fps','q-ss','q-style','analyzing','result'];
+const stepMap = { 'q-soc':1,'q-latency':2,'q-tsr':3,'q-rr':4,'q-fps':5,'q-ss':6,'q-style':7 };
+
+function goTo(name){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('scr-'+name);
+  if (!el) return;
+  el.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  updateProgress(name);
+}
+function updateProgress(name){
+  const prog = document.getElementById('progress');
+  const step = stepMap[name];
+  const badge = document.getElementById('step-indicator');
+  if (step){
+    prog.classList.add('show');
+    const pct = (step / 7) * 100;
+    document.getElementById('progress-fill').style.width = pct+'%';
+    document.getElementById('progress-label').textContent = step+'/7';
+    badge.textContent = 'STEP '+step;
   } else {
-    clearAutoNote(field);
+    prog.classList.remove('show');
+    if (name==='welcome') badge.textContent='START';
+    else if (name==='detect') badge.textContent='SCAN';
+    else if (name==='analyzing') badge.textContent='ANALYZE';
+    else if (name==='result') badge.textContent='RESULT';
   }
 }
 
-function updatePreview(field) {
-  const val = state[field] || 0;
-  const max = maxes[field];
-  document.getElementById(field + '-bar').style.width = (val / max * 100) + '%';
-  document.getElementById(field + '-val').textContent = val;
-  document.getElementById(field + '-pts').textContent = val + ' / ' + max;
+/* ---------- Option clicks (delegated) ---------- */
+document.addEventListener('click', function(e){
+  const opt = e.target.closest('.option');
+  if (!opt) return;
+  const field = opt.dataset.field;
+  let val = opt.dataset.value;
+  const num = Number(val);
+  if (!isNaN(num) && field !== 'graphics') val = num;
+  state[field] = val;
+  // clear siblings
+  document.querySelectorAll('.option[data-field="'+field+'"]').forEach(o => o.classList.remove('active'));
+  opt.classList.add('active');
+});
+
+/* ---------- Next helper (requires selection) ---------- */
+function next(field, target){
+  if (!state[field]) {
+    // gentle nudge
+    const container = document.getElementById('opt-'+field);
+    if (container){
+      container.style.animation = 'shake .35s';
+      setTimeout(()=> container.style.animation = '', 400);
+    }
+    alert('Please pick an option first (or run Smart Scan).');
+    return;
+  }
+  goTo(target);
 }
 
-function setAutoNote(field, text) {
-  const el = document.getElementById(field + '-auto-note');
+function selectOption(field, value){
+  state[field] = value;
+  document.querySelectorAll('.option[data-field="'+field+'"]').forEach(o=>{
+    o.classList.toggle('active', String(o.dataset.value) === String(value));
+  });
+}
+function setAutoNote(field, text){
+  const el = document.getElementById(field+'-auto-note');
   if (!el) return;
   el.textContent = '⚡ Auto-filled — ' + text;
   el.classList.add('show');
 }
-function clearAutoNote(field) {
-  const el = document.getElementById(field + '-auto-note');
-  if (!el) return;
-  el.classList.remove('show');
-}
 
 /* =========================================================
-   SMART DETECT
+   SMART SCAN
    ========================================================= */
-function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
-function setStep(name, status) {
-  const el = document.querySelector('.scan-step[data-step="' + name + '"]');
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function setStep(name, status){
+  const el = document.querySelector('.scan-line[data-step="'+name+'"]');
   if (!el) return;
-  el.classList.remove('active', 'done');
+  el.classList.remove('active','done');
   if (status) el.classList.add(status);
 }
-function resetScanSteps() {
-  document.querySelectorAll('.scan-step').forEach(function (el) { el.classList.remove('active', 'done'); });
-  document.getElementById('scan-summary').classList.remove('visible');
-  document.getElementById('scan-footnote').classList.remove('visible');
-}
-function showChip(id, val) {
-  const el = document.getElementById('dc-' + id);
+function showChip(id, val){
+  const el = document.getElementById('dc-'+id);
   if (el) el.textContent = val;
 }
 
-function getGPUInfo() {
-  try {
+function getGPUInfo(){
+  try{
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
     if (!gl) return null;
     const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-    const renderer = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
-    return renderer || null;
-  } catch (e) { return null; }
+    return dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  }catch(e){ return null; }
 }
-
-function shortGPU(str) {
+function shortGPU(str){
   let m = str.match(/Adreno(?:\s*\(TM\))?\s*(\d+)/i);
-  if (m) return 'Adreno ' + m[1];
+  if (m) return 'Adreno '+m[1];
   m = str.match(/Mali-G(\d+)/i);
-  if (m) return 'Mali-G' + m[1];
+  if (m) return 'Mali-G'+m[1];
   if (/apple/i.test(str)) return 'Apple GPU';
-  return str.length > 26 ? str.slice(0, 26) + '…' : str;
+  return str.length > 22 ? str.slice(0,22)+'…' : str;
 }
-
-function scoreSoCFromGPU(str) {
+function scoreSoCFromGPU(str){
   const s = str.toLowerCase();
-  if (s.includes('apple')) return { score: 22, label: 'Apple GPU (iOS)' };
+  if (s.includes('apple')) return { score:22, label:'Apple GPU (iOS)' };
   let m = s.match(/adreno(?:\s*\(tm\))?\s*(\d+)/);
-  if (m) {
-    const n = parseInt(m[1], 10);
-    if (n >= 800) return { score: 25, label: 'Adreno ' + n };
-    if (n >= 730) return { score: 22, label: 'Adreno ' + n };
-    if (n >= 700) return { score: 18, label: 'Adreno ' + n };
-    if (n >= 640) return { score: 13, label: 'Adreno ' + n };
-    if (n >= 600) return { score: 7, label: 'Adreno ' + n };
-    return { score: 3, label: 'Adreno ' + n };
+  if (m){
+    const n = parseInt(m[1],10);
+    if (n>=800) return { score:25, label:'Adreno '+n };
+    if (n>=730) return { score:22, label:'Adreno '+n };
+    if (n>=700) return { score:18, label:'Adreno '+n };
+    if (n>=640) return { score:13, label:'Adreno '+n };
+    if (n>=600) return { score:7, label:'Adreno '+n };
+    return { score:3, label:'Adreno '+n };
   }
   m = s.match(/mali-g(\d+)/);
-  if (m) {
-    const n = parseInt(m[1], 10);
-    if (n >= 900) return { score: 25, label: 'Mali-G' + n };
-    if (n >= 700) return { score: 22, label: 'Mali-G' + n };
-    if (n >= 600) return { score: 18, label: 'Mali-G' + n };
-    if (n >= 70) return { score: 13, label: 'Mali-G' + n };
-    if (n >= 55) return { score: 7, label: 'Mali-G' + n };
-    return { score: 3, label: 'Mali-G' + n };
+  if (m){
+    const n = parseInt(m[1],10);
+    if (n>=900) return { score:25, label:'Mali-G'+n };
+    if (n>=700) return { score:22, label:'Mali-G'+n };
+    if (n>=600) return { score:18, label:'Mali-G'+n };
+    if (n>=70)  return { score:13, label:'Mali-G'+n };
+    if (n>=55)  return { score:7,  label:'Mali-G'+n };
+    return { score:3, label:'Mali-G'+n };
   }
-  if (s.includes('powervr')) return { score: 13, label: 'PowerVR (estimated)' };
+  if (s.includes('powervr')) return { score:13, label:'PowerVR (est.)' };
   return null;
 }
-
-function estimateSoC(gpuStr, cores, ram) {
-  if (gpuStr) {
+function estimateSoC(gpuStr, cores, ram){
+  if (gpuStr){
     const r = scoreSoCFromGPU(gpuStr);
-    if (r) return { score: r.score, source: 'GPU signature — ' + r.label };
+    if (r) return { score:r.score, source:'GPU signature — '+r.label };
   }
   let score = 13;
-  if (cores >= 8 && ram >= 8) score = 22;
-  else if (cores >= 8 && ram >= 6) score = 18;
-  else if (cores >= 6) score = 13;
-  else if (cores >= 4) score = 7;
-  else score = 3;
-  return { score: score, source: 'estimated from CPU cores / RAM (GPU signature unavailable)' };
+  if (cores>=8 && ram>=8) score=22;
+  else if (cores>=8 && ram>=6) score=18;
+  else if (cores>=6) score=13;
+  else if (cores>=4) score=7;
+  else score=3;
+  return { score:score, source:'estimated from CPU cores / RAM' };
 }
-
-function getDeviceModel() {
+function getDeviceModel(){
   const ua = navigator.userAgent;
-  if (/iPhone/i.test(ua)) return 'iPhone (Apple)';
-  if (/iPad/i.test(ua)) return 'iPad (Apple)';
+  if (/iPhone/i.test(ua)) return 'iPhone';
+  if (/iPad/i.test(ua)) return 'iPad';
   const m = ua.match(/;\s*([A-Za-z0-9\-_ ]+?)\s*Build\//);
   if (m) return m[1].trim();
-  if (/Android/i.test(ua)) return 'Android device';
-  return 'Unknown device';
+  if (/Android/i.test(ua)) return 'Android';
+  return 'Unknown';
 }
-
-function estimateScreenSize(heightPx, widthPx) {
-  const h = Math.max(heightPx, widthPx);
-  if (h <= 780) return 5;
-  if (h <= 840) return 4;
-  if (h <= 910) return 3;
+function estimateScreenSize(h,w){
+  const H = Math.max(h,w);
+  if (H<=780) return 5;
+  if (H<=840) return 4;
+  if (H<=910) return 3;
   return 2;
 }
-
-function measureRefreshRate() {
-  return new Promise(function (resolve) {
-    let frames = 0, start = null;
-    function loop(ts) {
-      if (start === null) start = ts;
+function measureRefreshRate(){
+  return new Promise(function(resolve){
+    let frames=0, start=null;
+    function loop(ts){
+      if (start===null) start=ts;
       frames++;
-      if (ts - start < 1000) {
-        requestAnimationFrame(loop);
-      } else {
-        const fps = Math.round(frames * 1000 / (ts - start));
-        const common = [60, 90, 120, 144, 165, 240];
-        let closest = common[0];
-        let bestDiff = Math.abs(common[0] - fps);
-        for (let i = 1; i < common.length; i++) {
-          const d = Math.abs(common[i] - fps);
-          if (d < bestDiff) { bestDiff = d; closest = common[i]; }
+      if (ts-start<1000) requestAnimationFrame(loop);
+      else{
+        const fps = Math.round(frames*1000/(ts-start));
+        const common = [60,90,120,144,165,240];
+        let closest=common[0], best=Math.abs(common[0]-fps);
+        for (let i=1;i<common.length;i++){
+          const d = Math.abs(common[i]-fps);
+          if (d<best){ best=d; closest=common[i]; }
         }
         resolve(closest);
       }
@@ -1125,534 +1239,474 @@ function measureRefreshRate() {
     requestAnimationFrame(loop);
   });
 }
-
-function runBenchmark(targetRefresh, duration) {
-  return new Promise(function (resolve) {
+function runBenchmark(targetRefresh, duration){
+  return new Promise(function(resolve){
     const canvas = document.getElementById('bench-canvas');
     const ctx = canvas.getContext('2d');
-    let frames = 0, start = null;
-    const N = 160;
-    const parts = [];
-    for (let i = 0; i < N; i++) {
-      parts.push({ x: Math.random() * 200, y: Math.random() * 80, vx: (Math.random() - 0.5) * 5, vy: (Math.random() - 0.5) * 5 });
-    }
-    function tick(ts) {
-      if (start === null) start = ts;
+    let frames=0, start=null;
+    const N=160, parts=[];
+    for (let i=0;i<N;i++) parts.push({x:Math.random()*200,y:Math.random()*80,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5});
+    function tick(ts){
+      if (start===null) start=ts;
       frames++;
-      ctx.clearRect(0, 0, 200, 80);
-      ctx.fillStyle = '#ff6b35';
-      for (let i = 0; i < parts.length; i++) {
-        const p = parts[i];
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > 200) p.vx *= -1;
-        if (p.y < 0 || p.y > 80) p.vy *= -1;
-        ctx.fillRect(p.x, p.y, 2, 2);
+      ctx.clearRect(0,0,200,80);
+      ctx.fillStyle='#ff6b35';
+      for (let i=0;i<parts.length;i++){
+        const p=parts[i]; p.x+=p.vx; p.y+=p.vy;
+        if (p.x<0||p.x>200) p.vx*=-1;
+        if (p.y<0||p.y>80) p.vy*=-1;
+        ctx.fillRect(p.x,p.y,2,2);
       }
-      if (ts - start < duration) {
-        requestAnimationFrame(tick);
-      } else {
-        const achieved = frames * 1000 / (ts - start);
-        const pct = Math.min(100, Math.round(achieved / targetRefresh * 100));
+      if (ts-start<duration) requestAnimationFrame(tick);
+      else{
+        const achieved = frames*1000/(ts-start);
+        const pct = Math.min(100, Math.round(achieved/targetRefresh*100));
         resolve(pct);
       }
     }
     requestAnimationFrame(tick);
   });
 }
-
-let touchTestResolver = null;
-function skipTouchTest() {
-  if (touchTestResolver) { touchTestResolver(null); touchTestResolver = null; }
-}
-function runTouchTest(duration) {
-  return new Promise(function (resolve) {
-    touchTestResolver = resolve;
+function runTouchTest(duration){
+  return new Promise(function(resolve){
     const zone = document.getElementById('swipe-zone');
     const bar = document.getElementById('sw-progress');
-    bar.style.width = '0%';
-    let timestamps = [];
-    let start = null;
-    let finished = false;
-
-    function handleMove(e) {
+    bar.style.width='0%';
+    let timestamps=[], start=null, finished=false;
+    function handleMove(e){
       const now = performance.now();
-      if (e.getCoalescedEvents) {
-        const coalesced = e.getCoalescedEvents();
-        if (coalesced && coalesced.length) {
-          for (let i = 0; i < coalesced.length; i++) timestamps.push(coalesced[i].timeStamp);
-        } else {
-          timestamps.push(now);
-        }
-      } else {
-        timestamps.push(now);
-      }
+      if (e.getCoalescedEvents){
+        const c = e.getCoalescedEvents();
+        if (c && c.length) for (let i=0;i<c.length;i++) timestamps.push(c[i].timeStamp);
+        else timestamps.push(now);
+      } else timestamps.push(now);
     }
-    function onStart() { if (start === null) start = performance.now(); }
-
+    function onStart(){ if (start===null) start=performance.now(); }
     zone.addEventListener('pointerdown', onStart);
     zone.addEventListener('pointermove', handleMove);
-    zone.addEventListener('touchmove', handleMove, { passive: true });
-
-    const interval = setInterval(function () {
-      if (start !== null) {
-        const elapsed = performance.now() - start;
-        bar.style.width = Math.min(100, elapsed / duration * 100) + '%';
-        if (elapsed >= duration && !finished) { finish(); }
+    zone.addEventListener('touchmove', handleMove, {passive:true});
+    const interval = setInterval(function(){
+      if (start!==null){
+        const el = performance.now() - start;
+        bar.style.width = Math.min(100, el/duration*100)+'%';
+        if (el>=duration && !finished) finish();
       }
-    }, 50);
-    const timeout = setTimeout(function () { if (!finished) finish(true); }, duration + 4500);
-
-    function finish(skipped) {
-      finished = true;
-      clearInterval(interval);
-      clearTimeout(timeout);
+    },50);
+    const timeout = setTimeout(function(){ if (!finished) finish(true); }, duration+3500);
+    function finish(skipped){
+      finished=true;
+      clearInterval(interval); clearTimeout(timeout);
       zone.removeEventListener('pointerdown', onStart);
       zone.removeEventListener('pointermove', handleMove);
       zone.removeEventListener('touchmove', handleMove);
-      touchTestResolver = null;
-      if (skipped || timestamps.length < 3) { resolve(null); return; }
-      timestamps.sort(function (a, b) { return a - b; });
-      const diffs = [];
-      for (let i = 1; i < timestamps.length; i++) {
-        const d = timestamps[i] - timestamps[i - 1];
-        if (d > 0.1 && d < 40) diffs.push(d);
+      if (skipped || timestamps.length<3){ resolve(null); return; }
+      timestamps.sort((a,b)=>a-b);
+      const diffs=[];
+      for (let i=1;i<timestamps.length;i++){
+        const d = timestamps[i]-timestamps[i-1];
+        if (d>0.1 && d<40) diffs.push(d);
       }
-      if (!diffs.length) { resolve(null); return; }
-      let sum = 0;
-      for (let i = 0; i < diffs.length; i++) sum += diffs[i];
-      resolve(1000 / (sum / diffs.length));
+      if (!diffs.length){ resolve(null); return; }
+      let sum=0; for (let i=0;i<diffs.length;i++) sum+=diffs[i];
+      resolve(1000/(sum/diffs.length));
     }
   });
 }
 
-function applyDetectedValues(data) {
-  selectChip('soc', data.socResult.score, true);
+function applyDetectedValues(data){
+  selectOption('soc', data.socResult.score);
   setAutoNote('soc', data.socResult.source);
 
   const socScore = data.socResult.score;
-  const latVal = socScore >= 22 ? 20 : socScore >= 18 ? 15 : socScore >= 10 ? 9 : 4;
-  selectChip('latency', latVal, true);
-  setAutoNote('latency', 'estimated from chipset tier — override if you know your exact value');
+  const latVal = socScore>=22?20 : socScore>=18?15 : socScore>=10?9 : 4;
+  selectOption('latency', latVal);
+  setAutoNote('latency','estimated from chipset tier');
 
-  if (data.tsrHz) {
+  if (data.tsrHz){
     const h = data.tsrHz;
-    const tsrVal = h >= 650 ? 20 : h >= 440 ? 19 : h >= 330 ? 17 : h >= 200 ? 14 : h >= 150 ? 10 : 5;
-    selectChip('tsr', tsrVal, true);
-    setAutoNote('tsr', 'measured via swipe test (~' + Math.round(h) + ' Hz)');
+    const tsrVal = h>=650?20 : h>=440?19 : h>=330?17 : h>=200?14 : h>=150?10 : 5;
+    selectOption('tsr', tsrVal);
+    setAutoNote('tsr','measured via swipe test (~'+Math.round(h)+' Hz)');
   }
 
-  const rrVal = data.refreshRate >= 120 ? 15 : data.refreshRate >= 90 ? 10 : 6;
-  selectChip('rr', rrVal, true);
-  setAutoNote('rr', 'measured live (' + data.refreshRate + ' Hz)');
+  const rrVal = data.refreshRate>=120?15 : data.refreshRate>=90?10 : 6;
+  selectOption('rr', rrVal);
+  setAutoNote('rr','measured live ('+data.refreshRate+' Hz)');
 
-  const fpsVal = data.benchPct >= 93 ? 15 : data.benchPct >= 83 ? 13 : data.benchPct >= 73 ? 10 : 6;
-  selectChip('fps', fpsVal, true);
-  setAutoNote('fps', 'benchmarked sustained performance (' + data.benchPct + '%)');
+  const fpsVal = data.benchPct>=93?15 : data.benchPct>=83?13 : data.benchPct>=73?10 : 6;
+  selectOption('fps', fpsVal);
+  setAutoNote('fps','benchmarked '+data.benchPct+'% sustained');
 
-  selectChip('ss', data.screenSizeEst, true);
-  setAutoNote('ss', 'estimated from screen resolution — adjust if it looks off');
+  selectOption('ss', data.screenSizeEst);
+  setAutoNote('ss','estimated from screen resolution');
 }
 
-async function runSmartScan() {
+async function runSmartScan(){
   const btn = document.getElementById('scan-btn');
   const radar = document.getElementById('radar');
   if (btn.disabled) return;
   btn.disabled = true;
+  btn.innerHTML = 'Scanning…';
   radar.classList.add('scanning');
-  resetScanSteps();
 
-  // Step 1: Hardware
-  setStep('hw', 'active');
-  await sleep(350);
+  document.querySelectorAll('.scan-line').forEach(el => el.classList.remove('active','done'));
+
+  // HW
+  setStep('hw','active'); await sleep(400);
   const gpu = getGPUInfo();
   const cores = navigator.hardwareConcurrency || 4;
   const ram = navigator.deviceMemory || 4;
   const device = getDeviceModel();
   const socResult = estimateSoC(gpu, cores, ram);
-  setStep('hw', 'done');
-  showChip('device', device);
-  showChip('gpu', gpu ? shortGPU(gpu) : 'Unavailable');
+  showChip('device', device + ' · ' + (gpu ? shortGPU(gpu) : 'GPU N/A'));
+  setStep('hw','done');
 
-  // Step 2: Display
-  setStep('disp', 'active');
+  // Display
+  setStep('disp','active');
   const refreshRate = await measureRefreshRate();
-  const dpr = window.devicePixelRatio || 1;
-  const resW = Math.round(screen.width * dpr), resH = Math.round(screen.height * dpr);
   const screenSizeEst = estimateScreenSize(screen.height, screen.width);
-  setStep('disp', 'done');
-  showChip('resolution', resW + '×' + resH);
-  showChip('refresh', refreshRate + 'Hz');
+  showChip('refresh', refreshRate+' Hz');
+  setStep('disp','done');
 
-  // Step 3: Benchmark
-  setStep('bench', 'active');
-  const benchPct = await runBenchmark(refreshRate, 2200);
-  setStep('bench', 'done');
-  showChip('bench', benchPct + '% sustained');
+  // Bench
+  setStep('bench','active');
+  const benchPct = await runBenchmark(refreshRate, 2000);
+  showChip('bench', benchPct+'% sustained');
+  setStep('bench','done');
 
-  // Step 4: Touch test
-  setStep('touch', 'active');
+  // Touch
+  setStep('touch','active');
   const hasTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   let tsrHz = null;
-  if (hasTouch) {
-    document.getElementById('swipe-zone').style.display = 'flex';
+  if (hasTouch){
+    document.getElementById('swipe-zone').classList.add('show');
     tsrHz = await runTouchTest(2200);
-    document.getElementById('swipe-zone').style.display = 'none';
-  } else {
-    showChip('touch', 'No touchscreen');
+    document.getElementById('swipe-zone').classList.remove('show');
   }
-  setStep('touch', 'done');
-  if (tsrHz) showChip('touch', Math.round(tsrHz) + 'Hz');
-  else if (hasTouch) showChip('touch', 'Skipped');
+  if (tsrHz) showChip('touch', Math.round(tsrHz)+' Hz');
+  else showChip('touch', hasTouch ? 'Skipped' : 'No touchscreen');
+  setStep('touch','done');
 
-  applyDetectedValues({ socResult: socResult, refreshRate: refreshRate, benchPct: benchPct, tsrHz: tsrHz, screenSizeEst: screenSizeEst });
+  applyDetectedValues({ socResult, refreshRate, benchPct, tsrHz, screenSizeEst });
 
   radar.classList.remove('scanning');
   btn.disabled = false;
-  btn.textContent = '↻ Re-Scan Device';
-  document.getElementById('scan-summary').classList.add('visible');
-  document.getElementById('scan-footnote').classList.add('visible');
+  btn.innerHTML = '✓ Scan Complete — Continue';
+  btn.onclick = () => goTo('q-soc');
 }
 
 /* =========================================================
-   SCORING LOGIC (unchanged heuristics)
+   SCORING & RESULT
    ========================================================= */
 const proTips = [
-  { num: '#01', text: 'Increase General by +2 if you keep stopping below the head during drag.' },
-  { num: '#02', text: 'Lower General by 3 points if your crosshair overshoots after lifting your finger.' },
-  { num: '#03', text: 'Always test sensitivity in Training Mode on a stationary dummy first.' },
-  { num: '#04', text: 'High TSR devices respond faster — you can afford slightly lower sensitivity.' },
-  { num: '#05', text: 'On 60 Hz screens, slightly higher sensitivity compensates for lower refresh.' },
-  { num: '#06', text: 'Drag speed should stay consistent — practice the same motion every time.' },
-  { num: '#07', text: 'Large screens need slightly higher sensitivity to cover thumb travel distance.' },
-  { num: '#08', text: 'Stable FPS means your drag timing is predictable — lock your settings and don\'t change them weekly.' },
-  { num: '#09', text: 'Cold phone = better FPS. Game in short sessions if your device heats up fast.' },
-  { num: '#10', text: 'Turn off background apps before ranked matches to maximize FPS stability.' },
-  { num: '#11', text: 'The goal of sensitivity is consistency, not speed. Slow and accurate beats fast and messy.' },
-  { num: '#12', text: 'One-tap headshots require higher sensitivity than drag shots. Train both separately.' },
-  { num: '#13', text: 'Use 2 fingers for movement and 2 for aim — 4-finger HUD is the most stable layout.' },
-  { num: '#14', text: 'Recalculate your SPI every time you change your phone case — it changes grip angle.' },
-  { num: '#15', text: 'Sensitivity that feels "too slow" in lobby will feel perfect under pressure in ranked.' },
-  { num: '#16', text: 'Don\'t copy pro player sensitivity. Their hardware is different from yours.' },
-  { num: '#17', text: 'Test headshots by aiming at the neck and dragging up — if you stop at forehead, sens is perfect.' },
-  { num: '#18', text: 'High touch latency? Slow your drag speed slightly — fast flicks will overshoot on laggy touch panels.' },
-  { num: '#19', text: 'On Ultra graphics, expect FPS dips in fights — drop to Standard if your kills feel inconsistent.' },
-  { num: '#20', text: '5-finger claw needs lower General sens per finger since each thumb travels less distance.' },
-  { num: '#21', text: 'A weaker SoC benefits more from higher sensitivity — less precision, more raw coverage.' },
+  { num:'#01', text:'Increase General by +2 if you keep stopping below the head during drag.' },
+  { num:'#02', text:'Lower General by 3 points if your crosshair overshoots after lifting your finger.' },
+  { num:'#03', text:'Always test sensitivity in Training Mode on a stationary dummy first.' },
+  { num:'#04', text:'High TSR devices respond faster — you can afford slightly lower sensitivity.' },
+  { num:'#05', text:'On 60 Hz screens, slightly higher sensitivity compensates for lower refresh.' },
+  { num:'#06', text:'Drag speed should stay consistent — practice the same motion every time.' },
+  { num:'#07', text:'Large screens need slightly higher sensitivity to cover thumb travel.' },
+  { num:'#08', text:'Stable FPS means your drag timing is predictable — lock your settings.' },
+  { num:'#09', text:'Cold phone = better FPS. Game in short sessions if your device heats up.' },
+  { num:'#10', text:'Turn off background apps before ranked matches to maximize FPS stability.' },
+  { num:'#11', text:'The goal of sensitivity is consistency, not speed. Slow &amp; accurate beats fast &amp; messy.' },
+  { num:'#12', text:'One-tap headshots require higher sensitivity than drag shots. Train both separately.' },
+  { num:'#13', text:'Use 2 fingers for movement and 2 for aim — 4-finger HUD is the most stable.' },
+  { num:'#14', text:'Recalculate SPI every time you change your phone case — grip angle matters.' },
+  { num:'#15', text:'Sens that feels "too slow" in lobby will feel perfect under ranked pressure.' },
+  { num:'#16', text:"Don't copy pro sens. Their hardware differs from yours." },
+  { num:'#17', text:'Test headshots by aiming neck-up — if you stop at forehead, sens is perfect.' },
+  { num:'#18', text:'High touch latency? Slow your drag speed — fast flicks overshoot on laggy panels.' },
+  { num:'#19', text:'On Ultra graphics, FPS dips in fights — drop to Standard if kills feel inconsistent.' },
+  { num:'#20', text:'5-finger claw needs slightly lower General sens — thumbs travel less.' },
+  { num:'#21', text:'A weaker SoC benefits from higher sens — less precision, more raw coverage.' }
 ];
+function getRandomTip(){ return proTips[Math.floor(Math.random()*proTips.length)]; }
 
-function getRandomTip() {
-  return proTips[Math.floor(Math.random() * proTips.length)];
+function getDeviceClass(spi){
+  if (spi>=90) return { name:'Elite Gaming', color:'#c084fc', badge:'ELITE', bg:'rgba(192,132,252,0.15)' };
+  if (spi>=75) return { name:'Competitive', color:'#60a5fa', badge:'COMPETITIVE', bg:'rgba(96,165,250,0.15)' };
+  if (spi>=55) return { name:'Balanced', color:'#34d399', badge:'BALANCED', bg:'rgba(52,211,153,0.15)' };
+  if (spi>=35) return { name:'Entry Gaming', color:'#fbbf24', badge:'ENTRY', bg:'rgba(251,191,36,0.15)' };
+  return { name:'Low-End Device', color:'#f87171', badge:'LOW-END', bg:'rgba(248,113,113,0.15)' };
+}
+function getBaseSens(spi){ return 172 - (spi/100)*68; }
+function getFingerAdj(v){ return {2:1.00,3:0.97,4:0.94,5:0.90}[v] || 1.00; }
+function getGraphicsAdj(v){ return {smooth:1.03,standard:1.00,ultra:0.95}[v] || 1.00; }
+function getAISensitivity(spi,fv,gv){
+  const base = getBaseSens(spi)*getFingerAdj(fv)*getGraphicsAdj(gv);
+  const g = Math.round(base);
+  return { general:g, reddot:Math.round(g*0.70), x2:Math.round(g*0.61), x4:Math.round(g*0.52), awm:Math.round(g*0.13), freelook:Math.round(g*0.47) };
+}
+function getStrengthsWeaknesses(soc,lat,tsr,rr,fps,ss){
+  const S=[], W=[];
+  if (soc>=18) S.push('Powerful chipset — handles high-refresh gameplay');
+  else if (soc>=10) S.push('Capable mid-range chipset');
+  else W.push('Weaker chipset — may struggle in fights');
+  if (lat>=15) S.push('Very low touch latency — sharp drag response');
+  else if (lat>=9) S.push('Acceptable touch latency');
+  else W.push('Higher touch latency — drag feel is delayed');
+  if (tsr>=17) S.push('Excellent touch sampling');
+  else if (tsr>=10) S.push('Good touch response');
+  else W.push('Lower touch response — need faster drags');
+  if (rr>=15) S.push('Smooth 120 Hz+ display');
+  else if (rr>=10) S.push('Decent 90 Hz display');
+  else W.push('Low refresh rate — aim feels less fluid');
+  if (fps>=13) S.push('Stable in-game FPS');
+  else W.push('FPS drops likely during squad fights');
+  if (ss>=4) S.push('Comfortable screen size');
+  else W.push('Large screen — thumb travel is higher');
+  if (!S.length) S.push('—'); if (!W.length) W.push('—');
+  return { strengths:S, weaknesses:W };
+}
+function getDragStyles(spi){
+  const all = ['Slow Drag','Medium Drag','Fast Drag','Very Fast Drag'];
+  let active;
+  if (spi>=80) active=['Slow Drag','Medium Drag'];
+  else if (spi>=60) active=['Medium Drag','Fast Drag'];
+  else if (spi>=40) active=['Fast Drag','Very Fast Drag'];
+  else active=['Very Fast Drag'];
+  return all.map(s=>({label:s, active:active.includes(s)}));
+}
+function getHSDiff(spi){
+  if (spi>=85) return { label:'⭐⭐⭐⭐⭐ Easy', color:'var(--good)' };
+  if (spi>=70) return { label:'⭐⭐⭐⭐ Medium', color:'var(--accent-2)' };
+  if (spi>=55) return { label:'⭐⭐⭐ Average', color:'var(--warn)' };
+  if (spi>=35) return { label:'⭐⭐ Difficult', color:'var(--accent)' };
+  return { label:'⭐ Very Difficult', color:'var(--bad)' };
+}
+function getFingerPressure(spi){
+  if (spi>=75) return { label:'Light', color:'var(--good)' };
+  if (spi>=50) return { label:'Medium', color:'var(--accent-2)' };
+  return { label:'Firm', color:'var(--accent)' };
+}
+function getOneTap(spi){
+  if (spi>=75) return { label:'Easy', color:'var(--good)' };
+  if (spi>=50) return { label:'Medium', color:'var(--accent-2)' };
+  return { label:'Hard', color:'var(--bad)' };
+}
+function getClassification(spi){
+  if (spi>=90) return { name:'Apex Device', badge:'S-TIER', color:'#c084fc',
+    rec:'<b style="color:var(--text)">Run it slightly lower.</b><br>Elite hardware + this TSR precision overshoots at stock sensitivity. Lock your sens and don\'t touch it mid-season.' };
+  if (spi>=75) return { name:'Competitive Ready', badge:'A-TIER', color:'#60a5fa',
+    rec:'<b style="color:var(--text)">Standard sensitivity range works.</b><br>Strong hardware. Minor per-map tuning, especially in large squad fights.' };
+  if (spi>=60) return { name:'Solid Mid-Range', badge:'B-TIER', color:'#34d399',
+    rec:'<b style="color:var(--text)">Moderate sensitivity recommended.</b><br>Good device with minor lag possible. Compensate with slightly faster drags.' };
+  if (spi>=45) return { name:'Entry Competitive', badge:'C-TIER', color:'#fbbf24',
+    rec:'<b style="color:var(--text)">Go higher sensitivity.</b><br>Playable but limited touch response. Prioritize consistency over speed.' };
+  return { name:'Low-End Hardware', badge:'D-TIER', color:'#f87171',
+    rec:'<b style="color:var(--text)">Use high sensitivity.</b><br>Hardware struggles. Drop graphics preset before tuning sens further.' };
 }
 
-function getDeviceClass(spi) {
-  if (spi >= 90) return { name: '🟢 Elite Gaming', color: '#a855f7', dot: '#a855f7', badge: 'ELITE' };
-  if (spi >= 75) return { name: '🔵 Competitive', color: '#3b82f6', dot: '#3b82f6', badge: 'COMPETITIVE' };
-  if (spi >= 55) return { name: '🟡 Balanced', color: '#22c55e', dot: '#22c55e', badge: 'BALANCED' };
-  if (spi >= 35) return { name: '🟠 Entry Gaming', color: '#f59e0b', dot: '#f59e0b', badge: 'ENTRY' };
-  return { name: '🔴 Low-End Device', color: '#ef4444', dot: '#ef4444', badge: 'LOW-END' };
-}
-
-function getBaseSens(spi) {
-  return 172 - (spi / 100) * 68;
-}
-
-function getFingerAdj(fingerVal) {
-  return { 2: 1.00, 3: 0.97, 4: 0.94, 5: 0.90 }[fingerVal] || 1.00;
-}
-
-function getGraphicsAdj(graphicsVal) {
-  return { smooth: 1.03, standard: 1.00, ultra: 0.95 }[graphicsVal] || 1.00;
-}
-
-function getAISensitivity(spi, fingerVal, graphicsVal) {
-  const base = getBaseSens(spi) * getFingerAdj(fingerVal) * getGraphicsAdj(graphicsVal);
-  const general = Math.round(base);
-  return {
-    general: general,
-    reddot: Math.round(general * 0.70),
-    x2: Math.round(general * 0.61),
-    x4: Math.round(general * 0.52),
-    awm: Math.round(general * 0.13),
-    freelook: Math.round(general * 0.47)
-  };
-}
-
-function getConfidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal) {
-  let filled = 0;
-  const checks = [];
-  const push = function (ok, label) { if (ok) filled++; checks.push({ ok: ok, label: label }); };
-  push(!!socVal, socVal ? 'Processor (SoC) provided' : 'Processor (SoC) missing');
-  push(!!latVal, latVal ? 'Touch Latency provided' : 'Touch Latency missing');
-  push(!!tsrVal, tsrVal ? 'Touch Sampling Rate provided' : 'Touch Sampling Rate missing');
-  push(!!rrVal, rrVal ? 'Refresh Rate provided' : 'Refresh Rate missing');
-  push(!!fpsVal, fpsVal ? 'FPS Stability provided (test in-game to confirm)' : 'FPS Stability missing');
-  push(!!ssVal, ssVal ? 'Screen Size provided' : 'Screen Size missing');
-  push(anyFieldWasAutoFilled(), anyFieldWasAutoFilled() ? 'Some fields came from measured browser signals' : 'All fields entered manually');
-  push(calibrationLogged, calibrationLogged ? 'In-game calibration logged this session' : 'No in-game calibration logged yet');
-
-  const stars = Math.min(6, filled - 2 < 0 ? 0 : Math.round((filled / 8) * 6));
-  const pct = Math.round((filled / 8) * 100);
-  const levels = ['', 'Very Low', 'Low', 'Moderate', 'Good', 'High', 'Very High'];
-  const colors = ['', '#ef4444', '#ef4444', '#f59e0b', '#22c55e', '#22c55e', '#a855f7'];
-  return { stars: stars, pct: pct, level: levels[stars] || 'Very High', color: colors[stars] || '#a855f7', checks: checks };
-}
-
-function anyFieldWasAutoFilled() {
-  return document.querySelectorAll('.auto-note.show').length > 0;
-}
-
-function getStrengthsWeaknesses(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal) {
-  const strengths = [], weaknesses = [];
-  if (socVal >= 18) strengths.push('Powerful chipset — handles high-refresh gameplay well');
-  else if (socVal >= 10) strengths.push('Capable mid-range chipset');
-  else weaknesses.push('Weaker chipset — may struggle in intense fights');
-
-  if (latVal >= 15) strengths.push('Very low touch latency — sharp drag response');
-  else if (latVal >= 9) strengths.push('Acceptable touch latency');
-  else weaknesses.push('Higher touch latency — drag feel is delayed');
-
-  if (tsrVal >= 17) strengths.push('Excellent touch response');
-  else if (tsrVal >= 10) strengths.push('Good touch sampling');
-  else weaknesses.push('Lower touch response — needs higher drag speed');
-
-  if (rrVal >= 15) strengths.push('Smooth 120 Hz display');
-  else if (rrVal >= 10) strengths.push('Decent 90 Hz display');
-  else weaknesses.push('Low refresh rate — aim feels less fluid');
-
-  if (fpsVal >= 13) strengths.push('Stable FPS in-game');
-  else weaknesses.push('FPS drops likely during squad fights');
-
-  if (ssVal >= 4) strengths.push('Comfortable screen size');
-  else weaknesses.push('Large screen — thumb travel is higher');
-
-  if (strengths.length === 0) strengths.push('—');
-  if (weaknesses.length === 0) weaknesses.push('—');
-  return { strengths: strengths, weaknesses: weaknesses };
-}
-
-function getDragStyles(spi) {
-  const all = ['Slow Drag', 'Medium Drag', 'Fast Drag', 'Very Fast Drag'];
-  let active = [];
-  if (spi >= 80) active = ['Slow Drag', 'Medium Drag'];
-  else if (spi >= 60) active = ['Medium Drag', 'Fast Drag'];
-  else if (spi >= 40) active = ['Fast Drag', 'Very Fast Drag'];
-  else active = ['Very Fast Drag'];
-  return all.map(function (s) { return { label: s, active: active.includes(s) }; });
-}
-
-function getHSDiff(spi) {
-  if (spi >= 85) return { label: '⭐⭐⭐⭐⭐ Easy', color: '#3ddc84' };
-  if (spi >= 70) return { label: '⭐⭐⭐⭐ Medium', color: '#ffd23f' };
-  if (spi >= 55) return { label: '⭐⭐⭐ Average', color: '#ffb347' };
-  if (spi >= 35) return { label: '⭐⭐ Difficult', color: '#ff6b35' };
-  return { label: '⭐ Very Difficult', color: '#ff4f4f' };
-}
-
-function getFingerPressure(spi) {
-  if (spi >= 75) return { label: 'Light', color: '#3ddc84' };
-  if (spi >= 50) return { label: 'Medium', color: '#ffd23f' };
-  return { label: 'Firm', color: '#ff6b35' };
-}
-
-function getOneTap(spi) {
-  if (spi >= 75) return { label: 'Easy', color: '#3ddc84' };
-  if (spi >= 50) return { label: 'Medium', color: '#ffd23f' };
-  return { label: 'Hard', color: '#ff4f4f' };
-}
-
-function getClassification(spi) {
-  if (spi >= 90) return { name: 'Apex Device', badge: 'S-TIER', color: '#a855f7', rec: '<div class="rec-headline">Run it slightly lower.</div><div class="rec-tags"><span class="rec-tag">Elite hardware</span><span class="rec-tag">TSR this precise overshoots</span></div><div class="rec-note">Lock your sens and don\'t touch it mid-season.</div>' };
-  if (spi >= 75) return { name: 'Competitive Ready', badge: 'A-TIER', color: '#3b82f6', rec: '<div class="rec-headline">Standard sensitivity range works.</div><div class="rec-tags"><span class="rec-tag">Strong hardware</span><span class="rec-tag">Minor tuning per map</span></div><div class="rec-note">Adjust slightly for large squad fights.</div>' };
-  if (spi >= 60) return { name: 'Solid Mid-Range', badge: 'B-TIER', color: '#22c55e', rec: '<div class="rec-headline">Moderate sensitivity recommended.</div><div class="rec-tags"><span class="rec-tag">Good device</span><span class="rec-tag">Minor lag possible</span></div><div class="rec-note">Compensate with slightly faster drags.</div>' };
-  if (spi >= 45) return { name: 'Entry Competitive', badge: 'C-TIER', color: '#f59e0b', rec: '<div class="rec-headline">Go higher sensitivity.</div><div class="rec-tags"><span class="rec-tag">Playable, limited</span><span class="rec-tag">Slower touch response</span></div><div class="rec-note">Prioritize consistency over speed.</div>' };
-  return { name: 'Low-End Hardware', badge: 'D-TIER', color: '#ef4444', rec: '<div class="rec-headline">Use high sensitivity.</div><div class="rec-tags"><span class="rec-tag">Hardware struggles</span><span class="rec-tag">Prioritize FPS first</span></div><div class="rec-note">Lower graphics before tuning sens.</div>' };
-}
-
-function calculate() {
-  const socVal = state.soc, latVal = state.latency, tsrVal = state.tsr, rrVal = state.rr, fpsVal = state.fps, ssVal = state.ss;
-  const fingerVal = state.finger, graphicsVal = state.graphics;
-
-  if (!socVal || !latVal || !tsrVal || !rrVal || !fpsVal || !ssVal) {
-    alert('Please fill in all fields before calculating — or hit "Run Smart Scan" to auto-fill them.');
+function doCalculate(){
+  const { soc,latency,tsr,rr,fps,ss } = state;
+  if (!soc||!latency||!tsr||!rr||!fps||!ss){
+    alert('Please complete all steps first, or run the Smart Scan.');
     return;
   }
+  goTo('analyzing');
+  const log = document.getElementById('analyzing-log');
+  const lines = [
+    'Cross-referencing SoC signature…',
+    'Weighing touch stack…',
+    'Modeling drag consistency…',
+    'Computing SPI…',
+    'Building recommendation…'
+  ];
+  let i=0;
+  log.textContent = lines[0];
+  const iv = setInterval(()=>{
+    i++;
+    if (i<lines.length) log.textContent = lines[i];
+    else clearInterval(iv);
+  }, 500);
+  setTimeout(()=>{ clearInterval(iv); showResult(); }, 2600);
+}
 
-  const spi = socVal + latVal + tsrVal + rrVal + fpsVal + ssVal;
+function showResult(){
+  const { soc,latency,tsr,rr,fps,ss,finger,graphics } = state;
+  const spi = soc+latency+tsr+rr+fps+ss;
 
-  const spiNumEl = document.getElementById('spi-num');
-  const spiDisplayEl = document.querySelector('.spi-display');
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) {
-    spiNumEl.textContent = spi;
-  } else {
-    spiDisplayEl.classList.remove('revealing');
-    void spiDisplayEl.offsetWidth; // restart animation on recalculate
-    spiDisplayEl.classList.add('revealing');
-    const countStart = performance.now();
-    const countDuration = 650;
-    (function countUp(now) {
-      const t = Math.min(1, (now - countStart) / countDuration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      spiNumEl.textContent = Math.round(spi * eased);
-      if (t < 1) requestAnimationFrame(countUp);
-      else spiNumEl.textContent = spi;
-    })(countStart);
+  goTo('result');
+
+  // Number reveal
+  const el = document.getElementById('spi-num');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) el.textContent = spi;
+  else {
+    const t0 = performance.now(), dur = 900;
+    (function up(n){
+      const t = Math.min(1, (n-t0)/dur);
+      const e = 1 - Math.pow(1-t, 3);
+      el.textContent = Math.round(spi*e);
+      if (t<1) requestAnimationFrame(up); else el.textContent = spi;
+    })(performance.now());
   }
-  const pct = spi;
-  const gaugeFill = document.getElementById('gauge-fill');
-  const gaugeMarker = document.getElementById('gauge-marker');
-  const cls = getClassification(spi);
-  gaugeFill.style.width = pct + '%';
-  gaugeFill.style.background = cls.color;
-  gaugeMarker.style.left = pct + '%';
 
   const dc = getDeviceClass(spi);
-  document.getElementById('device-class-name').textContent = dc.name;
-  document.getElementById('device-class-name').style.color = dc.color;
-  document.getElementById('device-class-dot').style.background = dc.dot;
+  const gauge = document.getElementById('gauge-fill');
+  gauge.style.width = spi + '%';
+  gauge.style.background = 'linear-gradient(90deg, '+dc.color+', var(--accent-2))';
+  gauge.style.boxShadow = '0 0 18px ' + dc.color;
 
-  const ai = getAISensitivity(spi, fingerVal, graphicsVal);
+  const badge = document.getElementById('class-badge');
+  badge.textContent = dc.badge;
+  badge.style.background = dc.bg;
+  badge.style.color = dc.color;
+  badge.style.border = '1px solid '+dc.color;
+  document.getElementById('class-name').textContent = dc.name;
+  document.getElementById('class-name').style.color = dc.color;
+
+  // Sensitivity
+  const ai = getAISensitivity(spi, Number(finger)||4, graphics);
   baseRecommendation = ai.general;
   calibratedValue = ai.general;
   calibrationLogged = false;
-  const calVal = document.getElementById('calibrated-val');
-  if (calVal) calVal.textContent = ai.general;
-  document.getElementById('sens-range').textContent = ai.general;
-  document.getElementById('ai-general').textContent = ai.general;
+  document.getElementById('calibrated-val').textContent = ai.general;
   document.getElementById('ai-reddot').textContent = ai.reddot;
   document.getElementById('ai-2x').textContent = ai.x2;
   document.getElementById('ai-4x').textContent = ai.x4;
   document.getElementById('ai-awm').textContent = ai.awm;
   document.getElementById('ai-freelook').textContent = ai.freelook;
 
-  const conf = getConfidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal);
-  document.getElementById('conf-pct').textContent = conf.pct + '%';
-  document.getElementById('conf-pct').style.color = conf.color;
-  document.getElementById('conf-level-badge').innerHTML = '<span style="font-family:\'Space Mono\',monospace;font-size:11px;font-weight:700;color:' + conf.color + ';padding:3px 8px;border:1px solid ' + conf.color + ';border-radius:3px;">' + conf.level + ' Confidence</span>';
-  const checksHtml = conf.checks.map(function (c) {
-    return '<div class="conf-check"><span class="conf-check-icon" style="color:' + (c.ok ? 'var(--good)' : 'var(--muted)') + '">' + (c.ok ? '✓' : '○') + '</span><span style="color:' + (c.ok ? 'var(--text)' : 'var(--muted)') + '">' + c.label + '</span></div>';
-  }).join('');
-  document.getElementById('conf-checks').innerHTML = checksHtml;
-
-  const sw = getStrengthsWeaknesses(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal);
-  document.getElementById('strengths-list').innerHTML = sw.strengths.map(function (s) { return '<div class="sw-item"><span class="sw-icon" style="color:var(--good)">✓</span><span>' + s + '</span></div>'; }).join('');
-  document.getElementById('weaknesses-list').innerHTML = sw.weaknesses.map(function (w) { return '<div class="sw-item"><span class="sw-icon" style="color:var(--warn)">⚠</span><span>' + w + '</span></div>'; }).join('');
-
-  const hs = getHSDiff(spi);
-  document.getElementById('hs-diff').innerHTML = '<span style="font-size:11px;color:' + hs.color + '">' + hs.label + '</span>';
-  const fp = getFingerPressure(spi);
-  document.getElementById('finger-press').innerHTML = '<span style="color:' + fp.color + '">' + fp.label + '</span>';
-  const ot = getOneTap(spi);
-  document.getElementById('onetap').innerHTML = '<span style="color:' + ot.color + '">' + ot.label + '</span>';
-
-  const drags = getDragStyles(spi);
-  document.getElementById('drag-tags').innerHTML = drags.map(function (d) { return '<span class="drag-tag ' + (d.active ? 'active' : 'inactive') + '">' + (d.active ? '✓ ' : '') + d.label + '</span>'; }).join('');
-
-  document.getElementById('class-name').textContent = cls.name;
-  document.getElementById('class-name').style.color = cls.color;
-  document.getElementById('class-badge').textContent = cls.badge;
-  document.getElementById('class-badge').style.color = cls.color;
-  document.getElementById('class-badge').style.border = '1px solid ' + cls.color;
+  // Classification block
+  const cls = getClassification(spi);
   document.getElementById('recommendation').innerHTML = cls.rec;
+  document.getElementById('tier-tag').textContent = cls.badge;
+  document.getElementById('tier-tag').style.color = cls.color;
 
-  document.getElementById('b-soc').textContent = socVal + ' / 25';
-  document.getElementById('b-latency').textContent = latVal + ' / 20';
-  document.getElementById('b-tsr').textContent = tsrVal + ' / 20';
-  document.getElementById('b-rr').textContent = rrVal + ' / 15';
-  document.getElementById('b-fps').textContent = fpsVal + ' / 15';
-  document.getElementById('b-ss').textContent = ssVal + ' / 5';
-  document.getElementById('b-total').textContent = spi + ' / 100';
-  document.getElementById('evidence-list').innerHTML = getEvidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal);
+  // Strengths / weaknesses
+  const sw = getStrengthsWeaknesses(soc,latency,tsr,rr,fps,ss);
+  document.getElementById('strengths-list').innerHTML = sw.strengths.map(s => '<div class="sw-item"><span class="ico" style="color:var(--good)">✓</span><span>'+s+'</span></div>').join('');
+  document.getElementById('weaknesses-list').innerHTML = sw.weaknesses.map(w => '<div class="sw-item"><span class="ico" style="color:var(--warn)">⚠</span><span>'+w+'</span></div>').join('');
 
+  // Traits
+  const hs = getHSDiff(spi);
+  document.getElementById('hs-diff').innerHTML = '<span style="color:'+hs.color+'">'+hs.label+'</span>';
+  const fp = getFingerPressure(spi);
+  document.getElementById('finger-press').innerHTML = '<span style="color:'+fp.color+'">'+fp.label+'</span>';
+  const ot = getOneTap(spi);
+  document.getElementById('onetap').innerHTML = '<span style="color:'+ot.color+'">'+ot.label+'</span>';
+
+  // Drag styles
+  const drags = getDragStyles(spi);
+  document.getElementById('drag-tags').innerHTML = drags.map(d => '<span class="tag '+(d.active?'good':'')+'">'+(d.active?'✓ ':'')+d.label+'</span>').join('');
+
+  // Breakdown
+  document.getElementById('b-soc').textContent = soc+' / 25';
+  document.getElementById('b-latency').textContent = latency+' / 20';
+  document.getElementById('b-tsr').textContent = tsr+' / 20';
+  document.getElementById('b-rr').textContent = rr+' / 15';
+  document.getElementById('b-fps').textContent = fps+' / 15';
+  document.getElementById('b-ss').textContent = ss+' / 5';
+  document.getElementById('b-total').textContent = spi+' / 100';
+
+  // Tip
   const tip = getRandomTip();
-  document.getElementById('pro-tip-num').textContent = 'Pro Tip ' + tip.num;
-  document.getElementById('pro-tip-text').textContent = tip.text;
+  document.getElementById('pro-tip-num').textContent = 'PRO TIP ' + tip.num;
+  document.getElementById('pro-tip-text').innerHTML = tip.text;
 
-  const resultEl = document.getElementById('result');
-  resultEl.classList.add('visible');
-  setTimeout(function () { resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+  // Confetti for elite tier
+  if (spi>=75) fireConfetti(dc.color);
 }
 
-function nudgeCalibration(delta) {
-  if (baseRecommendation === null) return;
-  if (calibratedValue === null) calibratedValue = baseRecommendation;
-  calibratedValue += delta;
+function nudgeCalibration(d){
+  if (baseRecommendation===null) return;
+  if (calibratedValue===null) calibratedValue = baseRecommendation;
+  calibratedValue += d;
   calibrationLogged = true;
   document.getElementById('calibrated-val').textContent = calibratedValue;
 }
-function resetCalibration() {
-  if (baseRecommendation === null) return;
+function resetCalibration(){
+  if (baseRecommendation===null) return;
   calibratedValue = baseRecommendation;
   calibrationLogged = false;
   document.getElementById('calibrated-val').textContent = calibratedValue;
 }
 
-function getEvidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal) {
-  const rows = [
-    { name: 'Processor (SoC)', val: socVal, max: maxes.soc },
-    { name: 'Touch Latency', val: latVal, max: maxes.latency },
-    { name: 'Touch Sampling Rate', val: tsrVal, max: maxes.tsr },
-    { name: 'Display Refresh Rate', val: rrVal, max: maxes.rr },
-    { name: 'FPS Stability', val: fpsVal, max: maxes.fps },
-    { name: 'Screen Size', val: ssVal, max: maxes.ss }
-  ];
-  return rows.map(function (r) {
-    const contribution = Math.round(r.val - r.max / 2);
-    const sign = contribution >= 0 ? '+' : '';
-    const color = contribution > 0 ? 'var(--good)' : (contribution < 0 ? 'var(--bad)' : 'var(--muted)');
-    return '<div class="breakdown-row"><span class="name">' + r.name + ' contributes</span><span class="val" style="color:' + color + '">' + sign + contribution + '</span></div>';
-  }).join('');
+function restart(){
+  Object.keys(state).forEach(k=>{
+    if (k==='finger') state[k]=4;
+    else if (k==='graphics') state[k]='standard';
+    else state[k]=0;
+  });
+  document.querySelectorAll('.option').forEach(o=>{
+    if ((o.dataset.field==='finger' && o.dataset.value==='4') ||
+        (o.dataset.field==='graphics' && o.dataset.value==='standard'))
+      o.classList.add('active');
+    else o.classList.remove('active');
+  });
+  document.querySelectorAll('.auto-note').forEach(n => n.classList.remove('show'));
+  goTo('welcome');
 }
 
-function copyResult() {
+function copyResult(){
   const spi = document.getElementById('spi-num').textContent;
-  const dc = document.getElementById('device-class-name').textContent;
-  const cls = document.getElementById('class-name').textContent;
-  const general = document.getElementById('ai-general').textContent;
-  const reddot = document.getElementById('ai-reddot').textContent;
+  const dc = document.getElementById('class-name').textContent;
+  const g = document.getElementById('calibrated-val').textContent;
+  const rd = document.getElementById('ai-reddot').textContent;
   const x2 = document.getElementById('ai-2x').textContent;
   const x4 = document.getElementById('ai-4x').textContent;
-  const awm = document.getElementById('ai-awm').textContent;
-  const freelook = document.getElementById('ai-freelook').textContent;
-
-  const calLine = calibrationLogged ? ("Calibrated (in-game): " + calibratedValue + "\n\n") : "\n";
-
+  const aw = document.getElementById('ai-awm').textContent;
+  const fl = document.getElementById('ai-freelook').textContent;
+  const cal = calibrationLogged ? ('Calibrated: '+calibratedValue+'\n') : '';
   const text =
-"━━━━━━━━━━━━━━━━━━━━\n" +
-"🔥 KBL TYSON SPI ASSESSMENT\n" +
-"━━━━━━━━━━━━━━━━━━━━\n" +
-"SPI Score   : " + spi + " / 100\n" +
-"Device Class: " + dc + "\n" +
-"Classification: " + cls + "\n\n" +
-"🎯 Sensitivity Recommendation (starting point)\n" +
-"General   : " + general + "\n" +
-"Red Dot   : " + reddot + "\n" +
-"2x Scope  : " + x2 + "\n" +
-"4x Scope  : " + x4 + "\n" +
-"AWM       : " + awm + "\n" +
-"Free Look : " + freelook + "\n\n" +
-calLine +
-"Generated by KBL TYSON SPI Assessment Tool\n" +
-"━━━━━━━━━━━━━━━━━━━━\n" +
-"📲 WhatsApp : https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R\n" +
-"📸 Instagram: https://www.instagram.com/kbl_tyson\n" +
-"▶️ YouTube  : https://youtube.com/@kbltyson27\n" +
-"━━━━━━━━━━━━━━━━━━━━";
+'━━━━━━━━━━━━━━━━━━\n'+
+'🔥 KBL TYSON SPI ASSESSMENT\n'+
+'━━━━━━━━━━━━━━━━━━\n'+
+'SPI Score  : '+spi+' / 100\n'+
+'Class      : '+dc+'\n\n'+
+'🎯 SENSITIVITY (starting point)\n'+
+'General    : '+g+'\n'+
+'Red Dot    : '+rd+'\n'+
+'2× Scope   : '+x2+'\n'+
+'4× Scope   : '+x4+'\n'+
+'AWM / 8×   : '+aw+'\n'+
+'Free Look  : '+fl+'\n'+
+cal+
+'━━━━━━━━━━━━━━━━━━\n'+
+'📲 https://youtube.com/@kbltyson27';
 
-  navigator.clipboard.writeText(text).then(function () {
-    const btn = document.querySelector('.copy-btn');
-    btn.textContent = '✓ Copied to Clipboard!';
-    btn.style.background = 'var(--good)';
-    btn.style.color = '#000';
-    setTimeout(function () {
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy My SPI Result';
-      btn.style.background = '';
-      btn.style.color = '';
-    }, 2500);
-  }).catch(function () {
-    alert('Copy failed. Please select and copy the result manually.');
-  });
+  const doneUI = ()=> {
+    const btn = event ? event.currentTarget : null;
+    if (!btn) return;
+    const original = btn.innerHTML;
+    btn.innerHTML = '✓ Copied!';
+    btn.style.background = 'linear-gradient(135deg, var(--good), #7be0a7)';
+    setTimeout(()=>{ btn.innerHTML = original; btn.style.background=''; }, 2200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(doneUI).catch(()=>{
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); doneUI(); } catch(e){ alert('Copy failed'); }
+      document.body.removeChild(ta);
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); doneUI(); } catch(e){ alert('Copy failed'); }
+    document.body.removeChild(ta);
+  }
 }
+
+/* Confetti */
+function fireConfetti(color){
+  const c = document.getElementById('confetti');
+  const colors = [color, '#ff6b35', '#ffd23f', '#c084fc', '#60a5fa'];
+  for (let i=0;i<60;i++){
+    const p = document.createElement('span');
+    p.style.left = Math.random()*100+'vw';
+    p.style.top = (-30 - Math.random()*40)+'px';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDelay = (Math.random()*0.6)+'s';
+    p.style.transform = 'rotate('+(Math.random()*360)+'deg)';
+    c.appendChild(p);
+    setTimeout(()=>p.remove(), 3200);
+  }
+}
+
+updateProgress('welcome');
 </script>
 </body>
 </html>
