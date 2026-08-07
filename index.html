@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPI Calculator by KBL TYSON</title>
+<title>SPI Assessment — Evidence-Based Sensitivity Calibration by KBL TYSON</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Unbounded:wght@500;700;800&display=swap');
 
@@ -330,22 +330,22 @@ body::before {
 <div class="container">
 
   <div class="header">
-    <div class="header-badge">Free Fire Tool</div>
+    <div class="header-badge">Free Fire · Decision Support Tool</div>
     <h1>Sensitivity<br><span>Performance</span> Index</h1>
-    <p>A custom heuristic calculator by KBL TYSON.<br>Final calibration always happens in-game.</p>
+    <p>An evidence-based calibration assistant by KBL TYSON.<br>It recommends a starting point — your in-game training always has the final word.</p>
   </div>
 
-  <!-- SMART DETECT -->
+  <!-- INPUT AUTO-FILL ASSISTANT -->
   <div class="section detect-card">
-    <div class="section-label">⚡ Smart Detect <span style="color:var(--muted);font-size:9px">auto-fills everything below</span></div>
+    <div class="section-label">⚡ Input Auto-Fill Assistant <span style="color:var(--muted);font-size:9px">optional — fills the fields below</span></div>
     <div class="radar" id="radar"><div class="radar-dot"></div></div>
-    <p class="scan-intro">No digging through settings menus. Your browser scans your chipset, display, real performance and touch response — then fills in every field below for you.</p>
+    <p class="scan-intro">Your browser can directly measure a few things — display resolution, live refresh rate, GPU renderer name (if exposed), CPU core count, and finger-swipe timing. It runs a short in-browser rendering test as a rough performance signal. It <strong>cannot</strong> read your exact chipset model, AnTuTu score, thermal state, or real in-game FPS — those stay as informed estimates or your own manual input, clearly labeled either way.</p>
 
     <div class="scan-steps" id="scan-steps">
-      <div class="scan-step" data-step="hw"><span class="dot"></span><span>Hardware &amp; chipset</span></div>
-      <div class="scan-step" data-step="disp"><span class="dot"></span><span>Display &amp; refresh rate</span></div>
-      <div class="scan-step" data-step="bench"><span class="dot"></span><span>Performance benchmark</span></div>
-      <div class="scan-step" data-step="touch"><span class="dot"></span><span>Touch response test</span></div>
+      <div class="scan-step" data-step="hw"><span class="dot"></span><span>Hardware signals (CPU / GPU string)</span></div>
+      <div class="scan-step" data-step="disp"><span class="dot"></span><span>Display &amp; refresh rate (measured)</span></div>
+      <div class="scan-step" data-step="bench"><span class="dot"></span><span>Browser render benchmark (proxy signal)</span></div>
+      <div class="scan-step" data-step="touch"><span class="dot"></span><span>Touch event timing (measured)</span></div>
     </div>
 
     <div class="swipe-zone" id="swipe-zone">
@@ -358,22 +358,42 @@ body::before {
     </div>
     <canvas id="bench-canvas" width="200" height="80" style="display:none;"></canvas>
 
-    <button class="scan-btn" id="scan-btn" onclick="runSmartScan()" type="button">🔍 Run Smart Scan</button>
+    <button class="scan-btn" id="scan-btn" onclick="runSmartScan()" type="button">🔍 Run Auto-Fill Estimate</button>
 
     <div class="detect-chips" id="scan-summary">
-      <div class="detect-chip"><div class="dc-label">Device</div><div class="dc-val" id="dc-device">—</div></div>
-      <div class="detect-chip"><div class="dc-label">GPU</div><div class="dc-val" id="dc-gpu">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Resolution</div><div class="dc-val" id="dc-resolution">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Refresh Rate</div><div class="dc-val" id="dc-refresh">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Benchmark</div><div class="dc-val" id="dc-bench">—</div></div>
-      <div class="detect-chip"><div class="dc-label">Touch Rate</div><div class="dc-val" id="dc-touch">—</div></div>
+      <div class="detect-chip"><div class="dc-label">Device (UA string)</div><div class="dc-val" id="dc-device">—</div></div>
+      <div class="detect-chip"><div class="dc-label">GPU Renderer</div><div class="dc-val" id="dc-gpu">—</div></div>
+      <div class="detect-chip"><div class="dc-label">Resolution (measured)</div><div class="dc-val" id="dc-resolution">—</div></div>
+      <div class="detect-chip"><div class="dc-label">Refresh Rate (measured)</div><div class="dc-val" id="dc-refresh">—</div></div>
+      <div class="detect-chip"><div class="dc-label">Render Benchmark</div><div class="dc-val" id="dc-bench">—</div></div>
+      <div class="detect-chip"><div class="dc-label">Touch Timing</div><div class="dc-val" id="dc-touch">—</div></div>
     </div>
-    <p class="scan-footnote" id="scan-footnote">⚡ Fields marked "Auto-detected" below were filled from these results. Chipset, screen size and touch latency are estimated from hardware signals your browser exposes — tap any option to override manually.</p>
+    <p class="scan-footnote" id="scan-footnote">⚡ Fields marked "Auto-filled" below came from these signals. Processor score, screen size and touch latency are <strong>estimates inferred</strong> from what the browser exposes (GPU name, core count, resolution) — not a real spec-sheet lookup. Tap any chip below at any time to correct it manually; manual input always overrides the estimate.</p>
+  </div>
+
+  <!-- HOW THIS WORKS -->
+  <div class="section" id="how-it-works">
+    <div class="section-label">📖 How SPI Is Calculated</div>
+    <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-bottom:12px;">
+      SPI is a weighted sum of six inputs, each capped at a maximum point value. The weights below reflect how much each factor is believed to affect drag-aim consistency in Free Fire — they are KBL TYSON's own heuristic, not an official Garena formula, and are open for you to see and question.
+    </p>
+    <div class="breakdown" style="margin-bottom:0;">
+      <div class="breakdown-row"><span class="name">Processor (SoC) — biggest single factor</span><span class="val">25 pts</span></div>
+      <div class="breakdown-row"><span class="name">Touch Latency — how fast a touch registers</span><span class="val">20 pts</span></div>
+      <div class="breakdown-row"><span class="name">Touch Sampling Rate — update frequency of touch input</span><span class="val">20 pts</span></div>
+      <div class="breakdown-row"><span class="name">Display Refresh Rate — visual smoothness</span><span class="val">15 pts</span></div>
+      <div class="breakdown-row"><span class="name">FPS Stability — consistency, not peak FPS</span><span class="val">15 pts</span></div>
+      <div class="breakdown-row"><span class="name">Screen Size — thumb travel distance</span><span class="val">5 pts</span></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-top:12px;">
+      <strong style="color:var(--text)">Why Processor outweighs Screen Size:</strong> a weak chipset causes frame drops mid-fight, which breaks drag timing entirely — a large screen just changes thumb travel distance, which is a smaller, more predictable adjustment. <strong style="color:var(--text)">Why FPS Stability matters more than max FPS:</strong> a phone that holds a steady 60 FPS gives more predictable drag timing than one that swings between 40 and 90.
+    </p>
   </div>
 
   <!-- SoC Score -->
   <div class="section">
     <div class="section-label">Processor (SoC) <span style="color:var(--muted);font-size:9px">25 pts max</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">The processor drives frame stability during combat. A stronger chip holds its frame rate steady under load, which produces more consistent drag timing — this is why it carries the largest weight in SPI.</p>
     <div class="field">
       <label>Select your chipset <span class="pts" id="soc-pts">— / 25</span></label>
       <div class="chip-grid cols-1">
@@ -395,6 +415,7 @@ body::before {
   <!-- Touch Latency -->
   <div class="section">
     <div class="section-label">Touch Latency <span style="color:var(--muted);font-size:9px">20 pts max</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">This is the delay between your finger touching the glass and the game registering it. Lower latency means your drag starts responding sooner, so aim feels sharper and more direct.</p>
     <div class="field">
       <label>Select your touch response delay <span class="pts" id="latency-pts">— / 20</span></label>
       <div class="chip-grid cols-1">
@@ -414,6 +435,7 @@ body::before {
   <!-- TSR -->
   <div class="section">
     <div class="section-label">Touch Sampling Rate <span style="color:var(--muted);font-size:9px">20 pts max</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Touch sampling rate is how many times per second the screen reads your finger's position. A higher rate means more updates between the start and end of a drag, so fast flicks feel smoother instead of jumpy.</p>
     <div class="field">
       <label>Select your phone's TSR <span class="pts" id="tsr-pts">— / 20</span></label>
       <div class="chip-grid cols-2">
@@ -435,6 +457,7 @@ body::before {
   <!-- Refresh Rate -->
   <div class="section">
     <div class="section-label">Display Refresh Rate <span style="color:var(--muted);font-size:9px">15 pts max</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">A higher refresh rate shows more frames per second on screen, which reduces motion blur and makes moving targets easier to track visually while you drag.</p>
     <div class="field">
       <label>Select your display refresh rate <span class="pts" id="rr-pts">— / 15</span></label>
       <div class="chip-grid cols-3">
@@ -453,6 +476,7 @@ body::before {
   <!-- FPS Stability -->
   <div class="section">
     <div class="section-label">FPS Stability in Free Fire <span style="color:var(--muted);font-size:9px">15 pts max</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">This asks how consistently your actual in-game FPS holds near its target, not what the max FPS is. Sensitivity becomes unreliable when frame rate fluctuates, because the same drag motion covers different visual distance frame to frame. Check this in Free Fire's own FPS counter during a real match.</p>
     <div class="field">
       <label>Select your FPS stability <span class="pts" id="fps-pts">— / 15</span></label>
       <div class="chip-grid cols-2">
@@ -472,6 +496,7 @@ body::before {
   <!-- Screen Size -->
   <div class="section">
     <div class="section-label">Screen Size <span style="color:var(--muted);font-size:9px">5 pts (thumb travel adjust)</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">A bigger screen means your thumb travels farther to cover the same on-screen distance. This is a small adjustment compared to hardware factors, but it nudges the final sensitivity number to match your physical reach.</p>
     <div class="field">
       <label>Select your screen size <span class="pts" id="ss-pts">— / 5</span></label>
       <div class="chip-grid cols-2">
@@ -491,6 +516,7 @@ body::before {
   <!-- Finger Count -->
   <div class="section">
     <div class="section-label">Finger Count <span style="color:var(--muted);font-size:9px">sensitivity modifier</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">More claw fingers generally means each thumb covers less total screen distance, which slightly lowers the ideal general sensitivity.</p>
     <div class="field">
       <label>How many fingers do you play with?</label>
       <div class="chip-grid cols-2">
@@ -505,6 +531,7 @@ body::before {
   <!-- Graphics Setting -->
   <div class="section">
     <div class="section-label">Graphics Setting <span style="color:var(--muted);font-size:9px">sensitivity modifier</span></div>
+    <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Higher graphics settings can cost frame rate on weaker devices, which affects tracking consistency. This modifier nudges the recommendation slightly to account for that trade-off.</p>
     <div class="field">
       <label>What graphics quality do you play on?</label>
       <div class="chip-grid cols-3">
@@ -542,14 +569,14 @@ body::before {
 
     <!-- General Sensitivity Headline -->
     <div class="sens-box">
-      <div class="sens-box-label">AI Recommended General Sensitivity</div>
+      <div class="sens-box-label">Recommended Starting Sensitivity</div>
       <div class="sens-range" id="sens-range">—</div>
-      <div class="sens-note">Starting point only — fine-tune in training mode</div>
+      <div class="sens-note">A starting point based on your inputs — should be validated during gameplay</div>
     </div>
 
-    <!-- AI Sensitivity Generator -->
+    <!-- Sensitivity Recommendation Breakdown -->
     <div class="ai-sens-box">
-      <div class="ai-sens-title">⚡ AI Sensitivity Generator</div>
+      <div class="ai-sens-title">🎯 Sensitivity Recommendation</div>
       <div class="ai-sens-row main"><span class="name">General</span><span class="val" id="ai-general">—</span></div>
       <div class="ai-sens-row"><span class="name">Red Dot</span><span class="val" id="ai-reddot">—</span></div>
       <div class="ai-sens-row"><span class="name">2x Scope</span><span class="val" id="ai-2x">—</span></div>
@@ -561,12 +588,11 @@ body::before {
     <!-- Confidence Meter -->
     <div class="confidence-box">
       <div class="conf-header">
-        <div class="conf-title">Confidence Meter</div>
-        <div>
-          <div class="conf-stars" id="conf-stars">☆☆☆☆☆☆</div>
-        </div>
+        <div class="conf-title">Confidence</div>
+        <div style="font-family:'Space Mono',monospace;font-size:20px;font-weight:700;" id="conf-pct">—</div>
       </div>
       <div id="conf-level-badge" style="margin-bottom:12px;"></div>
+      <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px;">Confidence reflects how many inputs were provided and whether they came from measurement, estimate, or calibration — never a random number.</p>
       <div class="conf-checks" id="conf-checks"></div>
     </div>
 
@@ -631,6 +657,13 @@ body::before {
       </div>
     </div>
 
+    <!-- Evidence Summary -->
+    <div class="breakdown">
+      <div class="breakdown-title">Evidence Summary — Why This Sensitivity</div>
+      <p style="font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:10px;">Each category's contribution below is measured against the midpoint of its own scale, so you can see what pulled your recommendation faster or slower.</p>
+      <div id="evidence-list"></div>
+    </div>
+
     <!-- Pro Tip -->
     <div class="pro-tip-box">
       <div class="pro-tip-header">⚡ Pro Tip</div>
@@ -644,18 +677,48 @@ body::before {
       <div><strong style="color:var(--bad)">Thermal Warning:</strong> Long gaming sessions may reduce FPS stability. Recalculate your SPI after changing graphics settings or if your phone feels warm during play.</div>
     </div>
 
-    <!-- In-Game Tips -->
+    <!-- Calibration Assistant -->
     <div class="tips">
-      <div class="tips-title">▸ In-Game Fine-Tuning (the only real proof)</div>
-      <div class="tip"><span class="tip-icon">01</span><span>Start with the suggested sensitivity direction. Apply it in Free Fire <strong>training mode</strong>, not ranked.</span></div>
-      <div class="tip"><span class="tip-icon">02</span><span>Drag aim at a stationary target 15 times. If you <strong>consistently overshoot</strong> the head → lower sensitivity by 2–3 points.</span></div>
-      <div class="tip"><span class="tip-icon">03</span><span>If you <strong>consistently undershoot</strong> → raise sensitivity by 2–3 points. "Consistently" means 10+ of 15 tries.</span></div>
-      <div class="tip"><span class="tip-icon">04</span><span>Repeat until your drag lands center-mass on 12 of 15 attempts. That number is your <strong>real sensitivity</strong>.</span></div>
+      <div class="tips-title">▸ Calibration Assistant (the only real proof)</div>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">The number above is a starting point, not a final answer. Use Free Fire's own <strong>Training Mode</strong> to calibrate it against real recoil and drag feel.</p>
+      <div class="tip"><span class="tip-icon">01</span><span>Enter Training Mode and shoot at <strong>20 stationary targets</strong> using your normal drag motion.</span></div>
+      <div class="tip"><span class="tip-icon">02</span><span>Watch the pattern: are you <strong>overshooting</strong> above the head, or <strong>undershooting</strong> below it, on most attempts?</span></div>
+      <div class="tip"><span class="tip-icon">03</span><span>Overshooting on 10+ of 20 → lower General by 2. Undershooting on 10+ of 20 → raise General by 2.</span></div>
+      <div class="tip"><span class="tip-icon">04</span><span>Repeat the 20-target test after each adjustment until your drag lands center-mass on 12+ of 20 attempts. That calibrated number is your real sensitivity.</span></div>
       <div class="tip"><span class="tip-icon">⚠</span><span>FPS Stability changes by map and squad size. Recalculate if you swap phones or change game settings.</span></div>
+
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px;">Log Your Calibration</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:8px;">
+          <button class="scan-btn secondary" style="width:44px;padding:10px 0;" onclick="nudgeCalibration(-2)" type="button">−2</button>
+          <div style="text-align:center;min-width:90px;">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);">Calibrated</div>
+            <div style="font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--accent2);" id="calibrated-val">—</div>
+          </div>
+          <button class="scan-btn secondary" style="width:44px;padding:10px 0;" onclick="nudgeCalibration(2)" type="button">+2</button>
+        </div>
+        <div style="text-align:center;">
+          <button class="scan-btn secondary" style="padding:8px 14px;font-size:11px;width:auto;" onclick="resetCalibration()" type="button">Reset to recommendation</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px;">This log only lasts for this session — it isn't saved or uploaded anywhere. Write your final number down once you're done.</p>
+      </div>
     </div>
 
     <div class="caveat">
-      <strong>Note:</strong> SPI is a personal heuristic tool by KBL TYSON with custom weights. It gives you a sensible starting point — your in-game calibration will always be more accurate than this number. Auto-detected values (chipset, latency, screen size) are estimates based on browser hardware signals, not official spec sheets.
+      <strong>Note:</strong> SPI is a personal heuristic tool by KBL TYSON with custom weights. It gives you a sensible starting point — your in-game calibration will always be more accurate than this number. Auto-filled values (processor score, latency, screen size) are estimates inferred from browser hardware signals, not an official spec-sheet lookup.
+    </div>
+
+    <!-- Privacy -->
+    <div class="section" style="margin-bottom:12px;">
+      <div class="section-label">🔒 Privacy</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--text);">
+        <div>✓ Runs entirely in your browser</div>
+        <div>✓ No account required</div>
+        <div>✓ No advertisements</div>
+        <div>✓ No tracking</div>
+        <div>✓ No gameplay data collected</div>
+        <div>✓ No sensitivity data uploaded anywhere</div>
+      </div>
     </div>
 
     <!-- Copy Result Button -->
@@ -693,6 +756,9 @@ body::before {
    ========================================================= */
 const state = { soc:0, latency:0, tsr:0, rr:0, fps:0, ss:0, finger:2, graphics:'standard' };
 const maxes = { soc:25, latency:20, tsr:20, rr:15, fps:15, ss:5 };
+let baseRecommendation = null;
+let calibratedValue = null;
+let calibrationLogged = false;
 
 function selectChip(field, value, isAuto) {
   state[field] = value;
@@ -718,7 +784,7 @@ function updatePreview(field) {
 function setAutoNote(field, text) {
   const el = document.getElementById(field + '-auto-note');
   if (!el) return;
-  el.textContent = '⚡ Auto-detected — ' + text;
+  el.textContent = '⚡ Auto-filled — ' + text;
   el.classList.add('show');
 }
 function clearAutoNote(field) {
@@ -1106,17 +1172,24 @@ function getConfidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal) {
   let filled = 0;
   const checks = [];
   const push = function (ok, label) { if (ok) filled++; checks.push({ ok: ok, label: label }); };
-  push(!!socVal, socVal ? 'Processor (SoC) detected' : 'Processor (SoC) missing');
-  push(!!latVal, latVal ? 'Touch Latency detected' : 'Touch Latency missing');
-  push(!!tsrVal, tsrVal ? 'Touch Sampling Rate detected' : 'Touch Sampling Rate missing');
-  push(!!rrVal, rrVal ? 'Refresh Rate detected' : 'Refresh Rate missing');
-  push(!!fpsVal, fpsVal ? 'FPS Stability provided' : 'FPS Stability missing');
+  push(!!socVal, socVal ? 'Processor (SoC) provided' : 'Processor (SoC) missing');
+  push(!!latVal, latVal ? 'Touch Latency provided' : 'Touch Latency missing');
+  push(!!tsrVal, tsrVal ? 'Touch Sampling Rate provided' : 'Touch Sampling Rate missing');
+  push(!!rrVal, rrVal ? 'Refresh Rate provided' : 'Refresh Rate missing');
+  push(!!fpsVal, fpsVal ? 'FPS Stability provided (test in-game to confirm)' : 'FPS Stability missing');
   push(!!ssVal, ssVal ? 'Screen Size provided' : 'Screen Size missing');
+  push(anyFieldWasAutoFilled(), anyFieldWasAutoFilled() ? 'Some fields came from measured browser signals' : 'All fields entered manually');
+  push(calibrationLogged, calibrationLogged ? 'In-game calibration logged this session' : 'No in-game calibration logged yet');
 
-  const stars = filled;
+  const stars = Math.min(6, filled - 2 < 0 ? 0 : Math.round((filled / 8) * 6));
+  const pct = Math.round((filled / 8) * 100);
   const levels = ['', 'Very Low', 'Low', 'Moderate', 'Good', 'High', 'Very High'];
   const colors = ['', '#ef4444', '#ef4444', '#f59e0b', '#22c55e', '#22c55e', '#a855f7'];
-  return { stars: stars, level: levels[stars] || 'Very High', color: colors[stars] || '#a855f7', checks: checks };
+  return { stars: stars, pct: pct, level: levels[stars] || 'Very High', color: colors[stars] || '#a855f7', checks: checks };
+}
+
+function anyFieldWasAutoFilled() {
+  return document.querySelectorAll('.auto-note.show').length > 0;
 }
 
 function getStrengthsWeaknesses(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal) {
@@ -1212,6 +1285,11 @@ function calculate() {
   document.getElementById('device-class-dot').style.background = dc.dot;
 
   const ai = getAISensitivity(spi, fingerVal, graphicsVal);
+  baseRecommendation = ai.general;
+  calibratedValue = ai.general;
+  calibrationLogged = false;
+  const calVal = document.getElementById('calibrated-val');
+  if (calVal) calVal.textContent = ai.general;
   document.getElementById('sens-range').textContent = ai.general;
   document.getElementById('ai-general').textContent = ai.general;
   document.getElementById('ai-reddot').textContent = ai.reddot;
@@ -1221,9 +1299,9 @@ function calculate() {
   document.getElementById('ai-freelook').textContent = ai.freelook;
 
   const conf = getConfidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal);
-  const starFilled = '⭐'.repeat(conf.stars) + '☆'.repeat(6 - conf.stars);
-  document.getElementById('conf-stars').textContent = starFilled;
-  document.getElementById('conf-level-badge').innerHTML = '<span style="font-family:\'Space Mono\',monospace;font-size:11px;font-weight:700;color:' + conf.color + ';padding:3px 8px;border:1px solid ' + conf.color + ';border-radius:3px;">Confidence: ' + conf.level + '</span>';
+  document.getElementById('conf-pct').textContent = conf.pct + '%';
+  document.getElementById('conf-pct').style.color = conf.color;
+  document.getElementById('conf-level-badge').innerHTML = '<span style="font-family:\'Space Mono\',monospace;font-size:11px;font-weight:700;color:' + conf.color + ';padding:3px 8px;border:1px solid ' + conf.color + ';border-radius:3px;">' + conf.level + ' Confidence</span>';
   const checksHtml = conf.checks.map(function (c) {
     return '<div class="conf-check"><span class="conf-check-icon" style="color:' + (c.ok ? 'var(--good)' : 'var(--muted)') + '">' + (c.ok ? '✓' : '○') + '</span><span style="color:' + (c.ok ? 'var(--text)' : 'var(--muted)') + '">' + c.label + '</span></div>';
   }).join('');
@@ -1257,6 +1335,7 @@ function calculate() {
   document.getElementById('b-fps').textContent = fpsVal + ' / 15';
   document.getElementById('b-ss').textContent = ssVal + ' / 5';
   document.getElementById('b-total').textContent = spi + ' / 100';
+  document.getElementById('evidence-list').innerHTML = getEvidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal);
 
   const tip = getRandomTip();
   document.getElementById('pro-tip-num').textContent = 'Pro Tip ' + tip.num;
@@ -1265,6 +1344,37 @@ function calculate() {
   const resultEl = document.getElementById('result');
   resultEl.classList.add('visible');
   setTimeout(function () { resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+}
+
+function nudgeCalibration(delta) {
+  if (baseRecommendation === null) return;
+  if (calibratedValue === null) calibratedValue = baseRecommendation;
+  calibratedValue += delta;
+  calibrationLogged = true;
+  document.getElementById('calibrated-val').textContent = calibratedValue;
+}
+function resetCalibration() {
+  if (baseRecommendation === null) return;
+  calibratedValue = baseRecommendation;
+  calibrationLogged = false;
+  document.getElementById('calibrated-val').textContent = calibratedValue;
+}
+
+function getEvidence(socVal, latVal, tsrVal, rrVal, fpsVal, ssVal) {
+  const rows = [
+    { name: 'Processor (SoC)', val: socVal, max: maxes.soc },
+    { name: 'Touch Latency', val: latVal, max: maxes.latency },
+    { name: 'Touch Sampling Rate', val: tsrVal, max: maxes.tsr },
+    { name: 'Display Refresh Rate', val: rrVal, max: maxes.rr },
+    { name: 'FPS Stability', val: fpsVal, max: maxes.fps },
+    { name: 'Screen Size', val: ssVal, max: maxes.ss }
+  ];
+  return rows.map(function (r) {
+    const contribution = Math.round(r.val - r.max / 2);
+    const sign = contribution >= 0 ? '+' : '';
+    const color = contribution > 0 ? 'var(--good)' : (contribution < 0 ? 'var(--bad)' : 'var(--muted)');
+    return '<div class="breakdown-row"><span class="name">' + r.name + ' contributes</span><span class="val" style="color:' + color + '">' + sign + contribution + '</span></div>';
+  }).join('');
 }
 
 function copyResult() {
@@ -1278,21 +1388,24 @@ function copyResult() {
   const awm = document.getElementById('ai-awm').textContent;
   const freelook = document.getElementById('ai-freelook').textContent;
 
+  const calLine = calibrationLogged ? ("Calibrated (in-game): " + calibratedValue + "\n\n") : "\n";
+
   const text =
 "━━━━━━━━━━━━━━━━━━━━\n" +
-"🔥 KBL TYSON SPI RESULT\n" +
+"🔥 KBL TYSON SPI ASSESSMENT\n" +
 "━━━━━━━━━━━━━━━━━━━━\n" +
 "SPI Score   : " + spi + " / 100\n" +
 "Device Class: " + dc + "\n" +
 "Classification: " + cls + "\n\n" +
-"🎯 AI Sensitivity Generator\n" +
+"🎯 Sensitivity Recommendation (starting point)\n" +
 "General   : " + general + "\n" +
 "Red Dot   : " + reddot + "\n" +
 "2x Scope  : " + x2 + "\n" +
 "4x Scope  : " + x4 + "\n" +
 "AWM       : " + awm + "\n" +
 "Free Look : " + freelook + "\n\n" +
-"Generated by KBL TYSON SPI Calculator\n" +
+calLine +
+"Generated by KBL TYSON SPI Assessment Tool\n" +
 "━━━━━━━━━━━━━━━━━━━━\n" +
 "📲 WhatsApp : https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R\n" +
 "📸 Instagram: https://www.instagram.com/kbl_tyson\n" +
