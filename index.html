@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SPI Calibrator — KBL TYSON</title>
+<title>Free Fire SPI Calibrator — KBL TYSON</title>
+<meta name="description" content="A guided, evidence-based sensitivity calibrator for Garena Free Fire — built by KBL TYSON.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@600;700;800&display=swap');
 
@@ -80,6 +81,47 @@ body::before{
   display:grid; place-items:center; font-weight:800; color:#160800;
   font-family:'Unbounded', sans-serif; font-size:16px;
   box-shadow: 0 6px 24px rgba(255,107,53,0.35);
+}
+.brand-logo {
+  width: 42px; height: 42px;
+  border-radius: 14px;
+  position: relative;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.18), rgba(255,255,255,0.02) 60%),
+    linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015));
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 10px 24px -6px rgba(255,107,53,0.4),
+    0 2px 8px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.14),
+    inset 0 -6px 10px -6px rgba(255,107,53,0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: brandFloat 4.2s ease-in-out infinite;
+}
+.brand-logo::before {
+  content:""; position:absolute; inset:0; border-radius:14px;
+  padding:1px;
+  background: linear-gradient(155deg, rgba(255,255,255,0.35), rgba(255,255,255,0) 40%, rgba(255,107,53,0.25) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events:none;
+}
+.brand-logo::after {
+  content:""; position:absolute; inset:-10px; border-radius:20px;
+  background: radial-gradient(circle, rgba(255,107,53,0.28), transparent 70%);
+  z-index:-1; filter: blur(6px);
+}
+.brand-logo img {
+  width: 30px; height: 30px; object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(255,107,53,0.55)) drop-shadow(0 0 10px rgba(255,107,53,0.25));
+  position: relative; z-index: 1;
+}
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
 }
 .brand-name {
   font-family: 'Unbounded', sans-serif;
@@ -278,6 +320,22 @@ body::before{
 .step-sub {
   color: var(--muted); font-size:14px; line-height:1.55;
 }
+.why-box {
+  display:flex; gap:10px; align-items:flex-start;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255,210,63,0.05);
+  border: 1px solid rgba(255,210,63,0.18);
+}
+.why-box .ico {
+  flex:none; width:22px; height:22px; border-radius:7px;
+  display:grid; place-items:center;
+  background: rgba(255,210,63,0.14);
+  color: var(--accent-2); font-size:12px;
+}
+.why-box .txt { font-size:12.5px; line-height:1.5; color: var(--muted); }
+.why-box .txt b { color: var(--accent-2); font-weight:600; }
 
 /* ===== OPTION LIST (app style) ===== */
 .option-list { display:flex; flex-direction:column; gap:10px; margin-top: 8px; }
@@ -624,6 +682,79 @@ body::before{
 }
 .tip-text { font-size:13px; line-height:1.55; color: var(--text);}
 
+/* ===== SQUAD / SOCIAL ===== */
+.squad { margin-top: 26px; }
+.squad-label {
+  display:flex; align-items:center; gap:10px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:10px; color: var(--muted); letter-spacing:.14em;
+  margin-bottom: 14px;
+}
+.squad-label::before, .squad-label::after {
+  content:""; flex:1; height:1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+.squad-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:9px; }
+.squad-btn {
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+  padding: 15px 6px 13px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.03);
+  text-decoration:none;
+  color: var(--text);
+  transition: transform .2s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.squad-btn:active { transform: scale(.95); }
+.squad-btn .sq-icon { width:22px; height:22px; }
+.squad-btn .sq-name { font-size:11px; font-weight:700; letter-spacing:-0.01em; }
+.squad-btn .sq-sub {
+  font-family:'JetBrains Mono', monospace; font-size:8px;
+  color: var(--muted-2); letter-spacing:.06em; text-transform:uppercase;
+}
+.squad-btn::before {
+  content:""; position:absolute; inset:0; opacity:0;
+  transition: opacity .25s ease;
+  background: radial-gradient(120px 80px at 50% -10%, var(--sq-glow, transparent), transparent 70%);
+}
+.squad-btn:hover::before, .squad-btn:focus-visible::before { opacity: 1; }
+.squad-btn.wa { --sq-glow: rgba(37,211,102,0.35); }
+.squad-btn.wa:hover, .squad-btn.wa:focus-visible { border-color: rgba(37,211,102,0.55); box-shadow: 0 10px 26px rgba(37,211,102,0.18); }
+.squad-btn.wa .sq-icon { color:#25D366; }
+.squad-btn.ig { --sq-glow: rgba(225,48,108,0.35); }
+.squad-btn.ig:hover, .squad-btn.ig:focus-visible { border-color: rgba(225,48,108,0.55); box-shadow: 0 10px 26px rgba(225,48,108,0.18); }
+.squad-btn.ig .sq-icon { color:#e1306c; }
+.squad-btn.yt { --sq-glow: rgba(255,25,25,0.35); }
+.squad-btn.yt:hover, .squad-btn.yt:focus-visible { border-color: rgba(255,25,25,0.55); box-shadow: 0 10px 26px rgba(255,25,25,0.18); }
+.squad-btn.yt .sq-icon { color:#ff1919; }
+.squad-live {
+  position:absolute; top:7px; right:7px;
+  width:6px; height:6px; border-radius:50%;
+  background: var(--good);
+  box-shadow: 0 0 0 0 rgba(61,220,132,0.6);
+  animation: squadPulse 1.8s ease-in-out infinite;
+}
+@keyframes squadPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(61,220,132,0.55); }
+  50% { box-shadow: 0 0 0 5px rgba(61,220,132,0); }
+}
+
+/* Compact social row (used in result footer) */
+.squad-row { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:12px; }
+.squad-chip {
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 7px 12px; border-radius:999px;
+  border:1px solid var(--border); background: rgba(255,255,255,0.03);
+  text-decoration:none; color:var(--muted);
+  font-family:'JetBrains Mono', monospace; font-size:10.5px;
+  transition: all .2s ease;
+}
+.squad-chip svg { width:13px; height:13px; }
+.squad-chip.wa:hover { color:#25D366; border-color:rgba(37,211,102,0.5); }
+.squad-chip.ig:hover { color:#e1306c; border-color:rgba(225,48,108,0.5); }
+.squad-chip.yt:hover { color:#ff1919; border-color:rgba(255,25,25,0.5); }
+
 /* Footer */
 .footer {
   margin-top: 30px; text-align:center;
@@ -698,10 +829,10 @@ body::before{
   <!-- HEADER -->
   <div class="top">
     <div class="brand">
-      <div class="brand-dot">K</div>
+      <div class="brand-logo"><img src="data:image/webp;base64,UklGRq4vAABXRUJQVlA4WAoAAAAQAAAAiQAA2wAAQUxQSHoQAAAB8Ebb2jK5zbbt4zyvaqoGtVrMkpmZbRmlxMzMELLDaGbmgJliZma2JYfMzMwQUcdWSzqP89g/uuqqq66q68Y/ETEB+L//4hP5L4F4h/8aOg+gb8uLDoArNvEOGLPn9V/yoSVECs0DWPrcr0j+AhAUuBNg+o3zSX6wJQpdPLD9TJKBjw0FFt9ACssDq95OWrCFp5RXOvrV2X/yUkziUD55AaNaXHjvOU/P5hMrQVDIDtj+NVLJSH5xza/u2w/wKGSPrgtJNTLyP9euPmzfZeAcCjnB6q8yRpLK1w4cu9RqLfAoZPH4/lwGkox8a3ppyWUAh0IWwa8XUUky8oPl0TMOIihkcTiVFknS4ncbo72MohaH8xiMg5W/QElQ2AlOZDAOVv6tteRQ2Al+zWAcbFHXRxsK22NzVWNF5YXwKGYHOIz+gpEVzfoniCskcYA4fz+VlZWnw6GIBVinXXAwAysb+8dJITm0XvZIIn2fW6yivAoOBezR8zC3B46ksqqFdeELyKFvBl/okNFfm1WJfLUVUjwO458jfw6cTGXVwNPgUbgOY16jftFVHvKJxWqRWxWQQ8/TXGh3nnfHQYysalywMlzRiGt5kIGcy2mPmlaLfL8PUjQeVzCYzbnjqImBVk05wxWOx6EMjHziiL69qUxzJRyK1WGaqVE5c1dcxJDqDCfFIq7rbUYy8t6R/gXGVL+DLxaPc6gklTdifD8tReTeBeOxtqpVuBeb0Jhq92IR1zKTSpKRH5UOoqbbu1g8dqSyYuQev2VIozy4WJx/0qqYffISLd2RdXOumXhsxMisAy+pl0dTdbiOmsIsnfIpJ/UQh+WPLkOahWDUXFqKWo1zxsBlJw4/GThNPJqlx5aMzD5ye/jMRHAKP22HNJGzGOoQeE524nEq41+9Q9MUPE6tQ+RLLSIZeRzMhdwL0jQE7W8z1oEWVxGfjZPJs6Laby/4HaRpjJtDq4fyPLhsPC5ioPKZca5ZOCy5sD7G2WPFZeEwYZ6Z2exhcGgaK1p9qDwKPosEv6Ey8CokaGjnJc1arHO0L0eKy0DwmA26HK6xADhXbWWj1YXKC+BrE4yeQ2Pkh12QBhKZuvkwwMsgwahZ9TKN0+Fr8libZmTkVvAN5HAwv7pqNcBVcC8y1oeRL5ed1LYzlaTyTrgGgmC3wPnnDoUDIHiUWicqz0JS2z4VaLqG+AZCgo3/Tb64BBzgcJ3VzVSnw9e0I+Mg5c1wjQRgWv8CPt3mBB6HMdaLkZ9OgkvnsHKgkTRbsBJcwzisss8I7MZFPBMODpv00+pF5SOJl1SCIZ8xkqTyAfHSMLL65/MvXP4K0wUrwAl6bqTWjcqz4SVd8lIlKn8O3ygQdD/ADx9ZqDwDXuC2V6sflb+GlxQQzKBWsDh3WbhGgYd77OWT5yr/DhG09d1DrZ9F/gFeUjjcxViBkS92OmkUOOl+c9c/0OZNhoP3G2u0utEij4STNH9+nbEClTfCS6PAY6knt1sYuQ080CVXUetHizwBcFU8zjqr36wClb9HIo2CBAfd+Al5EBKgtTz522j1oykvLcNXSnD8b06nVjLlr+GkUcSX7pqvPGEQRuJMag5I5ZMjkFTw2OaGYd9Gq0CLPBriGgQJ9uQCXgIPoKXc8Sw1Dwx8ZTV4ASBSfqH3UIZKtMg/Ar5BvEzjIl5TAaOwwrxoeaBy3l6AB5DgL8fLDGolmvLiTvjGSHAIF/DqSm29+BFDLqjk1UPgBU6WfK5lymzGSqTyuZXhpREcruUCXlZBMGwobqbmghb54maAh8flR2HnRWpVGPjN9hCXP0HbO1zEsyoArZP80PeouSCVdtEIuEQmfTYBxzBUo5LHCFzuPNZSCzy2kqA8HGv3M+aD0fj25kALfnYXSpczVKMZbxsNn79jGCL3qARB31BsMZ8xH2Qgr1saHrcdiJZ7GKrRAl8dB58vkdaXqOQ6cBUgbnwHtp1PzQmjcd5hLRj3xlIY8jS1Ghn45nLwufLYmtE4sHw1wI9qwfR+ak5IJZ/eCRs82Y6xrzKmoPL9peHy5OQuauTHwyHV0Nrnsd7HDHmhKXnP2G2uL2HSR4wpqHxvSbj8eFk7GJVPtKQRdAz3mPwwY8wJGSPn7n78n4FNF0VLwcB/tIvkB+cxUPlnOKTu6HEoXUhqXkglb77rIOAX1DQMvAxOcuJk3CwzGn9YxfnBiWsfkgh2+ogx5oWmfOuVTYDbqWmoPAo+L7iESuOsVSEV0noIxt9Eal7IyIWfTMHodyymMbUt4HLhsOyCaFTO9AIAgi1O/cuVV116xm/3/95ay7cD2OkjxpgXWuQL3diBmoaRb3c5yYPHHVRSeRJcpT3eYFWd/dJ5P1wB5UtIzQsZeBPc9dQ0VJ4AnwOPrRlJ46KVKwFwu9wXuXCRGgfPf/Lny+zyKml5YeCvsWR/tDQW/7O8uLqJ63ndIql82gsqOwDr3kMazWJQkt9dstf5SsuL6aLVcTw1DZVXwdfN4ywqycBTkFQRae8A9v8gBg42VbL/wgtn0XLCyGc7et+zmMbiotXg6uRk6fnRSJpOhRsk0nLVF09edvn1V84gbRBJU/KTez6k5YTK3+EQpqLy+vrhdirJyDeGOVQUmfKzkzbt7Zo0cbXzaFaBNOXCme/TchLtm0ntr1hMY7ZgZbi6eOzISJKBlyalSoOTqbssAQC/pFol0shX32XMByMvxk+Yiso/wddDpPudSpG7IqkmCVBea/UhLsFx1Gqk8fXXGHNiH04Y8gVjmshXWyB18PgdlSSNcyY5pHZA55JD4PEgNQUj77uPMRc0HoBLGNIYwypw2Yn0fWZxkPKpIaV0gAN6hwqW/9YsBaOe9AgtF8oLZBotDZXHwWfncSKVlf4KqWVwud3hQmoa46zN32DMQ+T748ovMqabKZKZkxFfmVU5GS4LlDqwbrQ0VF60Rz6McQ2cxpDGOHciXFYev6WyYuTe8FkIyh2tbzGmMRv43jOMOWDkXm5vWhoap8FnJCi9ZFWMW2UDoAe3UdNQedHx1DwEnoFpX9DSKH+OJCOPqdFYbfPMSnJRDdHeOoyWB+UtWOLv1DSB58JndhZDlcgtshK03FgDqXcG5uOf6LkznfLarARd7zGm2EUySx6ricFyEfl+p5zLmO4BuGw8NqGxauDJyAgO99SWU+NXo/DbdJHPApLRKdRqka+0iWQiKL/L2CDfjMdetbySZCTyd8ZqjNwBPhOPjWlskK/HYPNaPuzOxmHSt7RUL7R6yeZWamNEftqHqbQ0xi+HZeOxLSPTRh6CUgYJNo2RjfJ2F1YhLdXnfVkdy5DKYv/3kUgtDh3Ps1GUTwjWozFl5Mc92ThcTU1F43fbwrl0Hm23MrJhbgR2Zkz3ams2Ik/VwsiFfwCcl0riPXruo7JxLgGOZUijfAiCDAXldxlroJG3rQZAvPeJB7Dhi1Q2rv0YuJeaJvBK+GyGf0mrhRa54JZpXajYPu3WSGXDRr63BkZ+Q0t3LJJsRn6TAakk37//whOPP/mK10lGNq7a5R04mJFplXtnNeKrTGhqrGpqbODInVF6nprGuGBFuGz6vsiGZNSgIYTIhjZ+ORybW2TayNc7Idl0f8CYUXNUu0r8TGoq5blwyMY939Qid8ahjExt3Aw+EwgeoTavyI/a9l8QLVXkx52QbDwubmbK46cHGlMrL4JHVj9rZlx401xGpre4eUaJ85hqtOYVSWN6tedaMdj5WoDEdT/P2LxoxhojD4QHnEd6QddB4wB3NLWJ1Rzt+TYn4oHFd/LpxnH2qaOxQaAVB3dEiwOm/Gn+QBekmsOqgfzy98NuphaF8qnEtSA5fB75RW8aj02ogXz00AVWEKa2IVqw7FPkIpvVl24alaZcuIgFqTwXggPmMZixf1S6TRhJRhZl5IsdaL+AVNI4fwJcmvUr0ArC4sBUDJ/JYBw0MDGNwyos1MDfYcRzXMTBxm/HQtIsa7TiUF6BUc8zsEr/aLhqghFzCyTyhlL3PxhY7T9jIGk6vyyOyA/LpYcZWDXy/bZ0HZ8VR+A5uIGLmOYFpAHkFcaiiFzteC5iSuUTEKQUzKAWROSrv2Zguuvg0njcXhjG12ebpQo8CT7dxQwFkaHyILh0P6YWhlkNxq3SOayutKKo1bhwHUgawfjPGIsp8u1RDumGPVNUysfaa2m9kVpMgZf3STpJDi8q5W9GQlIhmU4rJnLa2HRA6/Jf0IrI+PnaQ2spj7ibWkTK6yb11dLS8QuGIgo8dGIn0gt6V1rEIra44VhfA9A15HXG4ol8s3cipJayO5eheAJPL42uzbtNGYsnclprGbW3d3zAWDSRn7aPSDLoxckMRRN4PsZAaiv5VdWKJtoqHSOykPHyjGmxKJ+W0QlqF4zErxiK5gAMR6YtPcO+MSuSyM/K0pINunEcQ5EEnol2yagtGTnLrDjMvp0sLcg46cRpDMUReCnKWQlGtYyebVYUFhcuLZ2SWfdIHMVQFMrL0NqB7IcnQz+zWAzR/j3WdbvMBL3jcTBDMSh/jLYy6uiWa219lloEype963R1EIyajJUXqBWBbYqONtRTMKWMQxmaX+BVSPpcXYDyOOfvoza7yHf7XFsr6j20BWO+YGxuFgfWQNKNuie9gg1VrakFHgjpLNUPnd3AzxmaWeB5kK4+SN1ERrV6/ImheQXOLDk3qoQ8ti0r3j/E0KwiXxwu6G5HHgXDl4V0P8vYnKK9Og5SKiGfghWWBUY9b7E5cWP4pIy8CtbsFazDZrWOK41yuQFk8ZJs1LQ2Rl878pxMwqZNa1NfRp4FPWOnNSnlL7zLFQQdB1ObUuDPkOQLCbZpUsrp8DlzWJK0ZmRcBS5ngo73LDYhs2+GQHIGjysZmpDyIjjkXfy2C9WajsXvJkNyh/ax5zA0ncBTkSD/buyQF6hNRvlyh5MGQA+W7bfYVCLnLA6HRmwrYXrU2ERiXDQNHo0xVrAPY2waFrkLEjSkyOIdDvsaY5OIxr2RoFGT8VLCdt8xNAVl2B0JGrdjGEpY+xOGJhD4+cZI0LiC4RNRwqQZtNhgMfKJxZCgkQXjhiKBO0IZjLTYABZJC+QJAg/vGwjA0E44wYavkDqfDJY3JVXJVzeDODiPBi93AQnajv+WXx/7GhksT2pccPXXXHhKGYkAggYX9I528MBSV/HZ4UfPJpVm+dBIXr/EnbxvFcCjSXb2tQIJsMFTV2DihfNJ0upnIZIPbYLDPtwVSAQukaaAZGi3g3PAMiVg6UsG3h2g1iuSfHxzwK3XAnGAeIdm2TO8BX2H9ADOA6tu+r1vGOoT+MYp2wLiAWy1FETQTH3P8JZDp/sS4DyApZ+mxToEPj0ZEA+47uG7tZUcmmx5XO+2I0rtHmgVj45zI0NWprxnCEoecKUWTCwnrWi6MmLKrp2ljrLvKMMBU1+haSZKnpbAAa69NcHoCS0OTbmjBLjWcreDeHSdrdRYkwX27wtx0trW1gagp4SmLKjsPAB4YO0ZpMZ0Sv59FXgBklY0d6lQVTzcfh+QqlbJgnHgpBYkSCtNq2YH9B75IUkNIQQlef2KgEMxe6DnR08uYMXZl64HeEFRiwew5H6nX37FOfuNB5xDkYsXVPUehe+Sig7/0ygCyH8RXIL/5wtWUDggDh8AABBqAJ0BKooA3AA+MRSIQqIhIRa6bdwgAwS2BDgAy23UfzvarW07P+Tv5AfJPUH6L/Zvz1/Z/2g+NP92+270k6F8vTyP9O/2f9p/Iv4U+p39Rf773AP0q/3v+F/w/7Rdy3zAftZ+43usf7D9lvc5/Uv9r7An9B/vX/r9q7/eewz/kv+T7A/7Werv/zP28+DD+s/7T9u/gO/oP+D/+fsAf+j1APQA7HP+v/h57qPFv8V+UHnv+MfSP4D8p/717eOc/sAzWfeD9J55+GPya1CPyL+e/578xvyu9zPeGAD/QP6b/vv8L+63nNf2/5Ve5n2H/4fuAfzX+mf6j81vif/TeFd91/0f/F9wH+b/0//Qf4H9zP9B9L/8z/4v83+aXtZ/PP8P/0/9H8Av8j/oX+p/vX7s/5T///+L7vPZj+6HsZfqv98rgIPyp/AWv4ptQL9GfjpNLTAaqlc9IblhZT3xBUrenc4+Z7e19zaU1gySO+kZzqm+rjrf1f7aN/8r+nPJlJbuWL2l7xr8KyIFUVSb2NOrgI4pzlmviZ87P5rvbSPDutQbZxkwESxrnaTi4/VwEeoa71XCARCbxlBVCjJasCBxzMRsD1ZNWVzV/NHJz9GSSKNrx0SIsd727lpRIpiiKIPnCjiAPleYtw6+YRxn29PUQ1OP9RBnIcPn/jXNytzyX/QiqwuA1ptqIUp0FWj8L57hYETXWkSMy0S4mSG5h2/Q/KXsS+GWsmyBU6a8o8IQjk0kbDJ+6RYhzqP1YqZnL74XV6BEBot9qQrik0+dAJnJyZGG1cJZxbr/v5Xoa7lZwV9h7H+Jmg9w8iKKSPj0xGZCyid5zhfeR8fHj0YL2Dm/U4UHIocD/ZtD56+no6UOLMR6wDDqqYQzgmPgMx1JrQwENl03bEGxwaLodjSjkMdhk5K9ayalv/az7R6ScoqIdjUFeSzei/BtXr59W2mt2zTmRGTA3j6vVsBjKngyRqAoIWuWnTaNabbjwJ/tBxPttQZF6Vu2wC/aLM5gXWDrfMoFi8uhQADKneV3OJ6pEk+o9r08cgtiGfB51sR+AInxS+9Qi2WCe2xkY3To5W2p2mpOaQZvOVPXQ8NwIvAlx1x/2Oyny/9u4FZnOQMOUPDOLGGU36JcMyWAAP75R4HS+TJiJ76lgvNM5Yl928jmPw93km82LGZvpzkT17db2+b9FD9j3xFRdsaeDXzETDgRWj7TU66Wb/kzAZXIcS/980ov5nRdxvJIZGw6HIzn5RGjXPt4cEHmUexFQpztHOiy2SpfgRg3N17n9e7j5BMfK+dGKlyVoAakVmhneD3Pv7hEVVJQWeTwe961K+u+GjphQmGS0OHK2aULiXdicZd4XnH9Wg0ocqMLiU7fiJAQzyMM0/NfAZFe4Kt6VuROhY1uMa+ef+1CJdAsfqy2b4BrMzxVDJMBbW4kybAAeSDfuso6ObmEUZrTB/g9TCHfbeoMkr8GeO15OQcnmcTE5oZrtGWKVmomX8dt0cKr+qaP9hz2AupEuO2C+PstRiOdEUMq+Nz2fWS0DzwREaQdeDeLqFS2OjYkWdEL+BDTUs7VR3fDm1GyfpHhx2LW3O+b/EKRJfl3UEo3ySpEvzPO7ZhoJ58cjIZtoc4eFKYaDjl9gTu3hqvrood8wnm+bvdgdPV9r7irkwD2G8jojRXUvfBHBkzn8314UhL4syGWcbQ7lhLkZsIp/UCOv1Pp0GYaM0563tVKfGRMqPCCe1ADWXTDhZ2Jz0WNaIZrxYNdlQ1RcmYjscIgI3SsxcpNqdlJNVIrnflB5zVKbeYq2sygqJEE1nppB1xf2R8j2NN5wNlcB5U6vTyLoBjkekD7R5BfNB5NIxnHyu/jVsmf0nsg0bRKQDj5xlvrGUEaWwkM13sb9Qur8xNjxneARzkXmgnL7+oS887sdvit4QJPCFNupp0t5bbkc5ofv7a9q3zSxmasz7kQs72F2LPHU9RVfxHCxJaKmHQJs6eCYkad2CYNBhQ6PTIaYebbMb3FvibnrqeO7qKNNesr5Nc4c24o3xJGxD+gIjHLtwpx7m9WAbsHFlwwcKooxinooesbLbSuSoV7H404zOHVRapAl4hvNHE8Br/QSthuoGLTZ/r8fCi5/Scgdp0pMf7r3Q9G2RDZIRwi8HESQekFmhGYpJxHop+EyyREta9rNziFgX7I3DX1Rv1omqS1RxrpgEYn04XPJTnUgayNOida7FqD6mY8i/TPPGHzLhAJTr9g6qXwIqXegMoa39KXNvjLA3cmu3HlqIiX8o+NUXQWK+jgP5M1ujW6nul08poIbPhBgJZzQCEFIXef/PqpgM7nvyXa9Kcia4VOPhzYlZWyyPbFPMkNqY+ErrY/sxu1ib7rhe3b4vybv2cK/wPu35cwGqlhvLDCzF3jJ4bP+ry21kK9kSL5CDTfWX8ABgLSI6B66SX/gDjME+1gj1Krt3F1gl0bStQi7zp+FK25RzPioiwKlKGJ7LYT1dzyGAJfykgSSRCO1xputEGF8zauHbIWH3dPgpFJqdkCu1z8bhWIq3QvcLjiDQw0h+71BkbccmXVFiMWTP5DcrQKhpCqQI6avzfgCjoQFBpDzeXicf1dTx1Y2y4xk/g+sejmsHumT0XIfBsh1oWoG4KICU5ReCO7wtW9ir7uf8tOhuXWvWKylcOACTkf1D13peGs8RU017AZ+mFOBH3SMMX4M/IeFFnv4wslo6cFmHT33rr2QLjTn8/x/VcjOAEshntaXXCGex6LZk7+1ls3rg9xdqAXL/MwXefLtOFiGfp6W/dwWzT0vkJJSqL8XIS/hI5bsdvqqFVYISdmAzp4yi8pfF90qbsLR7KkdUXWa5hMGOc+KUYZBWxnZGQYfEBpmvJp9z45G3kzSKZxyuqzkIB4lGO0zuAxVLe/sRVv/6giCQDhHy3kjXg1Peb9MmjtF5ybZiOnJBL61LBE756AIZKyLFXLM9LbMTSYcmFCjBRYCzGsnM3Cbk6Xibr3fZV1vLe/JwQTdghjovC8Gsmh/hTrXcDbfHGqgOmSQcjjxQH64ebZbGD86iKdxurx1XI5tPxlrwYhdaNxKy3TWD1MSt29Rv4ubMUOiEcw9Y5z/Zf6DYaTZtdjnNMfpYagyOHs1aIgz+2VTO/xWncJ7S08ZnCrwSDlOXJUVQY1mXhxK+rGDFw9WTf17iibBdlfJyfIF+B3j6tjfS0LTwmYSvnfnJoZ8z1gvdOKbL6XrTc85oPBv/jALfAefWcpPku1TDcYURE6ooESwvOV+sNkVu8U5JJ/4/spWfIX44mQhOcKJ0FJ2UPFLyeFy5u7ergXaZ0L+Qk5EOZW0UPQbkrdEGcvvftojO6B3FgL0Nffb1pOu5Xlz4q/C74HL1oBSa0qtTDrJiNMZJdvhi80IrANPiqZ9ENVsXmPXPQ1CBzAIPCBoGxJpms4ENgCZYXUMXaAhm399do3EY9KVBrmDOQiUtITMpKRwNvoVsT89zhbDnqYvbXJIj9olxJLrIrNtkVHwwOOjdJpMd/0aeSYF+5n3/cWupVvDUav8qeWQMORXNAp+gEmb8+93ySNwpI2HkziYq+2FMbgr3OlnUQtj9PN/3PtiV/dECqpeVAOexQfUIazqIA7Ag0z44UbR/urZ5ylhmefPEktHyZq6wKmVg2oiabFfiMjlTP0kyp28zCwEISq4UBMxrmimqveJa4roEPTXD6pbTj0sfxgfCrYrS5VwUHE976JIBuLpRTPyV3mqNuzxwA3IHrV9QSAZId7Fd28UIGbl7MgWmHSb5xF29Nqziedj159iH04ZEQ6bzaRRM12yBd1YHVJjwyvAoz0upIJt0mHV4DdYR5HYDIgfdfRpMzLhP0l03aH7vvuxqw6B6TBtId3SPTR/yP000GAS8vvJQ9g0lzwNJiP/m6V2P0Mjz4qntz4XkFygJqDU1LgPPf3Qb1cFBfYzLN9qrdiVzfO3+HNUwF6nbAOOa/My/+HZtOYseTGaerRMsyaF3veNbeJjAfMcL6BjBb3KMCQhML15gRiwMhTp0yX2X/oDsoFHtxSR2CBhRIPTDfaJpR/jAswtmGlGZzyD+epwlwNEEK9a9hkZ8jx2pYqM7j8B9l8YU67oeH/5OmPft3ocICijWygOS5JvgO/NE4dTGv9Z10kMmEWmIuH/mjN20kQeEXtHIui1aB70wjchNhYMNuGpNqJFV8FVbvOM/+B0fbtdBRI4yRG967tkNRU8A30csLyM7MC54UfUu3AmpN4t4C2FY0s4JYrfrjwXfL7eUslYSbz/n/eWIyqrzlVSGuM1ybG3l+cmUA3qpxduWoPu4CF7UmXBNVz2S0pvMwo1DrWzzvOqOz0CMjo/EVWw9mOZQHcQATVeId6rJkWqJgFa74ibMUWdmb4jGjWUQ+NlT+kYzKfepW4PVrc/N4UhwQGxVAaiKfYgS2oV5MCU8ArtLGU86F/WJUiHrOiuxvCo1zRk5JuLkw2sRNGQ+sGgaoagSwSJYP7ZueppP566to3ggDjerKIs7PyKj11I5sYRMRjhf+t+WQ7c9fcXMU+hEr4mKynDnXCm5RYh/xsoejtFaPAWKZV2YZDUx8pMSMyUumV5podquz3Erny2wHnxMTJabfoO+CnUsf/WnBwCJFSlLP5thAMo/ROKu13g6GwgeDePQVkCaK+oeSOqXSHndtd/UGii3J46ib4gYhh5Q4DnMwhH5UvxhRkvINECradcN/XJnQkQ6MaUnqaSjvdG2BcTzShMHgkK12d/QIt9g4HPQjvwWdwJpntKDETZYOhf9OieyylltEEMX5Ssc/bqmQNJOxGJ6aCDYDhDo/H79n1z/OUo4B9onbX8FASX2e/RfIg1R659UeZwtEtQ1b07pSI35DoLRoUrbT0SylvPd5L59Q2yez/wMUCg0guagf48AOnS9OHTKJfgLCRR+Xufl0v2qL2wHRoEqgiRbcnCP586ietsTIJbNheODr9SIp03tZwUZssgCaX2YK/TBhki+O+Sfos0QjDBSOf4/bS/V15FAMXA6fOim0TQNoJ01e9Jl92Hu4kMQeh6GA2w0LCfg4V0M0lPKX6Oj51U1O3eb+ylUN/AZBjKkJp8ysrrt05HAEROvFIgWpuu+DndVETZjuN8Qiy7tFrSAZ5rFJF3O8UJhFkWWUOjlCf2xTwKk2in33fIQ11o3IX5hn3idt9pyOMUealP3yHEBEJzAZJLL765uqqFDWwAKXKcaX2Lozv6ZUdMyiy3C1qPyWlTarM+v3+mt4NCBUYevGwZ8QDabYfjsQBCUt+m8l9ExF5Jlm2pY593ByKTZGmABoA29UNGn+EkToHjWX7D/2dMzh0T8Y72jMlkog/uoHSXe2IX7tZaRhJ7JCn+bPFQsB1x6bTgqMj0mXStK8phyNSfJmxlO09L9lg4GPW5QdTmcxwxW1TMJxwe84lJTldjBH/J0wqgD/+O2QA+rcPc0NB/Cwtf2Q/qCssdurZq6KYId7lcaBWvhVoD33CR8sdLQQkoF4XISTRk8XEvEPAGz3Bb9F4brqVtngUkMUjTqe+W+jcwJdOVJlnbWajHwDxeD8C6qCnV2ubAYALZJYwn/lawRYabjGRcqkyl7eozbizYcdKzTEamfR1r4jZzCoiEnsDAP5DKpfPxDDMW5MG8m4moggdKmCSiTHV6/rcLQUNwF65i8dlJKQAzXRfgfBTK6LekLqdAJ4ZDIHnZ7IeA2wsnTfFeXqzr9oZ+D00l0I+fqfZ31xe3P62QES5NRnqdMtm4D/kvBxqYjc3Eqphtq5dL4UTSEvGBnwOnnD+BPPtrQNzI1aegMjNzfMMkflOy5dN51uT2iyZraiXsuBHON+vq6uSoDQgYspFCQ8cLVyYS9/BICy5lIbD65Oih5mVok8oi8qIr2KGXJebXteWOVeO5EnxYhuyvuLk7NVBwHQ+DEzbs029vCfHhj0NvhIF/vrZI0uymDAJtSK5Yiw/hZRl+BGph/dAw7+i4pAY3k6D6kBd1jdPVOX0IlkPekgLlrbok0u0+Fhw9nPPQI1r9S7sVEwMM+LyO5Ysm4fkLeQmRJi8/O8QCvYuwg1vTh1UdzxMplQsrIp/nqKxe2aMIfcvjmoNb9seMkossBaF+n/4MivzY+PjsTs6olrazjzPWMAD/yLyv5tcCtah/qOfU5YB3e0bD42eoSopNvMD/H3qOsAExNwfzuhSOMqXII3+S8vd7kvEvSbtbFKUDk5qDI529r+THWubbDx7WNOBUaSUUPmmCvYiFwvP8HG0Z3zhHia5snGvkjHBnPWdjfW9O95dmes1Y7hF+tAXQ6sFfBLWf9Virv/kIlMznn1FK1oqeFefNjn8XZEG71zEU2qQQmWt2tx0mHJofe8kochAubLGFWW5DbIKFWd1R/xKbrVCW8ju64BR9u9wUnmK/MsMXcWlZwX6CCCB1iT9EIfI7bhBkyKk3GGVbKiyvUQMiMyt+4tiPwifVexKRXQl/+cM9pQYDRoO1wU8teYVUDGWgNTFCOPPqvlNWbMIxpEiskZf/R3BML6bM8Lzlq3/aYLrMN4GyMkOge4B/qgYfnLQFlqGJAV47Z70uNBf4eDES2t4qQMV5Lqq3++lyg94JKNKheI8y3OoMKV+n4e9LkR1lc+C0ZiXSkjJuDBDNuyAMGvLk6bsD5ir0NPaL5D0OItYma7hohAEkauK7Djh561G9c2VNKj8dlSUFFFz03FAr48I3asAi0haUiLtmhZoSDEqtSqAqtKrZUuyZGiJ0703PlP4UKGJ1hYblw3ps3vBaBE3uHkmHpLrq+pHXNIUBGG2hDZwafHC5tC/PqsNsuJSwKh/o+ULicudxmrtlS2hQyENNYv+WXBTnH9jv++/JIbvgfYWEXEYHWIUiUJdEQ6Nw7IVVUlDMD0oNSDzitNIfiaspi14sgG+fEovbhsRwFq6JfqQO0C6a5w2ZaVG8K+jDxhmyYLjOhZakzXEYIo7nfNFncx+8Ysf4NSYUjFm0pIIzGq+3agQcJfJhgeyEe49Ms0HPhCn07I5Tkq0L/rObLVQFzwRMdX2skxPE1GpZtV3Ue6w/upMU3F8pF6YJ7jagrzrZA6dSuBL61dRvT3aETPFj7YmbwgpVaKaBDpL6yvD/XkUZ4yq3NtcC4/LyVuudFBkqNeYYJZreFHLGfNOE+kKAp+0xIR7le0UEADF5Rmzxr4LMcNpzoYbRSlQaK9mkV4CsJRFglc2K+4vao/clIhe0gmp/1VCALnsAbokIvb9g89c9Ce0gUaBCisOqqj8fEeenrSGfK4VqUe/U+Dyyh8Ov/mVpCwMIjH/jXhq/nsK/lIAF8Tr2PJ+AyAhWPDpcnDZHEGwfk2PZDH7ypZkQkg8Ri0+8CHokCdd3SsjMNk6U1tSi8PCfskACO+mq34Aihj+CKW6haW2WoRhGEDk2SDG0ufuZ8kFu+voAvuifUcNNvGhJpeQ+zfZ0fX7VtagaEVIcJ1tfG5T2I/YCfZRJ/p8HiHOpKwAiLtF7wCAzLFnp2walUKObxNSPK+W7gPKmkCkMj+kiX4IhjdI7oDhR1wTjkLc4cuFFPAIhUjdjO2+OLtsfPpYUAMjcsiwJdJ8wXpid6VwPr+ZYZ3j7aABXg1sqzuE2Xm3iRMuyp3Jh+YtzPFU8y5RuN/EGRb52SUJ6PNavvLlejyImb65YV/dfU+vJlauZ9iO86rfpkKS7DLUeSjtrHih/Gzhh8uwy+0H4LK2G8W7mGDmaFEInJvTccY6Zh/57rcEN63VlItbG9P8MmQLiX4itQa3w7f0vh/5F8yuJtgELAdzLup27aip3Wz8hxOorZLd7p88q7ctLcrYoPuN3fjfGqvaJAzmqKSs/t7GAtkTdlrAvqMNDs7wNnAv+C2DhgaUIAVxXpVEYwdUhzP5TdRSvRk42fx2ds5iUO0CgdRcfa4eNnwlCV5cCPogZm3zt9VvkuezmlttgoOiOT9+d9+TNc90NypRAGpXCqGpIDJmpb+Ee/oZBaA/AQGayD1rVcVlvot+APTfKJv4vBOTTWZm+7oF5J9SuIfeAolUOjn7Dx7RFMwmNEj2nts58/S4v0abvU1V9naz7kcQSLTsFtePak9BtNfKBLwsu33vOMdqV2E0wG4+I+Pz0aKgkQd1Pq4qdzwBTk36doLw/LVHTwk/MjHn7k9k/DO752m8B4AzoShXm4ENFpTI8C0as97cIW28yXEz8LgMQSHayoJ5x2vbicmb/aQo5qm+Mh+siWPQxFccgI/f938nos12lNFxP/e93niT+m79CCMDA0xxw4taKCaj8gOGs8DaspaSMBOS5mUJLYOxfEzrRgADwTEeluoflDVR6VBQ4R/XROHd5nZTOOn9Rd+1PnCj5RKg6V7U1GmvImTAWXzqYJlL72hJ887tpC0XHHu1f5W+DicEobL8KboqzYrFFSoboUaBpwIOUSmmC4LSJ3zzUI/rIjkwbcuM70lsOT13lhO334AOLEyQNTigvdm0vujIo4OMzPD+kKO6FV60AT+PBIyCC4JQaQIKHerBPDvg3OtwAf2XHE90BCQ7I8DfaxjZTixp/LxLlF51rdCwZRm4c1Jpw4o6j6kCNt2UmcT2aTFUChhtbm/DiphjHKcnXDsHayLpM2MvfdpTgVshO7hEluCHcB+uDwS+gRIKm9UnNH27OkHPA/HQ0LfqmfgLAJMLaqnzJk0HtejXqua/jezLTVfeTbpN/scUCnPXS9YIM1RpxlVf9VcF0oF8QfpsgBM0Axoj1cEtQLXZ5PEHlVN/1HSI1FieoXTDQtY10FZfM6+0iG3f+A6iqbB33sc05hueA2Mg1kBrOvi3y09+yjrRk0ekB/PPi4kPxfGhF2mE4RmxBr0hhEjtztmzSHZx8hEmisg7Vq18pJY6dIkG36CuX/kTB5G0otCTRm4hfGqlrGJ+5ghfTapmPeLvxSfmLNlVA7uQtIErnSg12PVww1dq9xRJA9jiPUfd4VYKCsl4Zjx5Lnbe/lvd+qh+4NKCC7my9YksJ4vW77kC8NqfznPoC5WtzqQpJYZjE1TJ0b6pu7NS3tEcRMv0pv0Y0KaCCIJFoMr2m6DIUGcjpKN37Y0rVfmZKQ7ZrmyxlsNsXpMZ2esrqBqRbudDVsQhZz9BzbocnaYfaFJn+PNVl+FdpK4P6oU4BUOJ4hBfaVmx2QQfO2T4kOmX8+Nzg/W7cblyTzTNnC/sOyLZJw6ksQnFBw9I6zY9r6PGJNsrsB+JDKKwF4KDz3Bo44oByJcH229gT6eQNXbv8p4SmCxd1UpIWSKyrqv8bjaB+O8zUgDCJjfE7HMKOvRBhOFb7J0iHM83bS/Nhp5YeOY/5Q1d+fdpSOpX8TqMNfeiUevsoYHEZUTZ+L0Bpasf894TzndjWHqKXEmX8j2OciBof9/GDqfSuziUeWIAwX3t7SMvWSASPSJW7a8VZCQnaFH6od2kTbhhpxyei41CFU8LsG5svzg87kU3i+lsgAEmTav073vWUqLv7FufEY1POsHL45hbdUX6AfPst1pHKwgTRCN8tdpyckuI2LULu/+ATlockfoX5FB6/TcKCBXpIc7xS8mJWEgcRalocPGbhyun4gJTZF8C/QoWR9jLzQJxcoSzjvjjoO5Z8GAuHxHWiKC/Yt1B2TiOcl9wtjIlG9/oMPvlMcbLgiAkZV6xj1tECrcjUtMmmLIcYN8ixIfMtJUIQrFwSG6BJNs/maYlKXo8hvd0tIIn9FF2zXTYwWpU8uOldWj5WN0kS7HXHbVa/Rq8ZX0aM5TJzyL6Wory8oaBvAaitvLpMG1oXYDirQU6GDl9QT6QXSn7O5wiK6VwQa396gN3ZlGwxmjmtRwbWJUCYDV6/wAAAIWfSvT/c6s0EYkkc8ZC93Ty70Q69OIu/nYGa0NH9WJxcThZm/sDT+xOI7ReanOgVDdlLBEUtPNIatmjqaftE2nOrQSkF1ifTNUtTWuF7modIIew6wnpUvAs74XCrrvwPpk4g1Bqpqe3UsSkfsn7LHq0eZeTjDo+19M/1l5CisanH/j6GPrXEcr0t2D28sfVxz3BWIJUpVf15MRlCTtJSY6LYoDRNAAsWRxHaK8HcYqApgwlLZoeeWsiUhFtn3cNalcjFRX4Sj4VVDXLWe37p1QZ4Aooj6uL5vEWwGzm2iBhhEdA+cIs/RBoEHfEcLlu1rbxEAvwe8EMk3fCNoFGTuosR5a6MhsCKIM5NmkKmZFGbcdxcZHtBHinfT7LWt7zb9/cwHlbc0Zz9ojdr80GQTsyRVlUaCrb2zyq/PntTvVozz+Z8zs7v/42YpUX2lus9uLrKQa8yTJOju2UggFoMrZP0EjkEzhZp8TA/kYy5jXNSGUR6tFVJxJX5xXk0KXP6CwOU+SzCWg9xSvtJSawl7Xr9TswOv5ZJ+X+vUxXFYnA0+Jx1r8Vmf4Xw30nI0+jdzzMDGG/qF5fwnbF4vgzkYhYhcHFJ0JS+dXc57NABVXWvI7aQLJhOgnDlHTjU8Z7X1LkDPYl87rCyeH85KiJxTDmYnt9leDdwCROEj19xm60ExOkfu/VoJqu1cOFbrEZIyjzUpdibOhYZstK5EFQRd77AJ+Ik4zGZRN0p/3kBCkXWu0GAAAAAA==" alt="KBL TYSON logo"></div>
       <div>
         <div class="brand-name">KBL <span>TYSON</span></div>
-        <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:2px;">SPI CALIBRATOR v2.6</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--muted);margin-top:2px;">FREE FIRE SPI CALIBRATOR v2.7</div>
       </div>
     </div>
     <div class="top-badge" id="step-indicator">START</div>
@@ -716,9 +847,9 @@ body::before{
   <!-- ============ SCREEN: WELCOME ============ -->
   <section class="screen active" id="scr-welcome">
     <div class="card welcome">
-      <div class="welcome-badge"><span class="pulse"></span>EVIDENCE-BASED SENSITIVITY</div>
-      <h1>Find your <span class="grad">perfect sens</span> in 60 seconds.</h1>
-      <p>A guided, one-question-at-a-time device analysis. No forms. No math. Just answer, and get a starting point calibrated to your exact hardware.</p>
+      <div class="welcome-badge"><span class="pulse"></span>EVIDENCE-BASED · FREE FIRE</div>
+      <h1>Find your <span class="grad">perfect FF sens</span> in 60 seconds.</h1>
+      <p>A guided, one-question-at-a-time device analysis for Free Fire. No forms. No guessing — every step explains the "why," backed by how your hardware actually behaves in-match.</p>
 
       <div class="hero-stats">
         <div class="hero-stat"><div class="n">6</div><div class="l">SIGNALS</div></div>
@@ -731,6 +862,28 @@ body::before{
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 5l7 7-7 7"/></svg>
       </button>
       <button class="btn btn-ghost" style="margin-top:10px" onclick="goTo('q-soc')">Skip to Manual Input</button>
+
+      <div class="squad">
+        <div class="squad-label">SQUAD UP WITH KBL TITANS</div>
+        <div class="squad-grid">
+          <a class="squad-btn wa" href="https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R" target="_blank" rel="noopener">
+            <span class="squad-live"></span>
+            <svg class="sq-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.85 1h0a7.94 7.94 0 0 0 7.94-7.94 7.9 7.9 0 0 0-2.4-5.63zm-5.55 12.2h0a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 0 1 10.2-8.3 6.56 6.56 0 0 1 1.94 4.67 6.6 6.6 0 0 1-6.55 6.62zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 0 1-1.6-.98 6 6 0 0 1-1.1-1.37c-.12-.2 0-.3.1-.4.1-.1.2-.23.3-.35.1-.12.13-.2.2-.33.07-.13.03-.25 0-.35s-.44-1.06-.6-1.45c-.16-.38-.32-.33-.44-.34h-.38a.73.73 0 0 0-.53.25 2.2 2.2 0 0 0-.7 1.65c0 .97.7 1.9.8 2.03.1.13 1.38 2.1 3.34 2.95.47.2.83.32 1.12.42.47.15.9.13 1.24.08.38-.06 1.17-.48 1.33-.94.16-.46.16-.86.11-.94-.05-.1-.18-.14-.38-.24z"/></svg>
+            <span class="sq-name">Channel</span>
+            <span class="sq-sub">WhatsApp</span>
+          </a>
+          <a class="squad-btn ig" href="https://www.instagram.com/kbl_tyson?igsh=dTlnN3NqeGg2a3Vr" target="_blank" rel="noopener">
+            <svg class="sq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="sq-name">Follow</span>
+            <span class="sq-sub">Instagram</span>
+          </a>
+          <a class="squad-btn yt" href="https://youtube.com/@kbltyson27?si=oeU0Ek76rbf_QjyN" target="_blank" rel="noopener">
+            <svg class="sq-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.5V8.5L15.8 12z"/></svg>
+            <span class="sq-name">Subscribe</span>
+            <span class="sq-sub">YouTube</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -770,6 +923,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 1 / 7</span> Processor</div>
         <div class="step-title">What's your chipset?</div>
         <div class="step-sub">Pick the closest match. Your GPU tier drives ~25% of the SPI score.</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> Free Fire's engine leans on the GPU to render animations, muzzle flash and hit-registration smoothly. A weaker chipset drops frames right when a fight starts — the exact moment your drag/tap needs to be precise.</div></div>
         <div class="auto-note" id="soc-auto-note"></div>
       </div>
       <div class="option-list" id="opt-soc">
@@ -794,6 +948,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 2 / 7</span> Touch Latency</div>
         <div class="step-title">How fast does touch register?</div>
         <div class="step-sub">Milliseconds from finger-down to on-screen response. Lower = sharper drag.</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> Every one-tap headshot in Free Fire is a race between your finger and the screen. High latency means your crosshair lands a few frames after your thumb stops — so it visually overshoots even on a "perfect" tap.</div></div>
         <div class="auto-note" id="latency-auto-note"></div>
       </div>
       <div class="option-list" id="opt-latency">
@@ -816,6 +971,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 3 / 7</span> Touch Sampling Rate</div>
         <div class="step-title">Screen touch polling rate</div>
         <div class="step-sub">How often the screen reads your finger. Higher = smoother swipes.</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> Sampling rate decides how many "checkpoints" your drag has. At 120 Hz the screen only samples your swing across an enemy every ~8 ms — at 480 Hz it's every ~2 ms, so your spray control curve is far smoother and more predictable.</div></div>
         <div class="auto-note" id="tsr-auto-note"></div>
       </div>
       <div class="option-list" id="opt-tsr">
@@ -840,6 +996,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 4 / 7</span> Refresh Rate</div>
         <div class="step-title">Display refresh rate</div>
         <div class="step-sub">Screen refresh in Hz. Higher = more fluid aim tracking.</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> A 60 Hz panel only redraws an enemy's position 60 times a second — a strafing target can "jump" between frames. 120 Hz+ halves that gap, which is why high-refresh players track movement so much more smoothly.</div></div>
         <div class="auto-note" id="rr-auto-note"></div>
       </div>
       <div class="option-grid" id="opt-rr">
@@ -862,6 +1019,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 5 / 7</span> FPS Stability</div>
         <div class="step-title">In-game FPS stability</div>
         <div class="step-sub">How stable your FPS holds during real matches (not menu).</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> Menu FPS is meaningless — what breaks fights is a sudden drop from 60 to 25 the second a 4th-fight grenade goes off. Unstable FPS makes your drag speed inconsistent even if your sens is perfect.</div></div>
         <div class="auto-note" id="fps-auto-note"></div>
       </div>
       <div class="option-list" id="opt-fps">
@@ -884,6 +1042,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 6 / 7</span> Screen Size</div>
         <div class="step-title">Display size</div>
         <div class="step-sub">Bigger screens need higher sens — thumb travel is longer.</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> Sensitivity is really an angular-turn-per-cm setting. On a bigger panel your thumb physically travels further to cover the same swing distance, so the same raw sens number feels slower on a tablet-sized screen than a compact one.</div></div>
         <div class="auto-note" id="ss-auto-note"></div>
       </div>
       <div class="option-grid" id="opt-ss">
@@ -906,6 +1065,7 @@ body::before{
         <div class="step-tag"><span class="n">STEP 7 / 7</span> Play Style</div>
         <div class="step-title">How do you play?</div>
         <div class="step-sub">These fine-tune your recommended sensitivity.</div>
+        <div class="why-box"><div class="ico">i</div><div class="txt"><b>Why this matters:</b> More fingers on the HUD means each thumb governs a smaller, more specialized motion — that's why 4/5-finger claw players run lower general sens than 2-finger players and still track faster. Graphics preset shifts real in-fight FPS, which shifts your effective sens too.</div></div>
       </div>
 
       <div class="section-title" style="margin: 10px 0 8px; font-size:12px; color:var(--muted);">Finger claw</div>
@@ -1004,6 +1164,13 @@ body::before{
       </div>
     </div>
 
+    <!-- Weapon fit -->
+    <div class="card section">
+      <div class="section-head"><div class="section-title">Weapons That Fit Your Device</div></div>
+      <div id="weapon-fit" style="font-size:13px;line-height:1.6;color:var(--muted);margin-bottom:12px;"></div>
+      <div class="tag-row" id="weapon-tags"></div>
+    </div>
+
     <!-- Play traits -->
     <div class="card section">
       <div class="section-head"><div class="section-title">Gameplay Traits</div></div>
@@ -1042,8 +1209,22 @@ body::before{
     </div>
 
     <div class="footer">
+      <div class="squad-row">
+        <a class="squad-chip wa" href="https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.93 7.93 0 0 0 3.85 1h0a7.94 7.94 0 0 0 7.94-7.94 7.9 7.9 0 0 0-2.4-5.63zm-5.55 12.2h0a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 0 1 10.2-8.3 6.56 6.56 0 0 1 1.94 4.67 6.6 6.6 0 0 1-6.55 6.62z"/></svg>
+          Channel
+        </a>
+        <a class="squad-chip ig" href="https://www.instagram.com/kbl_tyson?igsh=dTlnN3NqeGg2a3Vr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4"/></svg>
+          Insta
+        </a>
+        <a class="squad-chip yt" href="https://youtube.com/@kbltyson27?si=oeU0Ek76rbf_QjyN" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.5V8.5L15.8 12z"/></svg>
+          YouTube
+        </a>
+      </div>
       Built by <a href="https://youtube.com/@kbltyson27" target="_blank">KBL TYSON</a> · SPI is a heuristic — validate live<br>
-      <span style="opacity:.6">Not an official BGMI/PUBG formula</span>
+      <span style="opacity:.6">Not an official Garena Free Fire formula — an independent, heuristic model</span>
     </div>
   </section>
 
@@ -1485,6 +1666,20 @@ function getOneTap(spi){
   if (spi>=50) return { label:'Medium', color:'var(--accent-2)' };
   return { label:'Hard', color:'var(--bad)' };
 }
+function getWeaponFit(spi){
+  if (spi>=75) return {
+    note:'High TSR + low latency means your taps land where you aim. You can play precision guns that punish hesitation.',
+    guns:[{n:'AWM',a:true},{n:'M1887',a:true},{n:'MP40',a:true},{n:'M4A1',a:true},{n:'Ump45',a:false},{n:'Groza',a:false}]
+  };
+  if (spi>=55) return {
+    note:'Solid, consistent hardware. Balanced spray weapons reward your steady drag more than pure one-tap guns.',
+    guns:[{n:'M4A1',a:true},{n:'Groza',a:true},{n:'AK47',a:true},{n:'Ump45',a:true},{n:'AWM',a:false},{n:'M1887',a:false}]
+  };
+  return {
+    note:'Touch response has some delay — favor forgiving, wide hitbox weapons over flick-dependent ones until you upgrade or tune sens up.',
+    guns:[{n:'Ump45',a:true},{n:'MP40',a:true},{n:'Vector',a:true},{n:'AK47',a:false},{n:'AWM',a:false},{n:'M1887',a:false}]
+  };
+}
 function getClassification(spi){
   if (spi>=90) return { name:'Apex Device', badge:'S-TIER', color:'#c084fc',
     rec:'<b style="color:var(--text)">Run it slightly lower.</b><br>Elite hardware + this TSR precision overshoots at stock sensitivity. Lock your sens and don\'t touch it mid-season.' };
@@ -1574,6 +1769,11 @@ function showResult(){
   document.getElementById('recommendation').innerHTML = cls.rec;
   document.getElementById('tier-tag').textContent = cls.badge;
   document.getElementById('tier-tag').style.color = cls.color;
+
+  // Weapon fit
+  const wf = getWeaponFit(spi);
+  document.getElementById('weapon-fit').textContent = wf.note;
+  document.getElementById('weapon-tags').innerHTML = wf.guns.map(g => '<span class="tag '+(g.a?'good':'')+'">'+(g.a?'✓ ':'')+g.n+'</span>').join('');
 
   // Strengths / weaknesses
   const sw = getStrengthsWeaknesses(soc,latency,tsr,rr,fps,ss);
@@ -1665,7 +1865,10 @@ function copyResult(){
 'Free Look  : '+fl+'\n'+
 cal+
 '━━━━━━━━━━━━━━━━━━\n'+
-'📲 https://youtube.com/@kbltyson27';
+'🔥 Squad up with KBL TITANS\n'+
+'▶ YouTube  : https://youtube.com/@kbltyson27\n'+
+'📸 Insta    : https://www.instagram.com/kbl_tyson\n'+
+'💬 WhatsApp : https://whatsapp.com/channel/0029VbC3TPbJf05dlqMrMl2R';
 
   const doneUI = ()=> {
     const btn = event ? event.currentTarget : null;
